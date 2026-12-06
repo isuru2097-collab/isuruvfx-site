@@ -1,0 +1,151 @@
+/* Isuru VFX — CINEMATIC THEME (black, full-bleed painted bands, condensed type). Loaded after style.css */
+@font-face{font-family:'Anton';src:url(fonts/anton.woff2) format('woff2');font-weight:400;font-display:swap}
+body.cine{--bg:#050507;--bg2:#0b0b10;--card:#0d0d13;--line:#1e1e28;--bd:#1e1e28;--tx:#F3F4F6;--tx2:#C3C6CF;--mu:#8A8F9C;--disp:'Anton','Impact','Arial Narrow',sans-serif;background:#050507;color:var(--tx)}
+body.cine .bgart{display:none}
+body.cine section{padding-top:110px;padding-bottom:110px;background:transparent}
+
+/* ---------- type ---------- */
+body.cine h2{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(2.6rem,6vw,5.2rem);line-height:.94;letter-spacing:.005em;margin:0 0 12px}
+body.cine h2::after,body.cine h2::before{content:none!important;display:none!important}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font:600 11.5px/1 Inter,sans-serif;letter-spacing:.2em;text-transform:uppercase;color:var(--ac);margin:0 0 16px}
+.eyebrow::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--ac);box-shadow:0 0 12px var(--ac)}
+body.cine .sub{color:var(--mu);font-size:1.05rem;margin:0 0 34px}
+
+/* ---------- buttons ---------- */
+body.cine .btn{background:#fff;color:#08080c;border-radius:10px;padding:13px 26px;font:600 14.5px Inter,sans-serif;letter-spacing:0;box-shadow:none;transition:.25s}
+body.cine .btn:hover{background:var(--ac);color:#fff}
+body.cine .btn.ghost{background:rgba(255,255,255,.04);color:#fff;outline:1px solid rgba(255,255,255,.28);outline-offset:-1px;backdrop-filter:blur(6px)}
+body.cine .btn.ghost:hover{background:rgba(255,255,255,.12);outline-color:#fff}
+
+/* ---------- nav: logo left, floating pill in the middle ---------- */
+body.cine nav{position:fixed;left:0;right:0;top:0;background:transparent;border:0;backdrop-filter:none;padding:16px 4vw;transition:background .35s}
+body.cine nav.solid{background:linear-gradient(rgba(5,5,7,.92),rgba(5,5,7,.6) 70%,transparent)}
+body.cine nav .links{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);background:rgba(10,10,15,.72);border:1px solid rgba(255,255,255,.1);border-radius:12px;padding:4px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);max-width:calc(100vw - 340px);overflow-x:auto;scrollbar-width:none}
+body.cine nav .links a{margin:0;padding:7px 13px;border-radius:9px;font:500 13px Inter,sans-serif;color:#cfd2da;white-space:nowrap}
+body.cine nav .links a:hover{color:#fff}
+body.cine nav .links a.on{background:rgba(255,255,255,.1);color:#fff}
+body.cine .navcta{padding:9px 18px;font-size:13.5px;margin-left:auto}
+
+/* ---------- hero ---------- */
+body.cine .hero{min-height:100vh;min-height:100svh;justify-content:flex-start;padding:15vh var(--pad) 0;background:#050507}
+body.cine .hero .shade{display:block!important;background:linear-gradient(180deg,rgba(5,5,7,.45) 0%,rgba(5,5,7,.08) 30%,rgba(5,5,7,.15) 60%,rgba(5,5,7,.85) 86%,#050507 100%)!important}
+body.cine .hbox{margin:0 auto;max-width:1200px}
+body.cine .hbox::before{background:radial-gradient(closest-side,rgba(5,5,7,.55),rgba(5,5,7,.2) 60%,transparent)}
+.hmeta{display:flex;justify-content:space-between;gap:20px;max-width:min(1100px,92vw);margin:0 auto -.2em;font:400 clamp(.95rem,1.5vw,1.35rem)/1 var(--disp);text-transform:uppercase;letter-spacing:.02em;color:#fff}
+body.cine .hmeta small{font:inherit!important;letter-spacing:.02em!important;color:#fff!important;text-shadow:none}
+body.cine .hbox h1,body.cine .hbox h1.poster{font-family:var(--disp);font-weight:400;text-transform:uppercase;font-size:clamp(3.4rem,10.6vw,10.6rem);line-height:.86;letter-spacing:.005em;margin:.06em auto .22em;text-shadow:0 8px 40px rgba(0,0,0,.45)}
+body.cine .hbox h1.poster{display:flex;flex-direction:row;flex-wrap:wrap;justify-content:center;gap:0 .2em;max-width:12ch}
+body.cine .hbox h1.poster .pw{transform:none!important;padding:0}
+body.cine .hero h1.poster span.pw.hi{color:var(--ac);font-style:normal;font-size:1em;margin:0}
+body.cine.has-herofont .hbox h1.poster,.has-herofont body.cine .hbox h1.poster{font-family:'HeroFont',var(--disp);text-transform:none;line-height:.82;max-width:none}
+body.cine .hbox p{color:rgba(255,255,255,.86);max-width:560px;font-size:1.05rem;text-shadow:0 2px 14px rgba(0,0,0,.7)}
+body.cine .hero-cta{margin-top:26px}
+body.cine .brainwrap{width:min(820px,98vw);opacity:.75}
+body.cine .hbadge{right:-1em}
+body.cine .hero .worked{position:absolute;left:0;right:0;bottom:30px;z-index:3;margin:0;padding:0 4vw}
+body.cine .hero .worked small{color:#fff;font:600 12.5px Inter,sans-serif!important;letter-spacing:.02em!important;text-transform:none;margin-bottom:14px}
+body.cine .hero .wn{gap:8px 38px}
+body.cine .hero .wn span{font:600 1.05rem Inter,sans-serif;letter-spacing:-.01em;color:rgba(255,255,255,.62)}
+body.cine .hstrip{position:relative;background:#050507;margin:0}
+
+/* ---------- mission statement ---------- */
+#mission{text-align:center;padding-top:140px!important}
+.stmt{font:400 clamp(2rem,4.6vw,4.3rem)/1.04 var(--disp);text-transform:uppercase;max-width:1100px;margin:0 auto;color:#26262f;letter-spacing:.005em}
+.stmt .sw{transition:color .35s}
+.stmt .sw.on{color:#fff}
+body.cine .stats{border:0;margin:70px auto 0;max-width:1000px;padding:0}
+body.cine .st b{font:400 clamp(2.6rem,5vw,4rem)/1 var(--disp);letter-spacing:.01em;color:#fff}
+body.cine .st span{font:500 12.5px Inter,sans-serif!important;letter-spacing:.02em!important;text-transform:none;color:var(--mu)}
+
+/* ---------- full-bleed painted bands ---------- */
+.band{position:absolute;inset:0;background:#050507 center/cover no-repeat;-webkit-mask-image:linear-gradient(transparent,#000 18%,#000 78%,transparent);mask-image:linear-gradient(transparent,#000 18%,#000 78%,transparent);opacity:.95;z-index:0;pointer-events:none}
+.band::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(5,5,7,.78),rgba(5,5,7,.25) 55%,rgba(5,5,7,.5))}
+
+/* ---------- story + character frame ---------- */
+#story{position:relative;min-height:100vh;display:flex;align-items:center}
+.storyin{position:relative;z-index:2;display:grid;grid-template-columns:1.05fr .95fr;gap:6vw;align-items:center;width:100%}
+.storytx p{color:var(--tx2);font-size:1.06rem;line-height:1.75;max-width:52ch;margin:6px 0 28px}
+.frame{--p:0;position:relative;aspect-ratio:4/5;max-height:78vh;justify-self:end;width:min(520px,100%);border-radius:26px;overflow:hidden;background:#0b0b10;box-shadow:0 40px 90px rgba(0,0,0,.6),0 0 0 1px rgba(255,255,255,.08);isolation:isolate}
+.fbg{position:absolute;inset:-8%;background:#120c14 center/cover no-repeat;transform:scale(calc(1.35 - .35 * var(--p)));filter:saturate(1.05) brightness(.7)}
+.frame::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 55%,rgba(5,5,7,.75));z-index:2}
+.fchar{position:absolute;left:50%;bottom:0;height:96%;width:auto;max-width:none;transform:translateX(-50%) scale(calc(1.75 - .75 * var(--p)));transform-origin:50% 100%;z-index:1;filter:drop-shadow(0 20px 40px rgba(0,0,0,.6));will-change:transform}
+.frame.nochar .fchar{display:none}
+
+/* ---------- work ---------- */
+body.cine .ptab{background:#0d0d13;border-color:var(--line);color:#b9bdc7;border-radius:10px}
+body.cine .ptab.on{background:#fff;color:#08080c;border-color:#fff}
+body.cine .ptab.on small{background:rgba(0,0,0,.1)}
+body.cine .reel{border-radius:18px;outline-color:rgba(255,255,255,.08)}
+body.cine .pimg{border-radius:14px;outline-color:rgba(255,255,255,.07);background:#0b0b10}
+body.cine .pmeta h3{font:600 1.06rem/1.3 Inter,sans-serif;letter-spacing:-.01em}
+body.cine .pcard.big .pmeta h3{font:400 clamp(1.7rem,2.6vw,2.4rem)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+body.cine .pview{background:#fff;color:#08080c}
+
+/* ---------- services cards with pictures ---------- */
+body.cine .svc{grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+body.cine .sv{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:0;overflow:hidden}
+body.cine .sv:hover{border-color:rgba(239,35,60,.55)}
+.svimg{aspect-ratio:16/10;background:#111 center/cover no-repeat;position:relative}
+.svimg::after{content:"";position:absolute;inset:0;background:linear-gradient(transparent 45%,var(--card))}
+body.cine .sv .svn,body.cine .sv h3,body.cine .sv p,body.cine .sv .svl{margin-left:20px;margin-right:20px}
+body.cine .sv .svn{display:block;margin-top:18px}
+body.cine .sv h3{font:600 1.12rem/1.3 Inter,sans-serif;letter-spacing:-.01em;margin-top:8px}
+body.cine .sv p{margin-bottom:22px}
+body.cine .sv .svl{display:inline-block;margin-top:-8px;margin-bottom:20px}
+
+/* ---------- academy tickets ---------- */
+#acad{position:relative;min-height:90vh;display:flex;align-items:center}
+.acin{position:relative;z-index:2;width:100%;text-align:center}
+.acin .sub{margin-left:auto;margin-right:auto}
+.tix{display:flex;flex-wrap:wrap;gap:20px;justify-content:center;margin-top:10px}
+.tik{position:relative;width:min(310px,100%);text-align:left;text-decoration:none;color:inherit;background:rgba(10,10,15,.88);border:1px solid rgba(255,255,255,.1);border-radius:18px;padding:26px 24px 70px;backdrop-filter:blur(10px);transition:.3s;overflow:hidden}
+.tik:hover{transform:translateY(-4px);border-color:rgba(255,255,255,.3)}
+.tik small{font:600 11px Inter,sans-serif;letter-spacing:.18em;text-transform:uppercase;color:var(--ac)}
+.tik h3{font:400 1.7rem/1 var(--disp);text-transform:uppercase;margin:10px 0 14px}
+.tfee{display:block;font:400 2.6rem/1 var(--disp);margin-bottom:16px}
+.tik ul{list-style:none;padding:0;margin:0 0 22px;color:var(--tx2);font-size:14px}
+.tik li{padding:7px 0;border-top:1px dashed rgba(255,255,255,.12)}
+.tbtn{display:block;text-align:center;background:#fff;color:#08080c;border-radius:10px;padding:11px;font:600 14px Inter,sans-serif}
+.tik:hover .tbtn{background:var(--ac);color:#fff}
+.barcode{position:absolute;left:24px;right:24px;bottom:18px;height:26px;background:repeating-linear-gradient(90deg,rgba(255,255,255,.55) 0 2px,transparent 2px 4px,rgba(255,255,255,.55) 4px 5px,transparent 5px 9px,rgba(255,255,255,.55) 9px 12px,transparent 12px 14px);opacity:.5}
+.tik.pro{border-color:rgba(233,196,106,.5)}.tik.pro small{color:#e9c46a}
+
+/* ---------- final CTA over a painted band ---------- */
+body.cine .hire{position:relative;min-height:82vh;display:flex;align-items:center;padding-top:80px;padding-bottom:80px}
+body.cine .hirein{position:relative;z-index:2;background:none;border:0;text-align:left;padding:0;max-width:760px;margin:0}
+body.cine .hirein small{color:#fff;opacity:.75}
+body.cine .hirein h2{font:400 clamp(2.6rem,6vw,5.4rem)/.94 var(--disp)!important;text-transform:uppercase;letter-spacing:.005em!important;margin:14px 0 28px;max-width:none}
+body.cine .hirein h2 em{font-style:normal;color:var(--ac)}
+body.cine .hirebtns{justify-content:flex-start}
+
+/* ---------- the rest on black ---------- */
+body.cine .mq{border-color:var(--line)}
+body.cine .mq span{font:400 1.7rem var(--disp);text-transform:uppercase;letter-spacing:.02em}
+body.cine footer{border-color:var(--line)}
+body.cine .skills span{border-color:var(--line);background:#0b0b10}
+body.cine #pv{background:rgba(5,5,7,.97)}
+body.cine #pvc h2{font-size:clamp(2.2rem,5vw,4rem)}
+
+@media(max-width:900px){
+ .storyin{grid-template-columns:1fr}.frame{justify-self:center;width:min(420px,100%)}
+ body.cine nav .links{position:static;transform:none;max-width:none;margin-left:14px}
+ body.cine .navcta{display:none}
+}
+@media(max-width:620px){
+ body.cine section{padding-top:80px;padding-bottom:80px}
+ body.cine .hero{padding-top:14vh}
+ body.cine .hbox h1,body.cine .hbox h1.poster{font-size:clamp(2.9rem,15vw,4.6rem)}
+ .hmeta{font-size:.85rem}
+ body.cine .hero .worked{bottom:18px}body.cine .hero .wn{gap:6px 18px}body.cine .hero .wn span{font-size:.85rem}
+ #mission{padding-top:90px!important}
+ body.cine .hirein{text-align:center}body.cine .hirebtns{justify-content:center}
+ body.cine nav .links a{padding:6px 9px;font-size:12px}
+}
+/* bands with no painted image yet: a clean crimson / indigo glow */
+.band.noimg{background:radial-gradient(60% 70% at 78% 45%,rgba(239,35,60,.30),transparent 70%),radial-gradient(50% 60% at 15% 70%,rgba(88,64,180,.22),transparent 70%),radial-gradient(rgba(255,255,255,.07) 1px,transparent 1.4px) 0 0/26px 26px,#050507}
+.band.noimg::after{background:none}
+/* hero: trust row sits under the buttons, never over them */
+body.cine .hero{display:flex;flex-direction:column;padding-bottom:0}
+body.cine .hero .worked{position:relative;bottom:auto;margin-top:auto;padding:40px 4vw 30px}
+body.cine .rov b{font:400 clamp(1.3rem,2.6vw,2.2rem)/1 var(--disp);text-transform:uppercase;letter-spacing:.01em}
+@media(max-width:620px){body.cine .hbadge{display:none}}

@@ -1,0 +1,1143 @@
+window.SITE = {
+ "updated": "2026-12-06",
+ "brand": {
+  "logo": "media/logo-a034033cdb.png",
+  "tagline": "Create worlds that never existed",
+  "heroTitle": "Create *overthinking* ideas.",
+  "heroText": "Animator & VFX artist with over ten years in advertising, television and film. Building mythological and cultural stories with VFX, 3D and AI."
+ },
+ "covers": [
+  {
+   "src": "media/cover-674aa54f3b.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-1bef7941f6.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-b0c7fbbd2c.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-e7b7972903.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-1bde843742.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-cb833c0808.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-845353e27a.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-78230e553e.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-cfee431219.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-10bb9ba1f9.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-8fbbfc8055.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-d26adeac41.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-bddf6c3d35.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-f728b2d8b7.webp",
+   "type": "image"
+  }
+ ],
+ "projects": [
+  {
+   "id": "p1796570433269",
+   "name": "Aluth Avurudu — The Taste of Kiribath",
+   "date": "2026-04-13",
+   "desc": "The sweetness of the Sinhala and Tamil New Year, served with a plate of warm kiribath.\n\nA festive short made to welcome a fresh start, wishing everyone a year full of success, joy and unforgettable moments. Happy Aluth Avurudu!\n\nAI x Human collaboration by Isuru Sampath.\n\nSong credit: Centigradz",
+   "thumb": "media/thumb-20261206-205040-tk7k.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-205037-2ro1.mp4",
+     "kind": "Video"
+    }
+   ],
+   "category": "Short Films",
+   "role": "AI x Human Collaboration"
+  },
+  {
+   "id": "p1796567030883",
+   "name": "Choco Heart — Taste the Love",
+   "date": "2026-12-10",
+   "desc": "An AI-realistic TV commercial for Choco Heart chocolate, blending the creative power of artificial intelligence with visual effects to bring a rich, indulgent product story to the screen.\n\nCreative Direction, AI Art, VFX & Editing: Isuru Sampath\n\nThis video was created as a sample project for creative and demonstration purposes.",
+   "thumb": "media/thumb-20261206-195520-49i6.webp",
+   "items": [
+    {
+     "src": "media/proj-20261206-195439-wo5l.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-195508-xy3a.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-195508-lbps.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-195508-py1y.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-195508-1wyq.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-195508-syzd.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "featured": true,
+   "role": "Creative Direction, AI Art, VFX & Editing",
+   "tools": "AI video, VFX, Editing"
+  },
+  {
+   "id": "p1796549767812",
+   "name": "The Christmas Dream",
+   "date": "2026-10-12",
+   "desc": "One little girl. One magical Christmas night. One unforgettable dream.\n\nShe closes her eyes in her cosy little room, and a magical train carries her all the way to Santa's Christmas City.\n\n\"නත්තල් රෑ... සිහිනයක් ඇත්තටම හැදෙන රෑ.\"\n\nEvery shot in this 30-second Christmas short film was created with AI using Veo 3 — one prompt, one generation per shot.\n\nIf it made you smile, share it with someone who still believes in the magic of Christmas. Merry Christmas!\n\nCreated by Isuru Sampath — AI & VFX Artist, Isuru VFX",
+   "thumb": "media/thumb-20261206-154040-1a4q.webp",
+   "items": [
+    {
+     "src": "media/proj-20261206-155236-nywx.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-155430-boyw.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155453-ooms.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155454-k6od.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155454-3zz7.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155454-675y.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155454-vbcs.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155454-4p92.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155455-uo2j.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155455-gd3p.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155455-o525.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155455-h1e4.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261206-155455-rrf4.webp",
+     "kind": "Image"
+    }
+   ],
+   "category": "Short Films",
+   "featured": true,
+   "role": "AI & VFX Artist",
+   "tools": "Veo 3"
+  },
+  {
+   "id": "p1796554420063",
+   "name": "Little Ganesha",
+   "date": "2026-09-12",
+   "desc": "High on snowy Mount Kailash, Lord Shiva sits in deep meditation — the serpent around his neck, the crescent moon in his hair, and the sacred bull Nandi standing guard among the clouds.\n\nThen a tiny visitor arrives. Little Ganesha climbs into his father's lap, holds him close and looks up with a playful smile — a gentle moment of love between father and son.\n\nA short devotional AI film, created by Isuru Sampath.\n\nSong credit\nSinger: Shreya Ghoshal\nMusic: Shreya Ghoshal & Kinjal Chatterjee\nLyrics: Traditional verses",
+   "thumb": "media/thumb-20261206-162442-bgbm.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-162356-j7gg.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-162625-1su0.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162625-cr6z.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162625-xhxj.jpeg",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162625-aocq.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162626-36p5.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Mythology & Devotional",
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796553900145",
+   "name": "Perfect Deepfake — Official Trailer",
+   "date": "2026-08-20",
+   "desc": "Her voice. Her secrets. Her thoughts. Now, all of them are turned against her.\n\nWhen the line between technology, the mind, love and reality begins to blur — who do you believe?\n\nThe official AI-made trailer for PERFECT DEEPFAKE, a Sinhala novel (226 pages, with colour pages).\n\nඇයගේ කටහඬ… ඇයගේ රහස්… ඇයගේ සිතුවිලි… ඒ සියල්ලම දැන් ඇයට එරෙහිවයි.\nTrailer එක බලන්න. පොත කියවන්න. අනතුරුව සැබෑව කුමක්දැයි තීරණය කරන්න.\n\nRead a few pages: https://perfectdeepfake.bookhunter.lk/\nAvailable at BookHunter.lk Book Shop — Kurana, Negombo · 071 355 1551",
+   "thumb": "media/thumb-20261206-161914-mpjx.webp",
+   "items": [
+    {
+     "src": "media/proj-20261206-161751-jyo3.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-162004-4a3l.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162004-oe6q.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162005-41yg.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162005-0zf9.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162005-zis7.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162005-4v74.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162029-rzh5.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162029-chg8.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162030-r6ot.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162151-kw29.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162151-koyj.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162151-a6ok.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162151-2p2m.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162151-kdm5.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162152-7c42.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162152-gweg.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162152-hptc.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162152-kipq.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162152-9yfk.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162152-0bsv.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162153-m3b7.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-162153-r5e0.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Short Films",
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796553639957",
+   "name": "Grace in White",
+   "date": "2026-08-15",
+   "desc": "A soft golden glow, a pink lotus and a quiet moment of beauty.\n\nEvery frame of this short beauty film was imagined and created with AI — warm bokeh light, flowing chiffon, red glass bangles and fresh flowers coming together in one dreamy, elegant story.\n\nWhere beauty meets imagination, anything can exist.\n\nCreated by Isuru Sampath — AI & VFX Artist, Isuru VFX",
+   "thumb": "media/thumb-20261206-161122-4it9.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-161044-hds4.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-161056-wej4.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-161057-tuwm.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-161057-wwht.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-161057-971z.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Beauty & Fashion",
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796567743081",
+   "name": "Little Bloom — AI Baby Soap Campaign",
+   "date": "2026-08-09",
+   "desc": "An independent creative project testing end-to-end AI advertising for a fictional baby soap brand, LITTLE BLOOM. It covers the full creative pipeline — packaging design, marketing storyboards, a short commercial and background music — using several AI image, video and audio platforms to compare workflows, prompt engineering and brand-ready quality.\n\nScope\n• Product packaging design (box and soap bar concept)\n• Marketing storyboard development\n• Short-form commercial video across multiple AI video platforms\n• Background music and audio generation\n• Cross-platform prompt formatting and testing\n\nNote: LITTLE BLOOM is not a real or registered brand. Every element — packaging, storyboard, video and music — was generated with AI purely for testing and demonstration.",
+   "thumb": "media/thumb-20261206-200639-wa0c.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-200609-er8d.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-200746-jjsq.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200747-qtsc.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796568089370",
+   "name": "Valli — A Divine Love Story",
+   "date": "2026-08-01",
+   "desc": "A timeless tale of divine love between Lord Katharagama and Valli.\n\nKatharagama descends from a snow-capped peak with his golden vel and rides his sacred peacock over the clouds and down into a lush forest. There he meets Valli — a fearless young archer guarding the woods. Their meeting grows into a gentle love story that ends with the two resting together beneath an ancient tree, before the peacock carries them into a glowing sunset.\n\nA cinematic AI short film.\nAI Creator & VFX Artist: Isuru Sampath\n\nMusic credit: ℗ Think Music",
+   "thumb": "media/thumb-20261206-201148-etgc.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-201144-3fpf.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-201316-eurd.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201316-967a.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201317-eqck.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201317-hhls.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Mythology & Devotional",
+   "role": "AI Creator & VFX Artist"
+  },
+  {
+   "id": "p1796553044659",
+   "name": "AI-Generated Milk Commercial",
+   "date": "2026-07-20",
+   "desc": "What can we create with AI? This fully AI-generated milk commercial is a creative experiment made with the free version of Google Veo 3, without relying on premium AI platforms.\n\nMy experience: for small creative projects and visual experiments, Veo 3 is a useful tool. For professional commercial work, however, consistency, visual quality and fine control can be challenging, so I wouldn't rely on the free version alone for every professional project.\n\nFor me, AI is not just about generating visuals — it's about combining storytelling, creativity and imagination to bring an idea to life.\n\nStory, Visualisation, VFX & AI: Isuru Sampath\n\nExploring the possibilities of AI in advertising, one experiment at a time.",
+   "thumb": "media/thumb-20261206-160928-1s2l.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-160420-js8h.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-160600-jz9p.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-tpmx.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-272r.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-wxn5.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-7248.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-thm2.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-ofrc.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-j24w.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160602-lyzd.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160630-zk7e.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160630-skk0.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160720-bxc3.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "role": "Story, Visualisation, VFX & AI",
+   "tools": "Veo 3"
+  },
+  {
+   "id": "p1796567259524",
+   "name": "Iris Luxury Body Wash — AI Commercial",
+   "date": "2026-07-03",
+   "desc": "Experience the beauty of luxury with Iris Luxury Body Wash.\n\nInspired by the elegance of the iris flower, this cinematic concept brings together silky-smooth skin, a relaxing spa ritual and a long-lasting fragrance in a world of lavender and gold.\n\n• Deep hydration\n• Inspired by iris extract\n• Silky-smooth skin\n• Long-lasting fragrance\n\nA creative AI commercial experiment built with AI-powered visual storytelling, cinematic lighting and premium product-advertising aesthetics.",
+   "thumb": "media/thumb-20261206-195744-ir7g.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-195747-l313.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-195816-1idt.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-195816-jrvz.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-2a8z.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-uxyr.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-nsio.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796568332869",
+   "name": "Ramayana — Hanuman and the Sanjeevani Mountain",
+   "date": "2026-06-06",
+   "desc": "On the burning battlefield of Lanka, Lakshmana falls, struck down in battle, and Rama kneels beside his brother in grief.\n\nHanuman leaps into the sky, crosses the dark ocean and soars over the snowy Himalayas in search of the life-saving Sanjeevani herb. Unable to tell which glowing herb is the right one, he lifts the entire mountain and carries it back across the sea, landing before Rama's army just in time to bring Lakshmana back to life.\n\nAn 80-second cinematic AI film from my ongoing Ramayana series, celebrating Hanuman's strength, speed and devotion.\n\nCreated by Isuru Sampath — AI & VFX Artist, Isuru VFX",
+   "thumb": "media/thumb-20261206-201559-urzn.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-201556-grxt.mp4",
+     "kind": "Video"
+    }
+   ],
+   "category": "Mythology & Devotional",
+   "featured": true,
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796568449068",
+   "name": "Radha Krishna's Love",
+   "date": "2026-05-05",
+   "desc": "\"Some love stories are written by destiny… but Radha Krishna's love was written in eternity.\"\n\nA devotional AI short film celebrating the eternal love of Radha and Krishna.\n\nMusic credit: \"Elamma Tulasi\", a kriti by Shri Purandara Dasaru — first single from the EP Tulasidala. Artist: Sumedh K. A Rectangle Films production in association with Lightbucket Productions. Original audio belongs to its respective owners; used for devotional and artistic purposes only, with no copyright infringement intended.",
+   "thumb": "media/thumb-20261206-201815-p89o.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-201752-7rzm.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-201917-6bpi.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201917-1lqh.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201917-zg3l.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201918-ihv2.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201918-h2lp.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201918-zafe.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201918-fl1t.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201919-ic4l.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201919-84i8.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201919-gzgv.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201919-y7vr.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201920-o5n2.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201920-zftn.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201920-vigo.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201920-m4fh.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201920-c1ps.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201921-ldnc.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201921-9nkz.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201921-0cf6.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201921-g5om.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201921-5s3t.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-201922-yagg.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Mythology & Devotional",
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796568848457",
+   "name": "Blue Radiance Reimagined — The Deep Blue",
+   "date": "2026-02-06",
+   "desc": "\"The Deep Blue\" — a luxury jewellery film reimagined with AI.\n\nA brilliant blue gemstone collection — pendant necklace, statement earrings and cocktail ring, each framed in sparkling diamonds — revealed through slow, intimate close-ups against deep black. Light dances across the stones as the model, in a crystal-embellished ice-blue gown, presents the full set in a final elegant portrait.\n\nA vertical, high-end jewellery campaign concept, created entirely with AI.\n\nCreated by Isuru Sampath — AI & VFX Artist, Isuru VFX",
+   "thumb": "media/thumb-20261206-202504-eax5.avif",
+   "items": [
+    {
+     "src": "media/proj-20261206-202501-60bo.mp4",
+     "kind": "Video"
+    }
+   ],
+   "category": "Beauty & Fashion",
+   "role": "AI & VFX Artist"
+  },
+  {
+   "id": "p1796568577967",
+   "name": "Lady Wings — AI Fashion Show",
+   "date": "2026-01-07",
+   "desc": "Inspiration meets technology.\n\nLady Wings is a complete INSECTA COUTURE fashion showcase — eight hours of focused AI work, conceptualised and brought to life with ChatGPT, Gemini, Higgsfield, Seedance 2.0, Luma and Suno.\n\nFashion note: this collection is where natural metamorphosis meets high-end luxury. Intricate insect patterns, shimmering crystals and translucent, gossamer wings come together to imagine the haute couture of tomorrow.\n\nVFX & AI Artist: Isuru Sampath\nMusic created with Suno AI",
+   "thumb": "media/thumb-20261206-202106-f3gp.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-202110-6tqt.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-202208-cedd.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202208-cuyc.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202208-74se.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202208-o8oi.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202209-2znd.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202209-ll37.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202209-sr7o.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202304-3p1p.jpg",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202304-7iu2.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202304-tpe6.jpg",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202304-koyl.jpg",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202304-fs0c.jpg",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-202304-b4uj.jpg",
+     "kind": ""
+    }
+   ],
+   "category": "Beauty & Fashion",
+   "role": "VFX & AI Artist",
+   "tools": "ChatGPT, Gemini, Higgsfield, Seedance 2.0, Luma, Suno"
+  }
+ ],
+ "characters": [
+  "media/char-6e5a5351f4.webp",
+  "media/char-800023221c.webp",
+  "media/char-3c02fa3320.webp",
+  "media/char-aea7ef4ed8.webp",
+  "media/char-78c69931ac.webp",
+  "media/char-47d3c49138.webp",
+  "media/char-8cac09ea51.webp",
+  "media/char-3e0093ad20.webp",
+  "media/char-77e34622c0.webp",
+  "media/char-a80b39cf91.webp",
+  "media/char-d18cf2e7e6.webp",
+  "media/char-ed0c2dabd1.webp",
+  "media/char-dafb81bc1b.webp",
+  "media/char-059507d50e.webp",
+  "media/char-43092cfee7.webp",
+  "media/char-5d5d44baa0.webp",
+  "media/char-d3863434e3.webp",
+  "media/char-db8ae79159.webp",
+  "media/char-eaa0e6914c.webp",
+  "media/char-fb2202c4ef.webp",
+  "media/char-6e8349911d.webp",
+  "media/char-30822ff326.webp",
+  "media/char-47b778ca26.webp",
+  "media/char-aa7793ebb8.webp",
+  "media/char-5551adc255.webp",
+  "media/char-4225d3ec0d.webp",
+  "media/char-361219de33.webp",
+  "media/char-0dc8090f00.webp",
+  "media/char-1a4dad9752.webp",
+  "media/char-5cafa598ed.webp",
+  "media/char-7ec313a54e.webp",
+  "media/char-a89f9e4690.webp",
+  "media/char-44d0796291.webp",
+  "media/char-34318dd919.webp",
+  "media/char-635d285b3a.webp",
+  "media/char-d4f66c0e38.webp",
+  "media/char-aca3c44df4.webp",
+  "media/char-120fba2ddc.webp",
+  "media/char-f7710fa937.webp",
+  "media/char-fcb839ee6f.webp",
+  "media/char-42ac0011cf.webp",
+  "media/char-92079cc57a.webp",
+  "media/char-2e5b68b967.webp"
+ ],
+ "gallery": [],
+ "about": {
+  "photo": "media/photo-c8a709e89a.webp",
+  "paragraphs": [
+   "I’m Isuru Sampath, a media professional from Sri Lanka with over 10 years of experience in animation, VFX, video editing and graphic design. Since 2014 I’ve worked as an animation artist, photographer, assistant producer, cameraman and 3D artist, and I hold a diploma in television production technology alongside 3D animation and VFX training.",
+   "My independent work focuses on visual storytelling, especially Sri Lankan and Hindu mythology, in both fantasy and realistic styles, using VFX, 3D and AI."
+  ],
+  "skills": [
+   "2D Animation",
+   "3D & VFX",
+   "Editing",
+   "Videography",
+   "Photography",
+   "Producing",
+   "AI Video"
+  ],
+  "aiTools": [
+   "Higgsfield",
+   "Seedance",
+   "Veo 3",
+   "Kling",
+   "Nano Banana 2.5",
+   "GPT 2",
+   "ChatGPT",
+   "Claude",
+   "ComfyUI"
+  ],
+  "software": [
+   "Maya",
+   "Arnold",
+   "Photoshop",
+   "After Effects",
+   "Premiere Pro",
+   "Audition",
+   "Illustrator",
+   "DaVinci Resolve",
+   "Nuke",
+   "Mari",
+   "Marvelous Designer",
+   "Unreal Engine 5"
+  ],
+  "sideImage": "media/side-20261206-145048-ll7i-trim.webp"
+ },
+ "experience": [
+  {
+   "title": "Senior Visual Effects Artist",
+   "company": "OdloVFX",
+   "link": "https://odlovfx.com",
+   "period": "Full-time · Oct 2025–Present · Colombo",
+   "desc": "Senior VFX artist. Particle effects, After Effects and more."
+  },
+  {
+   "title": "Head of Production & Senior VFX Artist",
+   "company": "Emerging Media (Pvt) Ltd",
+   "link": "",
+   "period": "2024–2025",
+   "desc": "3D modeling, animation, FX, compositing and rendering; motion design and VFX for commercials; concept designs for event artwork; leading commercial productions and supervising the design team."
+  },
+  {
+   "title": "Video Editor & Motion Graphics Artist",
+   "company": "SLT Vision Com (Pvt) Ltd, Charana TV",
+   "link": "",
+   "period": "2022–2024",
+   "desc": ""
+  },
+  {
+   "title": "Assistant Producer, Main Video Editor & Graphic Designer",
+   "company": "NYSCO Video, National Youth Services Council",
+   "link": "",
+   "period": "2021–2022",
+   "desc": ""
+  },
+  {
+   "title": "Video Cameraman, Editor & Photographer",
+   "company": "NYSCO Video, National Youth Services Council",
+   "link": "",
+   "period": "2019–2021",
+   "desc": "News coverage, video editing and photography for National Youth Services Council programmes."
+  },
+  {
+   "title": "Demonstrator, National Diploma in Television Programme Production Technology",
+   "company": "National Youth Services Council",
+   "link": "",
+   "period": "2016–2018",
+   "desc": ""
+  },
+  {
+   "title": "Freelance Videographer & Editor",
+   "company": "",
+   "link": "",
+   "period": "2015–2024",
+   "desc": ""
+  }
+ ],
+ "award": "Nominated for Best Graphic Design (Charana TV animation), Sumathi Awards 2024",
+ "education": [
+  {
+   "title": "3D Animation & VFX Courses",
+   "place": "Vocational Training Center, Dehiwala"
+  },
+  {
+   "title": "Diploma in Video Technology and Techniques of Television Programme Production",
+   "place": "NYSC, Maharagama"
+  },
+  {
+   "title": "TV Camera Production & Direction Courses",
+   "place": "Lalith Athulathmudali Vocational Training Center, Rathmalana"
+  },
+  {
+   "title": "Certificate Course in Computer Application",
+   "place": "Zonal ICT Center, Homagama Central College"
+  }
+ ],
+ "contact": {
+  "emails": [
+   "isuruaivfx1@gmail.com"
+  ],
+  "phones": [
+   "+94 77 93 05 775"
+  ],
+  "location": "Homagama, Sri Lanka",
+  "socials": {
+   "behance": "https://www.behance.net/654ef322",
+   "youtube": "https://www.youtube.com/@disurusampathperera1652",
+   "instagram": "https://www.instagram.com/isurusampath93",
+   "linkedin": "https://www.linkedin.com/in/d-isuru-sampath-62a641b8/",
+   "facebook": "",
+   "tiktok": ""
+  }
+ },
+ "settings": {
+  "snow": true,
+  "snowUntil": "2027-01-10",
+  "watermark": true,
+  "protect": true
+ },
+ "expSideImage": "media/side-20261206-144011-jjl8-trim.webp",
+ "eduSideImage": "media/side-20261206-144728-trkr-trim.webp",
+ "strip": [
+  "media/strip-20261206-151058-g2f9.webp",
+  "media/strip-20261206-151141-4z4n.webp",
+  "media/strip-20261206-151142-yrio.webp",
+  "media/strip-20261206-151142-rs1u.webp",
+  "media/strip-20261206-151142-o1hb.webp",
+  "media/strip-20261206-151142-1ot5.webp",
+  "media/strip-20261206-151142-hqg0.webp",
+  "media/strip-20261206-151143-ir9g.webp",
+  "media/strip-20261206-151143-0ygz.webp",
+  "media/strip-20261206-151143-xvn9.webp",
+  "media/strip-20261206-151143-zxna.webp",
+  "media/strip-20261206-151143-eus4.webp",
+  "media/strip-20261206-151143-yjxh.webp",
+  "media/strip-20261206-151144-kp5a.webp",
+  "media/strip-20261206-151304-xnw1.webp",
+  "media/strip-20261206-151304-fvrr.webp",
+  "media/strip-20261206-151304-6ljj.webp",
+  "media/strip-20261206-151304-e9qr.webp",
+  "media/strip-20261206-151304-d0wi.webp",
+  "media/strip-20261206-151304-vu1r.webp",
+  "media/strip-20261206-151305-gr9w.webp",
+  "media/strip-20261206-151305-i2rc.webp",
+  "media/strip-20261206-151305-qc4a.webp",
+  "media/strip-20261206-151305-8drv.webp",
+  "media/strip-20261206-151305-jwso.webp",
+  "media/strip-20261206-151305-0cw6.webp",
+  "media/strip-20261206-151306-85j6.webp",
+  "media/strip-20261206-151306-n5ek.jpeg",
+  "media/strip-20261206-151306-2mr8.webp",
+  "media/strip-20261206-151306-p4tp.webp",
+  "media/strip-20261206-151328-2hwf.webp",
+  "media/strip-20261206-151342-i5h8.webp",
+  "media/strip-20261206-151613-heh2.webp",
+  "media/strip-20261206-151613-7i57.webp",
+  "media/strip-20261206-151613-j0ci.webp",
+  "media/strip-20261206-151613-9tjj.webp",
+  "media/strip-20261206-151614-aeb3.webp",
+  "media/strip-20261206-151614-irr2.webp",
+  "media/strip-20261206-151614-jdhy.webp",
+  "media/strip-20261206-151614-yflw.webp",
+  "media/strip-20261206-151614-h239.webp",
+  "media/strip-20261206-151614-d724.webp",
+  "media/strip-20261206-151726-an6t.webp",
+  "media/strip-20261206-151726-8u3m.webp",
+  "media/strip-20261206-151756-cb59.webp",
+  "media/strip-20261206-152342-lvpn.webp",
+  "media/strip-20261206-152342-jfjj.webp",
+  "media/strip-20261206-152342-u83o.webp",
+  "media/strip-20261206-152343-lpv6.webp",
+  "media/strip-20261206-152343-qqo6.webp",
+  "media/strip-20261206-152343-1udw.webp",
+  "media/strip-20261206-152344-77fd.webp",
+  "media/strip-20261206-152344-8073.webp",
+  "media/strip-20261206-152345-98ff.webp",
+  "media/strip-20261206-152345-yab2.webp",
+  "media/strip-20261206-152345-s1fh.webp",
+  "media/strip-20261206-152346-leys.webp",
+  "media/strip-20261206-152346-cmu3.webp",
+  "media/strip-20261206-152346-r9d4.webp",
+  "media/strip-20261206-152347-t2ho.webp",
+  "media/strip-20261206-152347-jlke.webp",
+  "media/strip-20261206-152347-3ppm.webp",
+  "media/strip-20261206-152348-n45g.webp",
+  "media/strip-20261206-152348-5ov6.webp",
+  "media/strip-20261206-152349-sewc.webp",
+  "media/strip-20261206-152349-mn4g.webp"
+ ],
+ "contactLeft": "media/side-20261206-153510-txd7.webp",
+ "contactRight": "media/side-20261206-153628-h8df-trim.webp",
+ "academy": {
+  "visible": true,
+  "title": "Isuru Ai Academy",
+  "tagline": "Learn to create worlds that never existed",
+  "intro": "Hands-on physical classes in AI filmmaking — AI images, AI video, character design and cinematic storytelling — taught by Isuru Sampath, a VFX, 3D and AI artist with over 12 years in Sri Lankan advertising, television and film.",
+  "location": "Kottawa, Sri Lanka",
+  "whatsapp": "+94 77 93 05 775",
+  "courses": [
+   {
+    "id": "basic",
+    "name": "AI Creator — Basic",
+    "level": "Basic",
+    "type": "Physical class",
+    "duration": "20 days",
+    "fee": "Rs. 125,000",
+    "schedule": "Saturday 6.00pm – 8.00pm",
+    "desc": "Start from zero. Learn how AI image and video tools work, write strong prompts and finish your first AI short film.",
+    "lessons": [
+     {
+      "t": "Camera",
+      "d": "Camera basics for AI filmmaking: shot sizes, camera angles and camera movement, and how to describe them in a prompt."
+     },
+     {
+      "t": "Lens",
+      "d": "Lenses and focal length: wide, standard and telephoto, depth of field and bokeh, and the look each lens gives your shot."
+     },
+     {
+      "t": "Basic prompting",
+      "d": "Writing clear prompts with ChatGPT step by step: subject, action, scene, lighting, style and camera."
+     },
+     {
+      "t": "Image generation",
+      "d": "Creating cinematic images with ChatGPT, fixing mistakes and getting the result you imagined."
+     },
+     {
+      "t": "Video generation",
+      "d": "Turning your ideas and images into video clips with Veo: motion, camera moves, sound and clip length."
+     },
+     {
+      "t": "Editing",
+      "d": "Putting your clips together into a short film: cutting, music, titles and exporting for social media."
+     }
+    ],
+    "seats": "Max 15 students",
+    "note": "Tools: Veo and ChatGPT only. No paid accounts needed — all practice is done with free accounts.",
+    "tools": [
+     "ChatGPT",
+     "Veo 3"
+    ]
+   },
+   {
+    "id": "advanced",
+    "name": "AI Filmmaker — Advanced",
+    "level": "Advanced",
+    "type": "Physical class",
+    "duration": "",
+    "fee": "Rs. 230,000",
+    "schedule": "Sunday 6.00pm – 8.00pm",
+    "desc": "For creators who know the basics. Build professional commercials and cinematic films with a full AI + VFX production pipeline.",
+    "lessons": [
+     {
+      "t": "Character sheets",
+      "d": "Designing production-ready characters: front, side and back views, expressions, costume details and colour palette."
+     },
+     {
+      "t": "Storyboard",
+      "d": "Breaking a story into shots and building a clear visual storyboard before you generate anything."
+     },
+     {
+      "t": "Image generation",
+      "d": "Advanced image generation: keeping characters consistent, controlling style, lighting and composition."
+     },
+     {
+      "t": "Location sheets",
+      "d": "Designing locations from every angle so your scenes stay consistent from shot to shot."
+     },
+     {
+      "t": "Advertising images",
+      "d": "Creating product shots and advertising images that are ready for real clients and social media."
+     },
+     {
+      "t": "Video generation tips",
+      "d": "Pro tips for cinematic AI video: camera language, motion control, continuity and fixing common problems."
+     },
+     {
+      "t": "One-shot film",
+      "d": "Plan, generate and edit a complete one-shot cinematic film from start to finish for your portfolio."
+     }
+    ],
+    "seats": "Max 15 students",
+    "tools": [
+     "ChatGPT",
+     "Claude",
+     "Higgsfield",
+     "Veo 3",
+     "Seedance",
+     "GPT Image 2",
+     "Kling"
+    ]
+   },
+   {
+    "id": "tvc",
+    "name": "Advertising TVC Commercial",
+    "level": "Professional course",
+    "type": "Physical class",
+    "duration": "",
+    "fee": "Rs. 350,000",
+    "schedule": "",
+    "seats": "Max 10 students",
+    "desc": "Create real TV and social media commercials with AI — from the client brief to the final 15s / 30s ad, ready to deliver.",
+    "note": "",
+    "lessons": [
+     {
+      "t": "Client brief & ad concept",
+      "d": "Understanding the product, the audience and the client brief, and turning it into a strong ad idea."
+     },
+     {
+      "t": "Script & TVC storyboard",
+      "d": "Writing a 15s / 30s TVC script and building a shot-by-shot advertising storyboard."
+     },
+     {
+      "t": "Product & pack shots",
+      "d": "Creating clean, consistent product and pack shots that match the real product exactly."
+     },
+     {
+      "t": "Talent & characters",
+      "d": "Designing models and characters for the ad and keeping them consistent in every shot."
+     },
+     {
+      "t": "Generating the ad shots",
+      "d": "Producing cinematic commercial shots with AI video: camera moves, lighting, mood and continuity."
+     },
+     {
+      "t": "VFX hero shots",
+      "d": "Splash, smoke, particles and product hero moments that make a commercial look premium."
+     },
+     {
+      "t": "Voice-over, music & sound",
+      "d": "Adding voice-over, music and sound design that match the brand and the message."
+     },
+     {
+      "t": "Edit, end card & delivery",
+      "d": "Final edit, colour, logo end card and exporting for TV, YouTube, Facebook and Instagram."
+     }
+    ],
+    "separate": true,
+    "tools": [
+     "ChatGPT",
+     "Claude",
+     "Higgsfield",
+     "Veo 3",
+     "Seedance",
+     "GPT Image 2",
+     "Kling"
+    ]
+   }
+  ],
+  "seats": "Small classes: 10–15 students",
+  "email": "isuruaivfx1@gmail.com",
+  "toolLogos": {},
+  "school": {
+   "show": true,
+   "title": "About weirdo School",
+   "desc": "Weirdo is a creative training academy specializing in 3D animation, visual effects, motion design, and graphic design.",
+   "facebook": "https://www.facebook.com/profile.php?id=61580790440333",
+   "fbLabel": "weirdo_School",
+   "location": "Kottawa",
+   "personName": "Chameera Madushanka",
+   "personRole": "Principal & Instructor",
+   "phone": "+94 77 9888 113",
+   "photo": "assets/weirdo-principal.jpg"
+  }
+ },
+ "categories": [
+  "Commercials",
+  "Mythology & Devotional",
+  "Beauty & Fashion",
+  "Short Films"
+ ],
+ "years": "12+"
+};

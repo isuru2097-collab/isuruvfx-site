@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#242425">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-192.png">
+<title>Isuru VFX Studio</title>
+<link rel="icon" href="icon.png">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500;700&family=Noto+Sans+Sinhala:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="studio.css?v=20261208h">
+<link rel="stylesheet" href="studio-mobile.css?v=20261208h">
+</head>
+<body>
+<aside id="side">
+  <div class="brand"><div class="bl">ISURU<b>VFX</b></div><div class="bs">Studio</div></div>
+  <nav id="menu"></nav>
+  <div class="side-foot"><div id="clockD"></div><div id="clockT"></div></div>
+</aside>
+<main>
+  <header id="top">
+    <h1 id="pageTitle">Dashboard</h1>
+    <div class="topr"><span id="saveState" class="pill">—</span><button class="b ghost" id="lvShow" style="display:none">🖥 Show live preview</button><button class="b ghost" id="previewBtn">👁 Open full website</button></div>
+  </header>
+  <div class="work">
+    <div id="pageWrap"><div id="page"></div></div>
+    <aside id="live">
+      <div class="lvbar"><b>● Live preview</b><div class="row" style="gap:6px"><button class="b sm ghost" data-m="desk" title="Computer view">🖥 Desktop</button><button class="b sm ghost" data-m="mob" title="Phone view">📱 Phone</button><button class="b sm ghost" id="lvRef" title="Refresh">⟳</button><button class="b sm ghost" id="lvHide" title="Hide preview">✕</button></div></div>
+      <div class="lvstage" id="lvStage"><iframe id="lvFrame" title="Website preview"></iframe></div>
+    </aside>
+  </div>
+</main>
+
+<div id="gate">
+  <div class="gbox">
+    <div class="bl big">ISURU<b>VFX</b> Studio</div>
+    <p id="gateMsg">Website folder eka select karanna.<br><span class="si">ඔයාගේ <b>Claude web</b> folder එක තෝරන්න (ඒක ඇතුලේ <b>website</b> folder එක තියෙනවා).</span></p>
+    <button class="b" id="gateBtn">📂 Select "Claude web" folder</button>
+    <p class="hint" id="gateHint"></p>
+  </div>
+</div>
+<div id="toast"></div>
+<div id="modal"><div class="mbox" id="mbox"></div></div>
+<input type="file" id="filePick" hidden multiple>
+
+<script src="jszip.min.js"></script>
+<script>document.write('<script src="'+(location.protocol==="file:"?"../website/":"../")+'assets/academy-defaults.js"><\/script>')</script>
+<script>if(location.protocol!=="file:")document.write('<script src="gh.js?v=20261208h"><\/script>')</script>
+<script src="studio.js?v=20261208h"></script>
+<script>if("serviceWorker" in navigator&&location.protocol==="https:")navigator.serviceWorker.register("sw.js").catch(function(){})</script>
+</body>
+</html>

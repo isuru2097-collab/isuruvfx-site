@@ -1,0 +1,553 @@
+/* Isuru VFX Studio — desktop manager for the Isuru VFX website.
+   Runs in Microsoft Edge app mode. Reads/writes the "Claude web" folder with the File System Access API. */
+"use strict";
+var root=null,D=null,page="dash",dirty=false,saving=false,saveT=null,backedUp=false;
+var ONLINE=/^https?:$/.test(location.protocol)&&!!window.GH;window.SITE_REL=ONLINE?"../":"../website/"; // PC: studio/ and website/ side by side · phone: GitHub Pages
+function $(s,c){return (c||document).querySelector(s)}
+function el(t,cls,txt){var e=document.createElement(t);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
+function h(html){var t=document.createElement("template");t.innerHTML=html.trim();return t.content.firstChild}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function isVid(p){return /\.(mp4|webm|mov|m4v)$/i.test(p||"")}
+function toast(m,ms){var t=$("#toast");t.textContent=m;t.classList.add("on");clearTimeout(t._t);t._t=setTimeout(function(){t.classList.remove("on")},ms||2600)}
+function pad(n){return (n<10?"0":"")+n}
+function stamp(){var d=new Date();return d.getFullYear()+pad(d.getMonth()+1)+pad(d.getDate())+"-"+pad(d.getHours())+pad(d.getMinutes())+pad(d.getSeconds())}
+function today(){var d=new Date();return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate())}
+function mediaUrl(p){if(!p)return "";var L=window.GH_LOCAL_MEDIA&&window.GH_LOCAL_MEDIA["website/"+p];return L?L.url:window.SITE_REL+p}
+var LS={get:function(k,d){try{var v=localStorage.getItem("ivs_"+k);return v==null?d:JSON.parse(v)}catch(e){return d}},set:function(k,v){try{localStorage.setItem("ivs_"+k,JSON.stringify(v))}catch(e){}}};
+
+/* ================= clock ================= */
+function tick(){var d=new Date();$("#clockD").textContent=d.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});$("#clockT").textContent=d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit",second:"2-digit"});var bc=$("#bigClock");if(bc)bc.textContent=d.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"});var bd=$("#bigDate");if(bd)bd.textContent=$("#clockD").textContent}
+setInterval(tick,1000);tick();
+
+/* ================= folder access (remembered in IndexedDB) ================= */
+function idb(){return new Promise(function(res,rej){var r=indexedDB.open("ivs",1);r.onupgradeneeded=function(){r.result.createObjectStore("kv")};r.onsuccess=function(){res(r.result)};r.onerror=function(){rej(r.error)}})}
+async function kvGet(k){try{var db=await idb();return await new Promise(function(res){var q=db.transaction("kv").objectStore("kv").get(k);q.onsuccess=function(){res(q.result)};q.onerror=function(){res(null)}})}catch(e){return null}}
+async function kvSet(k,v){try{var db=await idb();db.transaction("kv","readwrite").objectStore("kv").put(v,k)}catch(e){}}
+async function dirOf(path,create){var d=root;var parts=path.split("/").filter(Boolean);for(var i=0;i<parts.length;i++)d=await d.getDirectoryHandle(parts[i],{create:!!create});return d}
+function splitPath(p){var a=p.split("/");var n=a.pop();return [a.join("/"),n]}
+async function fileHandle(path,create){var s=splitPath(path);var d=await dirOf(s[0],create);return d.getFileHandle(s[1],{create:!!create})}
+async function readText(path){var f=await (await fileHandle(path)).getFile();return f.text()}
+async function readFile(path){return (await fileHandle(path)).getFile()}
+async function writeFile(path,data){var fh=await fileHandle(path,true);var w=await fh.createWritable();await w.write(data);await w.close()}
+async function exists(path){try{await fileHandle(path);return true}catch(e){return false}}
+async function removeFile(path){try{var s=splitPath(path);var d=await dirOf(s[0]);await d.removeEntry(s[1])}catch(e){}}
+
+async function useRoot(h){
+  try{await h.getDirectoryHandle("website")}catch(e){
+    try{await h.getFileHandle("index.html");$("#gateHint").innerHTML='Oya select kale <b>website</b> folder eka. Eka athule naha, eka uda thiyena <b>"Claude web"</b> folder eka select karanna.<br><span class="si">website folder එක නෙවෙයි, "Claude web" folder එක තෝරන්න.</span>';}
+    catch(e2){$("#gateHint").innerHTML='Me folder eke <b>website</b> folder eka naha. <b>"Claude web"</b> folder eka select karanna.';}
+    return false}
+  root=h;if(!ONLINE)await kvSet("root",h);
+  try{await loadData()}catch(e){$("#gateHint").textContent="data.js kiyawanna bari una: "+e.message;root=null;return false}
+  $("#gate").classList.add("off");go(page);lvInit();visOnOpen();regInit();setInterval(function(){loadVisitors(true).then(function(){visSignal();if(page==="dash")render()})},300000);return true}
+function ghGate(){var c=GH.cfg()||{};$("#gateMsg").innerHTML='📱 <b>Phone Studio</b> — GitHub ekata connect karanna.<br><span class="si">මේ විස්තර මේ phone එකේ විතරයි save වෙන්නේ.</span>';
+  var f=h('<div class="ghform"><label class="f"><span>GitHub username</span><input id="ghO" autocomplete="username" placeholder="isurusampath"></label><label class="f"><span>Repository name</span><input id="ghR" placeholder="isuruvfx-site"></label><label class="f"><span>Access token (github_pat_…)</span><input id="ghT" type="password" autocomplete="off" placeholder="github_pat_..."></label></div>');
+  $("#gateBtn").parentNode.insertBefore(f,$("#gateBtn"));$("#ghO").value=c.owner||"";$("#ghR").value=c.repo||"isuruvfx-site";$("#ghT").value=c.token||"";$("#gateBtn").textContent="🔗 Connect & open Studio";
+  $("#gateBtn").onclick=async function(){var nc={owner:$("#ghO").value.trim(),repo:$("#ghR").value.trim(),token:$("#ghT").value.trim(),branch:"main"};if(!nc.owner||!nc.repo||!nc.token){$("#gateHint").textContent="Okkoma kotu 3 ma fill karanna.";return}
+    $("#gateBtn").disabled=true;$("#gateHint").textContent="Connecting…";try{var r=await GH.test(nc);nc.branch=r.default_branch||"main";GH.setCfg(nc);await ghOpen()}catch(e){$("#gateHint").textContent="Connect wenna bari una: "+e.message}$("#gateBtn").disabled=false}}
+async function ghOpen(){$("#gateHint").textContent="Loading…";await GH.loadIndex();window.SITE_REL=GH.pagesUrl();document.body.classList.add("online");LV.hidden=true;try{LS.set("lvHidden",true)}catch(e){}
+  if(await useRoot(GH.root())){setInterval(ghPoll,30000)}}
+async function ghPoll(){if(dirty||saving)return;try{var r=await GH.remoteSha("website/data.js");if(r&&r!==GH.localSha("website/data.js")){await GH.loadIndex();await loadData();render();toast("🔄 PC eken update ekak awa — aluth widihata load kala",5000)}}catch(e){}}
+if(ONLINE){ghGate();if(GH.cfg())ghOpen().catch(function(e){$("#gateHint").textContent="Connect wenna bari una: "+e.message})}
+else $("#gateBtn").onclick=async function(){
+  if(!window.showDirectoryPicker){$("#gateHint").innerHTML="Me browser eka folder access support karanne naha. <b>Microsoft Edge</b> hari <b>Chrome</b> eken open karanna.";return}
+  try{var saved=await kvGet("root");
+    if(saved&&$("#gateBtn").dataset.mode==="resume"){var p=await saved.requestPermission({mode:"readwrite"});if(p==="granted"){await useRoot(saved);return}}
+    var h=await window.showDirectoryPicker({id:"claudeweb",mode:"readwrite"});await useRoot(h)}catch(e){if(e.name!=="AbortError")$("#gateHint").textContent="Error: "+e.message}};
+(async function(){if(ONLINE)return;var saved=await kvGet("root");if(!saved)return;
+  try{var q=await saved.queryPermission({mode:"readwrite"});if(q==="granted"){if(await useRoot(saved))return}}catch(e){}
+  $("#gateBtn").dataset.mode="resume";$("#gateBtn").textContent="▶ Open my website ("+saved.name+")";
+  $("#gateMsg").innerHTML='Welcome back Isuru! 👋<br><span class="si">පහළ button එක ඔබලා "Allow" / "Edit files" ඔබන්න.</span>'})();
+
+/* ================= data ================= */
+async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);
+  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
+  setState("ok","Saved")}
+function setState(c,t){var s=$("#saveState");s.className="pill "+c;s.textContent=t}
+function changed(){dirty=true;setState("busy","Saving…");clearTimeout(saveT);saveT=setTimeout(save,700)}
+async function save(){if(saving){clearTimeout(saveT);saveT=setTimeout(save,400);return}saving=true;
+  try{if(!backedUp){try{var old=await readText("website/data.js");await writeFile("backups/data-"+stamp()+".js",old)}catch(e){}backedUp=true}
+    D.updated=today();await writeFile("website/data.js","window.SITE = "+JSON.stringify(D,null,1)+";\n");dirty=false;try{if(!ONLINE)ownMtime=(await readFile("website/data.js")).lastModified}catch(e){}
+    setState("ok","Saved ✓ "+new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}));lvReload()}
+  catch(e){setState("err","Save failed");toast("Save karanna bari una: "+e.message,5000)}saving=false}
+window.addEventListener("beforeunload",function(e){if(dirty){save();e.preventDefault();e.returnValue=""}});
+var ownMtime=0;async function pcWatch(){if(ONLINE||!root||dirty||saving)return;try{var f=await readFile("website/data.js");if(!ownMtime){ownMtime=f.lastModified;return}if(f.lastModified>ownMtime+1500){ownMtime=f.lastModified;await loadData();render();lvReload();toast("🔄 Phone eken update ekak awa — Studio eka aluth kala",5000)}}catch(e){}}
+setInterval(pcWatch,8000);
+
+/* ================= media: optimize + copy into website/media ================= */
+function shrink(f,max,q){q=q||.85;return new Promise(function(res){
+  if(!f||!/^image\/(jpeg|png|webp|bmp)$/.test(f.type))return res(f);
+  var u=URL.createObjectURL(f),im=new Image();
+  im.onload=function(){URL.revokeObjectURL(u);var w=im.naturalWidth,hh=im.naturalHeight,s=Math.min(1,max/Math.max(w,hh));
+    if(s===1&&f.size<600000)return res(f);
+    var c=document.createElement("canvas");c.width=Math.round(w*s);c.height=Math.round(hh*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+    c.toBlob(function(b){if(!b||b.size>=f.size)return res(f);res(new File([b],"x.webp",{type:"image/webp"}))},"image/webp",q)};
+  im.onerror=function(){URL.revokeObjectURL(u);res(f)};im.src=u})}
+function extOf(f){var m=/\.([a-z0-9]+)$/i.exec(f.name||"");if(f.type==="image/webp")return "webp";return m?m[1].toLowerCase():(f.type.split("/")[1]||"bin")}
+async function addMedia(file,prefix,max,opt){opt=opt||{};
+  var vid=/^video\//.test(file.type)||isVid(file.name);
+  if(vid){if(file.size>60*1048576)throw new Error(file.name+" 60MB wadi. Desktop eke \"Compress Video\" icon ekata video eka drag karala podi karanna, nathnam YouTube link ekak danna.");}
+  else if(!/^image\//.test(file.type)&&!/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name))throw new Error(file.name+" image/video ekak nemei.");
+  var out=vid||opt.keep?file:await shrink(file,max);
+  var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
+  await writeFile("website/media/"+name,out);return "media/"+name}
+function allRefs(){var r={};function a(p){if(p)r[p]=1}
+  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});
+  D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
+async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;await removeFile("website/"+p)}
+function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
+async function runUploads(files,fn,label){if(!files.length)return;var m=modal('<h3>'+esc(label||"Uploading")+'…</h3><p id="upm" class="hint"></p><div class="prog"><i id="upp"></i></div>');var errs=[];
+  for(var i=0;i<files.length;i++){$("#upm").textContent=(i+1)+" / "+files.length+" — "+files[i].name+(files[i].size>15*1048576&&/^video/.test(files[i].type)?"  (video eka loku nisa tikak welawa yai)":"");$("#upp").style.width=(i/files.length*100)+"%";
+    try{await fn(files[i])}catch(e){errs.push(e.message)}}
+  closeModal();changed();render();toast(errs.length?("⚠ "+errs.join(" | ")):("✓ "+files.length+" file(s) added"),errs.length?7000:2600)}
+function modal(html){$("#mbox").innerHTML=html;$("#modal").classList.add("on");return $("#mbox")}
+function closeModal(){$("#modal").classList.remove("on")}
+$("#modal").onclick=function(e){if(e.target.id==="modal"&&!$("#upm"))closeModal()};
+function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;changed();render()}
+function confirmBtn(b,fn){if(b.dataset.s!=="1"){var t=b.textContent;b.dataset.s="1";b.textContent="Sure?";setTimeout(function(){b.dataset.s="";b.textContent=t},3000);return}fn()}
+
+/* drag & drop onto the current page */
+var dropTarget=null;
+document.addEventListener("dragover",function(e){if(dropTarget){e.preventDefault();var z=$(".drop");if(z)z.classList.add("hot")}});
+document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$(".drop");if(z)z.classList.remove("hot")}});
+document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
+
+/* ================= navigation ================= */
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["reg","🧾","Registrations"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["settings","⚙","Settings"]];
+(function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
+var editProj=null;
+function go(p){page=p;if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
+function render(){if(!D)return;dropTarget=null;var P=$("#page");P.innerHTML="";var t=PAGES.filter(function(x){return x[0]===page})[0];$("#pageTitle").textContent=t?t[2]:"";(R[page]||R.dash)(P)}
+$("#previewBtn").onclick=async function(){if(dirty)await save();window.open(window.SITE_REL+(PAGE_FILE[page]||"index.html")+"?preview=1&v="+Date.now(),"_blank")};
+
+/* small builders */
+function field(label,val,onIn,opt){opt=opt||{};var l=el("label","f");l.appendChild(el("span",null,label));var i;
+  if(opt.area){i=el("textarea");if(opt.rows)i.rows=opt.rows}else{i=el("input");i.type=opt.type||"text"}
+  if(opt.ph)i.placeholder=opt.ph;i.value=val==null?"":val;i.oninput=function(){onIn(i.value);changed()};l.appendChild(i);if(opt.hint)l.appendChild(el("div","hint",opt.hint));return l}
+function panel(title,si){var p=el("div","panel");if(title)p.appendChild(el("h3",null,title));if(si)p.appendChild(el("span","si",si));return p}
+function dropZone(text,onFiles,accept,multi){var z=el("div","drop");z.innerHTML='<div style="font-size:28px">⬇</div><div>'+esc(text)+'</div><div class="si">Files මෙතනට drag කරලා දාන්න, නැත්නම් button එක ඔබන්න.</div>';
+  var b=el("button","b","＋ Choose files");b.style.marginTop="12px";b.onclick=async function(){onFiles(await pickFiles(accept,multi!==false))};z.appendChild(b);dropTarget=onFiles;return z}
+function parseVideoLink(u){u=String(u||"").trim();var m=/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|shorts\/|embed\/|live\/))([\w-]{6,20})/.exec(u);if(m)return {embed:"youtube:"+m[1],thumb:"https://i.ytimg.com/vi/"+m[1]+"/hqdefault.jpg"};m=/vimeo\.com\/(?:video\/)?(\d{5,12})/.exec(u);if(m)return {embed:"vimeo:"+m[1],thumb:""};return null}
+function itemThumb(x){if(!x.embed)return thumbEl(x.src);var m=el("div","mi");if(x.thumb){var im=el("img");im.src=x.thumb;m.appendChild(im)}else{m.style.cssText="display:flex;align-items:center;justify-content:center;background:#1ab7ea22";m.appendChild(el("b",null,"Vimeo"))}m.appendChild(el("span","vt","▶ "+(x.embed.split(":")[0]==="youtube"?"YouTube":"Vimeo")));return m}
+function thumbEl(src,cls){var m=el("div","mi"+(cls?" "+cls:""));if(isVid(src)){var v=el("video");v.src=mediaUrl(src);v.muted=true;v.preload="metadata";v.onmouseenter=function(){v.play().catch(function(){})};v.onmouseleave=function(){v.pause()};m.appendChild(v);m.appendChild(el("span","vt","▶ video"))}else{var im=el("img");im.src=mediaUrl(src);im.loading="lazy";m.appendChild(im)}return m}
+function ctls(arr,i,onDel){var c=el("div","ctl");[["←",function(){move(arr,i,-1)}],["→",function(){move(arr,i,1)}],["✕",null]].forEach(function(o){var b=el("button","ib",o[0]);b.onclick=function(e){e.stopPropagation();if(o[1])return o[1]();confirmBtn(b,onDel)};c.appendChild(b)});return c}
+
+/* ================= pages ================= */
+var R={};
+R.dash=function(P){setTimeout(function(){if(page==="dash"&&VIS.data&&!VIS.data.error){/* seen when dashboard viewed for 4s */clearTimeout(window._visSeenT);window._visSeenT=setTimeout(function(){if(page==="dash"){LS.set("visLastTotal",VIS.data.total);visSignal()}},8000)}},0);var hr=new Date().getHours(),gr=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
+  var p=panel();p.innerHTML='<p class="hello">'+gr+', Isuru 👋</p><div class="bigclock" id="bigClock"></div><div class="hint" id="bigDate"></div>';P.appendChild(p);tick();
+  var st=el("div","stats");[["Cover slides",D.covers.length,"covers"],["Hero row images",D.strip.length,"strip"],["Projects",D.projects.length,"projects"],["Character sheets",D.characters.length,"chars"],["Gallery images",D.gallery.length,"gallery"]].forEach(function(s){var d=el("div","stat");d.style.cursor="pointer";d.innerHTML="<b>"+s[1]+"</b><span>"+s[0]+"</span>";d.onclick=function(){go(s[2])};st.appendChild(d)});P.appendChild(st);visPanel(P);
+  var q=panel("Quick actions","ඉක්මනින් කරන්න ඕන දේවල්");var r=el("div","row");
+  [["👁 Preview website",function(){$("#previewBtn").click()}],["＋ New project",function(){go("projects");newProject()}],["🎭 Add character sheets",function(){go("chars")}],["✨ Ask Claude / ChatGPT",function(){go("ai")}],["🚀 Publish website",function(){go("publish")}]].forEach(function(a,i){var b=el("button","b"+(i?" ghost":""),a[0]);b.onclick=a[1];r.appendChild(b)});q.appendChild(r);P.appendChild(q);
+  var info=panel("Website info");info.innerHTML+='<p class="hint">Last updated: <b>'+esc(D.updated||"—")+'</b><br>Website folder: <code>Claude web\\website</code> — me folder eka thamai domain ekata upload karanne.</p>';P.appendChild(info)};
+
+R.covers=function(P){var p=panel("Cover slideshow (Hero)","Images සහ කෙටි videos දෙකම දාන්න පුළුවන්. Video එක ඉවර වුනාම ඊළඟ එකට යනවා. Video 15MB ට අඩු නම් හොඳයි (MP4).");
+  p.appendChild(dropZone("Cover images / short videos (MP4)",function(fs){runUploads(fs,async function(f){var src=await addMedia(f,"cover",2400);D.covers.push({src:src,type:isVid(src)?"video":"image"})},"Adding covers")},"image/*,video/mp4,video/webm"));
+  var g=el("div","mg");if(!D.covers.length)g.appendChild(el("div","empty","Cover ekak naha. Images hari videos add karanna."));
+  D.covers.forEach(function(c,i){var t=thumbEl(c.src);t.appendChild(el("span","num",String(i+1)));t.appendChild(ctls(D.covers,i,function(){D.covers.splice(i,1);changed();render();cleanup(c.src)}));g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+
+R.strip=function(P){var p=panel("Hero image row (yata kotu row eka)","Hero එක යට digatama move වෙන කොටු row එකට ඔයා generate කරපු images. මෙතන දාන images විතරයි ඒ row එකේ පේන්නේ. 16:9 images හොඳයි.");
+  p.appendChild(dropZone("Hero row images",function(fs){runUploads(fs,async function(f){D.strip.push(await addMedia(f,"strip",1600))},"Adding to hero row")},"image/*"));
+  var g=el("div","mg");if(!D.strip.length)g.appendChild(el("div","empty","Images naha. Images naththam site eke kotu row eka penne naha."));
+  D.strip.forEach(function(src,i){var t=thumbEl(src);t.appendChild(el("span","num",String(i+1)));t.appendChild(ctls(D.strip,i,function(){D.strip.splice(i,1);changed();render();cleanup(src)}));g.appendChild(t)});p.appendChild(g);
+  p.appendChild(el("p","hint","Tip: images 8k wadi nam kotu athule photos random widihata maru wenawa. Adu nam ewa repeat wenawa."));P.appendChild(p)};
+
+/* ---- projects ---- */
+function newProject(){var p={id:"p"+Date.now(),name:"New project",date:today(),desc:"",thumb:"",items:[]};D.projects.unshift(p);editProj=p.id;changed();render()}
+R.projects=function(P){if(editProj){var pr=D.projects.filter(function(x){return x.id===editProj})[0];if(pr)return projEditor(P,pr);editProj=null}
+  var top=el("div","row");top.style.marginBottom="18px";var nb=el("button","b","＋ New project");nb.onclick=newProject;top.appendChild(nb);top.appendChild(el("span","si","Projects date එක අනුව auto පිළිවෙලට තියෙනවා: අලුත්ම එක උඩින්. පිළිවෙල මාරු කරන්න project එකේ date එක වෙනස් කරන්න."));P.appendChild(top);
+  var l=el("div","pl");if(!D.projects.length)l.appendChild(el("div","empty","Projects naha. '＋ New project' click karanna."));
+  var dk=function(d){var m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(d||"");return m?(m[1]+(m[2]||"00")+(m[3]||"00")):""};
+  D.projects=D.projects.map(function(p,i){return {p:p,i:i,k:dk(p.date)}}).sort(function(a,b){if(a.k!==b.k){if(!a.k)return 1;if(!b.k)return -1;return a.k<b.k?1:-1}return a.i-b.i}).map(function(x){return x.p});
+  D.projects.forEach(function(p,i){var c=el("div","pc"+(p.hidden?" hid":"")),th=el("div","th"),src=p.thumb||((p.items||[]).filter(function(x){return x.src&&!isVid(x.src)})[0]||{}).src;var yt=!src&&((p.items||[]).filter(function(x){return x.thumb})[0]||{}).thumb;
+    if(src)th.style.backgroundImage="url('"+mediaUrl(src)+"')";else if(yt)th.style.backgroundImage="url('"+yt+"')";c.appendChild(th);
+    var inn=el("div","in");inn.appendChild(el("b",null,p.name||"Untitled"));inn.appendChild(el("small",null,(p.featured?"⭐ ":"")+(p.category||"No category")+" · "+(p.date||"no date")+" · "+(p.items||[]).length+" items"+(p.hidden?" · hidden":"")));c.appendChild(inn);
+    var ct=el("div","ctl");[[p.hidden?"Show":"Hide",function(){p.hidden=!p.hidden;changed();render()}]].forEach(function(o){var b=el("button","b sm ghost",o[0]);b.onclick=function(e){e.stopPropagation();o[1]()};ct.appendChild(b)});c.appendChild(ct);
+    c.onclick=function(){editProj=p.id;render()};l.appendChild(c)});P.appendChild(l)};
+function projEditor(P,p){p.items=p.items||[];
+  var back=el("button","b ghost sm","← All projects");back.onclick=function(){editProj=null;render()};back.style.marginBottom="16px";P.appendChild(back);
+  var info=panel("Project details","Project එකේ නම, දවස (date) සහ විස්තරය.");var cols=el("div","cols");
+  cols.appendChild(field("Project name",p.name,function(v){p.name=v}));cols.appendChild(field("Date (oyata kamathi date eka)",p.date,function(v){p.date=v},{type:"date"}));info.appendChild(cols);
+  info.appendChild(field("Description (optional)",p.desc,function(v){p.desc=v},{area:true,rows:3}));
+  var cats=(D.categories&&D.categories.length?D.categories:["Commercials","Mythology & Devotional","Beauty & Fashion","Short Films"]);var c2=el("div","cols");
+  var cl=el("label","f");cl.appendChild(el("span",null,"Category (site eke filter tab eka)"));var cs=el("select");[""].concat(cats).forEach(function(c){var o=el("option",null,c||"— Other —");o.value=c;cs.appendChild(o)});if(p.category&&cats.indexOf(p.category)<0){var ox=el("option",null,p.category);ox.value=p.category;cs.appendChild(ox)}cs.value=p.category||"";cs.onchange=function(){p.category=cs.value;changed()};cl.appendChild(cs);c2.appendChild(cl);
+  c2.appendChild(field("My role (optional)",p.role,function(v){p.role=v},{ph:"AI & VFX Artist"}));c2.appendChild(field("Tools used (comma walin)",p.tools,function(v){p.tools=v},{ph:"Veo 3, Seedance 2.0, After Effects"}));info.appendChild(c2);
+  var fl=el("label","f");fl.style.cssText="display:flex;gap:10px;align-items:center;margin-top:4px";var fc=el("input");fc.type="checkbox";fc.checked=!!p.featured;fc.onchange=function(){var n=D.projects.filter(function(x){return x.featured&&x!==p}).length;if(fc.checked&&n>=3){toast("Featured projects 3k witharai. Wena ekak ain karala meka danna.",5000);fc.checked=false;return}p.featured=fc.checked;changed()};fl.appendChild(fc);fl.appendChild(document.createTextNode("⭐ Featured — Work eke udinma lokuwata pennanna (max 3, showreel ekatath yanawa)"));info.appendChild(fl);
+  var tr=el("div","row");var tb=el("button","b ghost sm","🖼 Set thumbnail image");tb.onclick=async function(){var f=await pickFiles("image/*");if(!f.length)return;var old=p.thumb;try{p.thumb=await addMedia(f[0],"thumb",1200);changed();render();cleanup(old)}catch(e){toast(e.message)}};tr.appendChild(tb);
+  if(p.thumb){var ti=el("img");ti.src=mediaUrl(p.thumb);ti.style.cssText="height:54px;border-radius:8px";tr.appendChild(ti);var rb=el("button","b ghost sm","Remove thumbnail");rb.onclick=function(){var o=p.thumb;p.thumb="";changed();render();cleanup(o)};tr.appendChild(rb)}else tr.appendChild(el("span","hint","Thumbnail ekak nathnam palaweni image eka use wenawa."));
+  info.appendChild(tr);P.appendChild(info);
+  var md=panel("Videos, thumbnail, character sheets & frames","Site එකේ පිළිවෙල: 1) Video (ලොකුවට) 2) Thumbnail (ලොකුවට) 3) Character Sheets 4) Frames 5) Storyboards 6) Images. Images දාන්න කලින් Type එක තෝරන්න, පස්සේ එක එක image එකේ යට dropdown එකෙනුත් මාරු කරන්න පුළුවන්.");
+  var kr=el("div","row");kr.style.marginBottom="12px";kr.appendChild(el("span",null,"Type:"));var ks=el("select");ks.style.width="auto";["Image","Thumbnail","Character Sheet","Frame","Storyboard"].forEach(function(k){var o=el("option",null,k);ks.appendChild(o)});ks.value=LS.get("lastKind","Image");ks.onchange=function(){LS.set("lastKind",ks.value)};kr.appendChild(ks);md.appendChild(kr);
+  md.appendChild(dropZone("Project files (images / videos)",function(fs){runUploads(fs,async function(f){var src=await addMedia(f,"proj",2000);p.items.push({src:src,kind:isVid(src)?"Video":ks.value})},"Adding to "+p.name)},"image/*,video/mp4,video/webm"));
+  var yr=el("div","panel");yr.style.cssText="background:var(--p2);margin:0 0 16px";yr.appendChild(h('<h3>▶ YouTube / Vimeo video link</h3>'));yr.appendChild(el("span","si","ලොකු videos (60MB ට වැඩි) YouTube එකට Unlisted විදිහට upload කරලා link එක මෙතනට දාන්න. Site එකේම play වෙනවා."));yr.appendChild(h('<p class="hint" style="margin:-6px 0 12px">💡 Video eka podi karanna: desktop eke <b>Compress Video (Isuru VFX)</b> icon ekata video eka <b>drag</b> karanna. Ena <code>_web.mp4</code> file eka udin thiyena box ekata dammama athi.</p>'));
+  var yrow=el("div","row"),yi=el("input");yi.type="url";yi.placeholder="https://youtu.be/…  or  https://vimeo.com/…";yi.style.flex="1";var yb=el("button","b","＋ Add link");
+  yb.onclick=function(){var v=parseVideoLink(yi.value);if(!v){toast("YouTube / Vimeo link eka hariyata danna",4000);return}p.items.push({embed:v.embed,thumb:v.thumb,kind:"Video"});changed();render();toast("✓ Video link added")};
+  yrow.appendChild(yi);yrow.appendChild(yb);yr.appendChild(yrow);md.appendChild(yr);
+  var g=el("div","mg");if(!p.items.length)g.appendChild(el("div","empty","Files naha."));
+  p.items.forEach(function(x,i){var t=itemThumb(x);t.appendChild(ctls(p.items,i,function(){p.items.splice(i,1);changed();render();if(x.src)cleanup(x.src)}));var u=el("div","under"),s=el("select");(x.embed||isVid(x.src)?["Video"]:["Image","Thumbnail","Character Sheet","Frame","Storyboard"]).forEach(function(k){s.appendChild(el("option",null,k))});s.value=x.kind||"Image";if(s.value!==(x.kind||"Image"))s.value=s.options[0].value;s.onchange=function(){x.kind=s.value;changed()};u.appendChild(s);t.appendChild(u);g.appendChild(t)});md.appendChild(g);P.appendChild(md);
+  var dz=panel("Danger zone");var db=el("button","b ghost","🗑 Delete this project");db.onclick=function(){confirmBtn(db,function(){var files=[p.thumb].concat(p.items.map(function(x){return x.src}).filter(Boolean));D.projects=D.projects.filter(function(x){return x!==p});editProj=null;changed();render();files.forEach(cleanup)})};dz.appendChild(db);P.appendChild(dz)}
+
+R.chars=function(P){var p=panel("Character sheets","Web site එකේ row දෙකකට බෙදිලා, දෙපැත්තට move වෙනවා. ← → වලින් පිළිවෙල මාරු කරන්න.");
+  p.appendChild(dropZone("Character sheet images",function(fs){runUploads(fs,async function(f){D.characters.push(await addMedia(f,"char",2400))},"Adding character sheets")},"image/*"));
+  var g=el("div","mg");if(!D.characters.length)g.appendChild(el("div","empty","Character sheets naha."));
+  D.characters.forEach(function(src,i){var t=thumbEl(src);t.appendChild(el("span","num",(i%2?"Row 2":"Row 1")));t.appendChild(ctls(D.characters,i,function(){D.characters.splice(i,1);changed();render();cleanup(src)}));g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+
+R.gallery=function(P){var p=panel("Gallery (images grid)","Stills, concepts, AI art. Image එකට title එකක් දාන්නත් පුළුවන්.");
+  p.appendChild(dropZone("Gallery images",function(fs){runUploads(fs,async function(f){D.gallery.push({src:await addMedia(f,"gal",2000),title:""})},"Adding to gallery")},"image/*"));
+  var g=el("div","mg");if(!D.gallery.length)g.appendChild(el("div","empty","Gallery images naha."));
+  D.gallery.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(D.gallery,i,function(){D.gallery.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+
+function lines(s){return String(s||"").split(/\n|,/).map(function(x){return x.trim()}).filter(Boolean)}
+R.about=function(P){var B=D.brand,A=D.about;
+  var hp=panel("Hero section","Site එක open කරාම මුලින්ම පේන text. *star* දෙකක් අතර දාන වචනය රතු පාටින් පේනවා.");
+  hp.appendChild(field("Small tagline",B.tagline,function(v){B.tagline=v}));
+  hp.appendChild(field("Big title",B.heroTitle,function(v){B.heroTitle=v},{hint:"Example: Create *overthinking* ideas."}));
+  hp.appendChild(field("Short intro",B.heroText,function(v){B.heroText=v},{area:true,rows:3}));
+  var hf=el("div","row");hf.style.marginTop="10px";hf.appendChild(el("span",null,"Hero title font: "+(B.heroFont?"✓ "+B.heroFont.split("/").pop():"Playfair Display (default)")));
+  var hfb=el("button","b ghost sm","Upload hero font (.woff2 / .otf / .ttf)");hfb.onclick=async function(){var f=await pickFiles(".woff2,.woff,.otf,.ttf");if(!f.length)return;var ext=(f[0].name.match(/\.(woff2|woff|otf|ttf)$/i)||[".otf"])[0].toLowerCase();var nm="media/herofont-"+stamp()+ext;try{await writeFile("website/"+nm,f[0]);var old=B.heroFont;B.heroFont=nm;changed();render();if(old)cleanup(old);toast("✓ Hero font updated")}catch(e){toast(e.message)}};hf.appendChild(hfb);
+  if(B.heroFont){var hfr=el("button","b ghost sm","Use default font");hfr.onclick=function(){var o=B.heroFont;B.heroFont="";changed();render();cleanup(o)};hf.appendChild(hfr)}hp.appendChild(hf);
+  hp.appendChild(h('<p class="hint">⚠️ Gewala gaththa font ekak nam, eke <b>webfont / commercial license</b> eka thiyena ekak witharak danna. Site eka publish kalama font file eka online yanawa.</p>'));
+  var bl=el("label","f");bl.style.cssText="display:flex;gap:10px;align-items:center";var bc=el("input");bc.type="checkbox";bc.checked=B.heroBrain!==false;bc.onchange=function(){B.heroBrain=bc.checked;changed()};bl.appendChild(bc);bl.appendChild(document.createTextNode("🧠 Hero eke brain line art animation eka pennanna"));hp.appendChild(bl);
+  P.appendChild(hp);
+  var ip=panel("Logo, photo & name font","Logo එක, ඔයාගේ photo එක, About එකේ දකුණු පැත්තට character PNG එක (background නැති), සහ Contact එකේ නමට font එක.");var r=el("div","row");
+  [["Logo (PNG)","logo"],["My photo","photo"]].forEach(function(o){var w=el("div");w.style.cssText="text-align:center";var cur=o[1]==="logo"?B.logo:A.photo;if(cur){var im=el("img");im.src=mediaUrl(cur);im.style.cssText="height:90px;max-width:200px;object-fit:contain;display:block;margin:0 auto 8px;background:#0d0e17;border-radius:8px;padding:6px"}else im=el("div","hint","(none)");w.appendChild(im);
+    var b=el("button","b ghost sm","Change "+o[0]);b.onclick=async function(){var f=await pickFiles("image/*");if(!f.length)return;try{var src=await addMedia(f[0],o[1],o[1]==="logo"?1200:900,{keep:o[1]==="logo"});var old=cur;if(o[1]==="logo")B.logo=src;else A.photo=src;changed();render();cleanup(old)}catch(e){toast(e.message)}};w.appendChild(b);r.appendChild(w)});
+  var sw=el("div");sw.style.cssText="text-align:center";if(A.sideImage){var sim=el("img");sim.src=mediaUrl(A.sideImage);sim.style.cssText="height:90px;max-width:200px;object-fit:contain;display:block;margin:0 auto 8px;background:repeating-conic-gradient(#3a3c55 0 25%,#2a2c40 0 50%) 0 0/14px 14px;border-radius:8px;padding:4px";sw.appendChild(sim)}else sw.appendChild(el("div","hint","(none)"));
+  var sb=el("button","b ghost sm",A.sideImage?"Change About character (PNG)":"Add About character (PNG)");sb.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=A.sideImage;A.sideImage=await addMedia(f[0],"side",1600);changed();render();cleanup(old)}catch(e){toast(e.message)}};sw.appendChild(sb);
+  if(A.sideImage){var sr=el("button","b ghost sm","Remove");sr.style.marginLeft="6px";sr.onclick=function(){var o=A.sideImage;A.sideImage="";changed();render();cleanup(o)};sw.appendChild(sr)}r.appendChild(sw);
+  var fw=el("div");var fb=el("button","b ghost sm","Change name font (.otf / .ttf)");fb.onclick=async function(){var f=await pickFiles(".otf,.ttf,font/otf,font/ttf");if(!f.length)return;await writeFile("website/assets/namefont.otf",f[0]);toast("✓ Font updated");lvReload()};fw.appendChild(fb);r.appendChild(fw);ip.appendChild(r);P.appendChild(ip);
+  var ap=panel("About text");ap.appendChild(field("Paragraphs (empty line ekak dala paragraphs wen karanna)",(A.paragraphs||[]).join("\n\n"),function(v){A.paragraphs=v.split(/\n\s*\n/).map(function(x){return x.trim()}).filter(Boolean)},{area:true,rows:8}));P.appendChild(ap);
+  var sp=panel("Skills & tools","එක line එකට එකක් (නැත්නම් comma වලින් වෙන් කරන්න).");var c=el("div","cols");
+  c.appendChild(field("Skills",(A.skills||[]).join("\n"),function(v){A.skills=lines(v)},{area:true,rows:7}));
+  c.appendChild(field("AI tools",(A.aiTools||[]).join("\n"),function(v){A.aiTools=lines(v)},{area:true,rows:7}));
+  c.appendChild(field("Software",(A.software||[]).join("\n"),function(v){A.software=lines(v)},{area:true,rows:7}));sp.appendChild(c);P.appendChild(sp)};
+
+function listEditor(P,title,si,arr,fields,blank){var p=panel(title,si);
+  arr.forEach(function(x,i){var b=el("div","le"),hd=el("div","lh");hd.appendChild(el("span",null,"#"+(i+1)));var c=el("div","row");
+    [["↑",function(){move(arr,i,-1)}],["↓",function(){move(arr,i,1)}],["✕",null]].forEach(function(o){var bt=el("button","ib",o[0]);bt.onclick=function(){if(o[1])return o[1]();confirmBtn(bt,function(){arr.splice(i,1);changed();render()})};c.appendChild(bt)});hd.appendChild(c);b.appendChild(hd);
+    var cols=el("div","cols");fields.forEach(function(f){var fe=field(f[1],x[f[0]],function(v){x[f[0]]=v},f[2]);(f[2]&&f[2].area?b:cols).appendChild(fe)});b.insertBefore(cols,b.children[1]);p.appendChild(b)});
+  var ad=el("button","b ghost","＋ Add");ad.onclick=function(){arr.unshift(JSON.parse(JSON.stringify(blank)));changed();render()};p.appendChild(ad);P.appendChild(p)}
+R.exp=function(P){listEditor(P,"Experience","Job එකක් add කරන්න '＋ Add' ඔබන්න. අලුත් එක උඩින්ම එනවා.",D.experience,[["title","Job title"],["company","Company"],["period","Period (e.g. 2024–2025)"],["link","Company website (optional)",{type:"url"}],["desc","Description (optional)",{area:true,rows:2}]],{title:"",company:"",period:"",link:"",desc:""});
+  var xp=panel("Left side character (PNG)","Experience එකේ වම් පැත්තේ හිස් තැනට background නැති PNG එකක්.");var xr=el("div","row");
+  if(D.expSideImage){var xi=el("img");xi.src=mediaUrl(D.expSideImage);xi.style.cssText="height:110px;max-width:220px;object-fit:contain;background:repeating-conic-gradient(#3a3c55 0 25%,#2a2c40 0 50%) 0 0/14px 14px;border-radius:8px;padding:4px";xr.appendChild(xi)}
+  var xb=el("button","b ghost sm",D.expSideImage?"Change character PNG":"Add character PNG");xb.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=D.expSideImage;D.expSideImage=await addMedia(f[0],"side",1600);changed();render();cleanup(old)}catch(e){toast(e.message)}};xr.appendChild(xb);
+  if(D.expSideImage){var xd=el("button","b ghost sm","Remove");xd.onclick=function(){var o=D.expSideImage;D.expSideImage="";changed();render();cleanup(o)};xr.appendChild(xd)}xp.appendChild(xr);P.appendChild(xp);
+  var aw=panel("Award");aw.appendChild(field("Award / nomination",D.award,function(v){D.award=v}));P.appendChild(aw);
+  var ep=panel("Education — right side character (PNG)","Education එකේ දකුණු පැත්තේ හිස් තැනට background නැති PNG එකක්.");var er=el("div","row");
+  if(D.eduSideImage){var ei=el("img");ei.src=mediaUrl(D.eduSideImage);ei.style.cssText="height:110px;max-width:220px;object-fit:contain;background:repeating-conic-gradient(#3a3c55 0 25%,#2a2c40 0 50%) 0 0/14px 14px;border-radius:8px;padding:4px";er.appendChild(ei)}
+  var eb=el("button","b ghost sm",D.eduSideImage?"Change character PNG":"Add character PNG");eb.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=D.eduSideImage;D.eduSideImage=await addMedia(f[0],"side",1600);changed();render();cleanup(old)}catch(e){toast(e.message)}};er.appendChild(eb);
+  if(D.eduSideImage){var edl=el("button","b ghost sm","Remove");edl.onclick=function(){var o=D.eduSideImage;D.eduSideImage="";changed();render();cleanup(o)};er.appendChild(edl)}ep.appendChild(er);P.appendChild(ep);
+  listEditor(P,"Education","",D.education,[["title","Course / qualification"],["place","Institute"]],{title:"",place:""})};
+
+function sideUploader(title,si,key){var p=panel(title,si);var r=el("div","row");
+  if(D[key]){var im=el("img");im.src=mediaUrl(D[key]);im.style.cssText="height:110px;max-width:220px;object-fit:contain;background:repeating-conic-gradient(#3a3c55 0 25%,#2a2c40 0 50%) 0 0/14px 14px;border-radius:8px;padding:4px";r.appendChild(im)}
+  var b=el("button","b ghost sm",D[key]?"Change PNG":"Add PNG");b.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=D[key];D[key]=await addMedia(f[0],"side",1600);changed();render();cleanup(old)}catch(e){toast(e.message)}};r.appendChild(b);
+  if(D[key]){var d=el("button","b ghost sm","Remove");d.onclick=function(){var o=D[key];D[key]="";changed();render();cleanup(o)};r.appendChild(d)}p.appendChild(r);return p}
+R.contact=function(P){var C=D.contact;var p=panel("Contact details");var c=el("div","cols");
+  c.appendChild(field("Emails (one per line)",(C.emails||[]).join("\n"),function(v){C.emails=lines(v)},{area:true,rows:3}));
+  c.appendChild(field("Phone numbers (one per line)",(C.phones||[]).join("\n"),function(v){C.phones=String(v).split("\n").map(function(x){return x.trim()}).filter(Boolean)},{area:true,rows:3}));p.appendChild(c);
+  p.appendChild(field("Location",C.location,function(v){C.location=v}));P.appendChild(p);
+  var s=panel("Social links","Link එක හිස්ව තිබ්බොත් ඒ icon එක site එකේ පේන්නේ නෑ.");var c2=el("div","cols");
+  ["behance","youtube","instagram","linkedin","facebook","tiktok"].forEach(function(k){c2.appendChild(field(k.charAt(0).toUpperCase()+k.slice(1),C.socials[k],function(v){C.socials[k]=v.trim()},{type:"url",ph:"https://"}))});s.appendChild(c2);P.appendChild(s)
+  var cs=el("div","cols");cs.appendChild(sideUploader("Left side character (PNG)","Contact එකේ වම් පැත්තට — background නැති mid shot PNG.","contactLeft"));cs.appendChild(sideUploader("Right side character (PNG)","Contact එකේ දකුණු පැත්තට — background නැති mid shot PNG.","contactRight"));P.appendChild(cs)};
+
+/* ================= Academy ================= */
+R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Academy data load karanna bari una."));return}A.courses=A.courses||[];
+  var vp=panel("🎓 Isuru VFX Academy page","Main site එකෙන් වෙනම page එකක් (academy.html). Visible on කරනකන් කාටවත් පේන්නේ නෑ. දකුණු පැත්තේ preview එකේ ඔයාට විතරක් පේනවා.");
+  var l=el("label","f");l.style.cssText="display:flex;gap:12px;align-items:center;font-size:16px";var cb=el("input");cb.type="checkbox";cb.checked=!!A.visible;cb.onchange=function(){A.visible=cb.checked;changed();render()};l.appendChild(cb);l.appendChild(document.createTextNode(A.visible?"✅ VISIBLE — site eke menu eke 'Academy' link eka penawa":"🔒 HIDDEN — hadala iwara wenakan hangala thiyenawa"));vp.appendChild(l);
+  vp.appendChild(el("p","hint",A.visible?"Online danna Publish Isuru VFX click karanna.":"Iwara unama meka on karala, Publish Isuru VFX click karanna."));P.appendChild(vp);
+  var vpn=panel("Venue logo (udama lokuwata)","Class එක තියෙන තැනේ logo එක — academy page එකේ උඩින්ම ලොකුවට. Dark background නිසා සුදු / light logo එකක් හොඳයි (PNG, background නැති).");var vr=el("div","row");
+  var vsrc=A.venueLogo!=null?A.venueLogo:(window.ACADEMY_DEFAULTS||{}).venueLogo;if(vsrc){var vim=el("img");vim.src=window.SITE_REL+vsrc;vim.style.cssText="height:70px;max-width:280px;object-fit:contain;background:#2B2D42;border-radius:8px;padding:8px";vr.appendChild(vim)}
+  var vb=el("button","b ghost sm",vsrc?"Change venue logo":"Add venue logo");vb.onclick=async function(){var f=await pickFiles("image/png,image/webp,image/svg+xml");if(!f.length)return;try{A.venueLogo=await addMedia(f[0],"venue",1400,{keep:true});changed();render()}catch(e){toast(e.message)}};vr.appendChild(vb);
+  if(vsrc){var vd=el("button","b ghost sm","Remove");vd.onclick=function(){A.venueLogo="";changed();render()};vr.appendChild(vd)}vpn.appendChild(vr);
+  vpn.appendChild(field("Small text under logo",A.venueLabel!=null?A.venueLabel:(window.ACADEMY_DEFAULTS||{}).venueLabel,function(v){A.venueLabel=v},{ph:"Class venue"}));P.appendChild(vpn);
+  var hvp=panel("Cover videos (udinma)","Projects වල තියෙන videos (MP4) academy page එකේ උඩින්ම cover එක විදිහට එකින් එක play වෙනවා. අලුත් project video එකක් දැම්මාම ඒකත් auto එනවා.");var hvl=el("label","f");hvl.style.cssText="display:flex;gap:10px;align-items:center";var hvc=el("input");hvc.type="checkbox";hvc.checked=A.heroVideos!==false;hvc.onchange=function(){A.heroVideos=hvc.checked;changed()};hvl.appendChild(hvc);hvl.appendChild(document.createTextNode("🎬 Play my project videos as the cover"));hvp.appendChild(hvl);P.appendChild(hvp);
+  A.school=A.school||JSON.parse(JSON.stringify((window.ACADEMY_DEFAULTS||{}).school||{show:true}));var SC=A.school;
+  var sp=panel("🏫 weirdo School section","ඔයාගේ 'Your teacher' එකට උඩින්. School එකේ විස්තරය සහ principal ගේ contact.");
+  var sl2=el("label","f");sl2.style.cssText="display:flex;gap:10px;align-items:center";var sc2=el("input");sc2.type="checkbox";sc2.checked=SC.show!==false;sc2.onchange=function(){SC.show=sc2.checked;changed()};sl2.appendChild(sc2);sl2.appendChild(document.createTextNode("Show this section"));sp.appendChild(sl2);
+  var sr=el("div","row");if(SC.photo){var sim=el("img");sim.src=window.SITE_REL+SC.photo;sim.style.cssText="height:110px;width:88px;object-fit:cover;border-radius:10px";sr.appendChild(sim)}var spb=el("button","b ghost sm",SC.photo?"Change photo":"Add photo");spb.onclick=async function(){var f=await pickFiles("image/*");if(!f.length)return;try{SC.photo=await addMedia(f[0],"school",1000);changed();render()}catch(e){toast(e.message)}};sr.appendChild(spb);sp.appendChild(sr);
+  var sc3=el("div","cols");[["title","Section title"],["personName","Name"],["personRole","Role (e.g. Principal & Instructor)"],["phone","Phone"],["facebook","Facebook link"],["fbLabel","Facebook label"],["location","Location"]].forEach(function(f){sc3.appendChild(field(f[1],SC[f[0]],function(v){SC[f[0]]=v}))});sp.appendChild(sc3);
+  sp.appendChild(field("About the school",SC.desc,function(v){SC.desc=v},{area:true,rows:3}));P.appendChild(sp);
+  var hp=panel("Page top (hero)");var c=el("div","cols");
+  c.appendChild(field("Title",A.title,function(v){A.title=v},{hint:"'Academy' wachanaya rathu paatin penawa"}));c.appendChild(field("Big Sinhala headline (සිංහල)",A.siHead!=null?A.siHead:(window.ACADEMY_DEFAULTS||{}).siHead,function(v){A.siHead=v},{hint:"Loku akurin, gold-red paatin penawa. His thibboth penne naha."}));c.appendChild(field("Tagline",A.tagline,function(v){A.tagline=v}));hp.appendChild(c);
+  hp.appendChild(field("Intro text",A.intro,function(v){A.intro=v},{area:true,rows:3}));
+  var c2=el("div","cols");c2.appendChild(field("Class location",A.location,function(v){A.location=v}));c2.appendChild(field("Class size (hero)",A.seats,function(v){A.seats=v},{ph:"Max 15 students per class"}));c2.appendChild(field("WhatsApp number (register)",A.whatsapp,function(v){A.whatsapp=v},{ph:"+94 77 ..."}));c2.appendChild(field("Academy email (academy page only)",A.email!=null?A.email:(window.ACADEMY_DEFAULTS||{}).email,function(v){A.email=v.trim()},{type:"email",hint:"Main site eke email eka meke penne naha."}));hp.appendChild(c2);P.appendChild(hp);
+  var rp=panel("🧾 Registration form — fee & payment details","Academy page එකේ registration form එකේ පේන fee එක සහ ගෙවන්න ඕන bank / eZ Cash විස්තර. ළමයි form එක fill කරාම Studio එකේ 🧾 Registrations page එකට එනවා.");var c3=el("div","cols");
+  c3.appendChild(field("Registration fee",A.regFee!=null?A.regFee:"Rs. 1,000",function(v){A.regFee=v},{ph:"Rs. 1,000"}));rp.appendChild(c3);
+  rp.appendChild(field("Payment details (bank / eZ Cash)",A.payInfo,function(v){A.payInfo=v},{area:true,rows:5,ph:"Bank: ...\nAccount name: ...\nAccount no: ...\nBranch: ...",hint:"Meka his nam form eke 'ask on WhatsApp' kiyala penawa."}));P.appendChild(rp);
+  A.courses.forEach(function(cs,ci){cs.lessons=cs.lessons||[];var cp=panel((ci+1)+". "+(cs.name||"Course"),"Course එකේ විස්තර සහ lesson plan එක.");var dl=el("button","b ghost sm","🗑 Remove this course");dl.style.cssText="float:right;margin-top:-34px";dl.onclick=function(){confirmBtn(dl,function(){A.courses.splice(ci,1);changed();render()})};cp.insertBefore(dl,cp.firstChild);
+    var g=el("div","cols");[["name","Course name"],["level","Level label (Basic / Advanced)"],["type","Class type"],["duration","Duration (e.g. 20 days)"],["fee","Fee (optional, e.g. Rs. 25,000)"],["schedule","Schedule (optional, e.g. Saturdays 9am–1pm)"],["seats","Seats (e.g. Max 15 students)"]].forEach(function(f){g.appendChild(field(f[1],cs[f[0]],function(v){cs[f[0]]=v}))});cp.appendChild(g);
+    var sl=el("label","f");sl.style.cssText="display:flex;gap:10px;align-items:center";var sc=el("input");sc.type="checkbox";sc.checked=!!cs.separate;sc.onchange=function(){cs.separate=sc.checked;changed()};sl.appendChild(sc);sl.appendChild(document.createTextNode("⭐ Show as a separate big section (not with the other course cards)"));cp.appendChild(sl);
+    cp.appendChild(field("Tools (comma separated)",(cs.tools||[]).join(", "),function(v){cs.tools=v.split(",").map(function(x){return x.trim()}).filter(Boolean)},{hint:"Udaharanayak: ChatGPT, Veo 3. Logos 'Tool logos' kotase upload karanna."}));
+    cp.appendChild(field("Short description",cs.desc,function(v){cs.desc=v},{area:true,rows:2}));cp.appendChild(field("Note (green box, e.g. tools / accounts)",cs.note,function(v){cs.note=v},{area:true,rows:2}));
+    cp.appendChild(el("h3",null,"Lessons ("+cs.lessons.length+")"));
+    cs.lessons.forEach(function(ls,li){var b=el("div","le"),hd=el("div","lh");hd.appendChild(el("span",null,"Lesson "+(li+1)));var rr=el("div","row");
+      [["↑",function(){move(cs.lessons,li,-1)}],["↓",function(){move(cs.lessons,li,1)}],["✕",null]].forEach(function(o){var bt=el("button","ib",o[0]);bt.onclick=function(){if(o[1])return o[1]();confirmBtn(bt,function(){cs.lessons.splice(li,1);changed();render()})};rr.appendChild(bt)});hd.appendChild(rr);b.appendChild(hd);
+      b.appendChild(field("Lesson title",ls.t,function(v){ls.t=v}));b.appendChild(field("What students learn",ls.d,function(v){ls.d=v},{area:true,rows:2}));cp.appendChild(b)});
+    var ad=el("button","b ghost","＋ Add lesson");ad.onclick=function(){cs.lessons.push({t:"New lesson",d:""});changed();render()};cp.appendChild(ad);P.appendChild(cp)});
+  var addc=el("button","b ghost","＋ Add another course");addc.onclick=function(){A.courses.push({id:"c"+Date.now(),name:"New course",level:"",type:"Physical class",duration:"",fee:"",schedule:"",seats:"",desc:"",note:"",lessons:[]});changed();render()};P.appendChild(addc);
+  A.toolLogos=A.toolLogos||{};var names=[];A.courses.forEach(function(c){(c.tools||[]).forEach(function(n){if(names.indexOf(n)<0)names.push(n)})});
+  var tl=panel("🧩 Tool logos","Tool එකේ official logo එක (PNG / SVG, කොටුවට ගැලපෙන square එකක් හොඳයි) එක පාරක් upload කරාම, ඒ tool එක තියෙන හැම course එකකම පේනවා. Logo නැත්නම් නම විතරක් පේනවා.");var tg=el("div","mg");
+  names.forEach(function(n){var cell=el("div","le");cell.style.cssText="display:flex;align-items:center;gap:10px;margin:0";var lg=A.toolLogos[n];
+    if(lg){var im=el("img");im.src=window.SITE_REL+lg;im.style.cssText="width:40px;height:40px;object-fit:contain;background:#fff;border-radius:8px;padding:3px";cell.appendChild(im)}else{var ph=el("div");ph.textContent=n.charAt(0);ph.style.cssText="width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;background:var(--ac);font-weight:700";cell.appendChild(ph)}
+    var nb=el("div");nb.style.flex="1";nb.appendChild(el("b",null,n));var bs=el("div","row");bs.style.cssText="gap:6px;margin-top:4px";var ub=el("button","b ghost sm",lg?"Change":"Upload logo");ub.onclick=async function(){var f=await pickFiles("image/png,image/webp,image/svg+xml,image/jpeg");if(!f.length)return;try{A.toolLogos[n]=await addMedia(f[0],"tool",256,{keep:/svg/.test(f[0].type)});changed();render()}catch(e){toast(e.message)}};bs.appendChild(ub);
+    if(lg){var rb2=el("button","b ghost sm","✕");rb2.onclick=function(){delete A.toolLogos[n];changed();render()};bs.appendChild(rb2)}nb.appendChild(bs);cell.appendChild(nb);tg.appendChild(cell)});
+  if(!names.length)tg.appendChild(el("div","empty","Courses walata tools danna."));tl.appendChild(tg);P.appendChild(tl);
+  var rs=panel("Reset");var rb=el("button","b ghost sm","↺ Reset Academy to default text");rb.onclick=function(){confirmBtn(rb,function(){var vis=A.visible;D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.academy.visible=vis;changed();render()})};rs.appendChild(rb);P.appendChild(rs)};
+
+/* ================= AI Studio ================= */
+function claudePrompt(task){return "Mage \"Isuru VFX\" portfolio website eka mage computer eke \"E:\\Claude web\\website\" folder eke thiyenawa (index.html, assets/style.css, assets/site.js, data.js — content okkoma data.js eke). Website eka manage karanna \"E:\\Claude web\\studio\" eke Isuru VFX Studio software eka thiyenawa.\n\nMata karanna one wenasa:\n"+task+"\n\nPrashna thiyenawa nam Sinhala akuren ahanna. Mama Singlish walin uththara dennam.";}
+R.ai=function(P){var keys=LS.get("keys",{});
+  var cp=panel("Claude — change the website","ඔයාට ඕන වෙනස Singlish වලින් ලියන්න. Claude open වෙලා ඒක කරන්න උදව් කරනවා.");
+  var ta=el("textarea");ta.rows=4;ta.placeholder="Example: Contact section eke WhatsApp button ekak danna";ta.value=LS.get("claudeDraft","");ta.oninput=function(){LS.set("claudeDraft",ta.value)};cp.appendChild(ta);
+  var r=el("div","row");r.style.marginTop="12px";
+  var ob=el("button","b","💬 Open Claude with this");ob.onclick=async function(){var t=claudePrompt(ta.value||"(wenasa liyanna)");try{await navigator.clipboard.writeText(t)}catch(e){}window.open("https://claude.ai/new?q="+encodeURIComponent(t),"_blank");toast("Claude open una. Prompt eka copy wela thiyenne — one nam Ctrl+V karanna.",5000)};r.appendChild(ob);
+  var cb=el("button","b ghost","📋 Copy prompt");cb.onclick=async function(){try{await navigator.clipboard.writeText(claudePrompt(ta.value));toast("Copied ✓")}catch(e){toast("Copy bari una")}};r.appendChild(cb);
+  var ab=el("button","b dark","⚡ Let Claude edit directly (API)");ab.onclick=function(){claudeDirect(ta.value)};if(!keys.claude){ab.disabled=true;ab.title="Settings eke Claude API key eka danna"}r.appendChild(ab);cp.appendChild(r);
+  cp.appendChild(h('<p class="hint" style="margin-top:14px">💡 <b>Hondama widiha:</b> Claude desktop app eke chat ekak patan aran, <b>+ → Add folder</b> walin <code>E:\\Claude web</code> folder eka add karanna. Ethakota Claude ta files kelinma wenas karanna puluwan. "Let Claude edit directly" button eka wada karanne Settings eke Claude API key ekak dammoth witharai.</p>'));P.appendChild(cp);
+  var gp=panel("ChatGPT — images & text","ChatGPT එකෙන් images හදලා, Download කරලා, Gallery / Character Sheets වලට drag කරන්න.");
+  var g2=el("textarea");g2.rows=4;g2.placeholder="Example: Cinematic poster of Lord Katharagama descending from golden clouds, 16:9";g2.value=LS.get("gptDraft","");g2.oninput=function(){LS.set("gptDraft",g2.value)};gp.appendChild(g2);
+  var r2=el("div","row");r2.style.marginTop="12px";
+  var o2=el("button","b","🎨 Open ChatGPT with this");o2.onclick=async function(){try{await navigator.clipboard.writeText(g2.value)}catch(e){}window.open("https://chatgpt.com/?q="+encodeURIComponent(g2.value),"_blank");toast("ChatGPT open una. Prompt eka copy wela thiyenne.",4000)};r2.appendChild(o2);
+  var gi=el("button","b dark","🖼 Generate image here (API)");gi.onclick=function(){gptImage(g2.value)};var gt=el("button","b dark","✍ Write text here (API)");gt.onclick=function(){gptText(g2.value)};if(!keys.openai){gi.disabled=gt.disabled=true;gi.title=gt.title="Settings eke OpenAI API key eka danna"}r2.appendChild(gi);r2.appendChild(gt);gp.appendChild(r2);
+  var out=el("div");out.id="aiOut";gp.appendChild(out);P.appendChild(gp);
+  if(!keys.claude||!keys.openai)P.appendChild(h('<div class="panel"><h3>API keys gana</h3><p class="hint">Danata buttons walin Claude.ai saha ChatGPT.com open wenawa (oyage subscriptions walin). Passe kawadahari <b>API key</b> ekak gaththoth (<code>console.anthropic.com</code> / <code>platform.openai.com</code>), Settings eke dammama software eka athulema images generate karanna saha site eka wenas karanna puluwan.</p></div>'))};
+
+async function gptImage(prompt){var k=LS.get("keys",{}).openai,cfg=LS.get("cfg",{});if(!prompt.trim())return toast("Prompt eka liyanna");var o=$("#aiOut");o.innerHTML='<p class="hint">Generating image… (30–60s)</p>';
+  try{var r=await fetch("https://api.openai.com/v1/images/generations",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+k},body:JSON.stringify({model:cfg.imgModel||"gpt-image-1",prompt:prompt,size:cfg.imgSize||"1536x1024",n:1})});var j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+    var b64=j.data[0].b64_json,bin=atob(b64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);var blob=new Blob([u8],{type:"image/png"}),url=URL.createObjectURL(blob);
+    o.innerHTML="";var im=el("img","genimg");im.src=url;o.appendChild(im);var r2=el("div","row");
+    [["＋ Gallery",function(f){return addMedia(f,"gal",2000).then(function(s){D.gallery.push({src:s,title:""})})}],["＋ Character sheets",function(f){return addMedia(f,"char",2400).then(function(s){D.characters.push(s)})}],["＋ Cover slideshow",function(f){return addMedia(f,"cover",2400).then(function(s){D.covers.push({src:s,type:"image"})})}],["💾 Save to Downloads folder",null]].forEach(function(a){var b=el("button","b ghost sm",a[0]);b.onclick=async function(){var f=new File([blob],"chatgpt-"+stamp()+".png",{type:"image/png"});if(!a[1]){var l=el("a");l.href=url;l.download=f.name;l.click();return}await a[1](f);changed();toast("✓ Added");b.disabled=true};r2.appendChild(b)});o.appendChild(r2)}
+  catch(e){o.innerHTML='<p class="hint" style="color:var(--ac)">Error: '+esc(e.message)+"</p>"}}
+async function gptText(prompt){var k=LS.get("keys",{}).openai,cfg=LS.get("cfg",{});if(!prompt.trim())return toast("Prompt eka liyanna");var o=$("#aiOut");o.innerHTML='<p class="hint">Writing…</p>';
+  try{var r=await fetch("https://api.openai.com/v1/chat/completions",{method:"POST",headers:{"Content-Type":"application/json",Authorization:"Bearer "+k},body:JSON.stringify({model:cfg.txtModel||"gpt-4o-mini",messages:[{role:"system",content:"You write short, polished English copy for the portfolio website of Isuru Sampath (Isuru VFX), a Sri Lankan VFX, 3D and AI artist focused on mythological and cultural storytelling. The user may write in Singlish (Sinhala in Latin letters); answer with the final website text only."},{role:"user",content:prompt}]})});var j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+    var t=j.choices[0].message.content;o.innerHTML="";var d=el("div","out",t);d.style.marginTop="14px";o.appendChild(d);var b=el("button","b ghost sm","📋 Copy text");b.style.marginTop="10px";b.onclick=function(){navigator.clipboard.writeText(t);toast("Copied ✓")};o.appendChild(b)}
+  catch(e){o.innerHTML='<p class="hint" style="color:var(--ac)">Error: '+esc(e.message)+"</p>"}}
+async function claudeDirect(task){var k=LS.get("keys",{}).claude,cfg=LS.get("cfg",{});if(!task.trim())return toast("Wenasa liyanna");
+  var files=["index.html","assets/style.css","assets/site.js","data.js"],cont="";for(var i=0;i<files.length;i++){cont+="\n\n=== FILE: "+files[i]+" ===\n"+(await readText("website/"+files[i]))}
+  modal('<h3>Claude is working…</h3><p class="hint">Wenasa hadanawa. Podi welawak yai (30s–2min).</p><div class="prog"><i style="width:60%"></i></div>');
+  var sys="You edit a static portfolio website for Isuru Sampath (Isuru VFX). Files are given below. Content lives in data.js as `window.SITE = {JSON};` and is also edited by a desktop app, so keep data.js as valid JSON in that exact form and keep every existing field. Keep all existing features working (watermark, download protection, character sheet rows, gallery, project viewer, cover slideshow with videos, snow). The user writes in Singlish (Sinhala in Latin letters) or English. Reply with ONLY one JSON object, no markdown: {\"message\":\"short summary of what you changed, in simple Singlish\",\"files\":{\"<path>\":\"<full new file content>\"}}. Include only files you changed, with their complete new content. If the request is unclear, return {\"message\":\"<your question in Sinhala script>\",\"files\":{}}.";
+  try{var r=await fetch("https://api.anthropic.com/v1/messages",{method:"POST",headers:{"content-type":"application/json","x-api-key":k,"anthropic-version":"2023-06-01","anthropic-dangerous-direct-browser-access":"true"},body:JSON.stringify({model:cfg.claudeModel||"claude-sonnet-5-5",max_tokens:24000,system:sys,messages:[{role:"user",content:"Change request: "+task+"\n\nCurrent files:"+cont}]})});
+    var j=await r.json();if(!r.ok)throw new Error((j.error&&j.error.message)||r.status);
+    var txt=j.content.map(function(c){return c.text||""}).join(""),s=txt.indexOf("{"),e=txt.lastIndexOf("}");var res=JSON.parse(txt.slice(s,e+1));
+    var names=Object.keys(res.files||{}).filter(function(n){return files.indexOf(n)>=0});
+    var m=modal('<h3>Claude says</h3><div class="out"></div><p class="hint" style="margin-top:12px">'+(names.length?"Changed files: <b>"+esc(names.join(", "))+"</b>":"No files changed.")+'</p><div class="row" style="margin-top:14px"></div>');$(".out",m).textContent=res.message||"";
+    var rw=$(".row",m);if(names.length){var ap=el("button","b","✓ Apply changes");ap.onclick=async function(){if(res.files["data.js"]){try{JSON.parse(res.files["data.js"].replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,""))}catch(er){toast("data.js eka waradi. Apply kale naha.",5000);return}}
+        var st=stamp();for(var n=0;n<names.length;n++){try{await writeFile("backups/ai-"+st+"/"+names[n],await readText("website/"+names[n]))}catch(er){}await writeFile("website/"+names[n],res.files[names[n]])}
+        if(res.files["data.js"])await loadData();closeModal();render();lvReload();toast("✓ Changes applied. Backup: backups/ai-"+st,5000)};rw.appendChild(ap)}
+    var cl=el("button","b ghost","Close");cl.onclick=closeModal;rw.appendChild(cl)}
+  catch(e){modal('<h3>Error</h3><p class="hint">'+esc(e.message)+'</p><button class="b ghost" onclick="closeModal()">Close</button>')}}
+
+/* ================= Publish ================= */
+async function zipWebsite(prog){var zip=new JSZip();var list=[];
+  async function walk(dir,pre){for await(var ent of dir.values()){if(ent.kind==="directory")await walk(ent,pre+ent.name+"/");else list.push([pre+ent.name,ent])}}
+  await walk(await dirOf("website"),"");
+  for(var i=0;i<list.length;i++){if(prog)prog(i,list.length);zip.file(list[i][0],await list[i][1].getFile())}
+  return zip.generateAsync({type:"blob",compression:"STORE"})}
+R.publish=function(P){var cfg=LS.get("cfg",{});
+  var a=panel("1. Website folder eka (offline)","ඔයාගේ site එක සම්පූර්ණයෙන්ම තියෙන්නේ E:\\Claude web\\website folder එකේ. Internet නැතුවත් index.html open කරලා බලන්න පුළුවන්.");
+  var r=el("div","row");var pv=el("button","b ghost","👁 Preview");pv.onclick=function(){$("#previewBtn").click()};r.appendChild(pv);
+  var zb=el("button","b ghost","📦 Make ZIP (exports folder)");zb.onclick=async function(){if(dirty)await save();modal('<h3>Making ZIP…</h3><p id="upm" class="hint"></p><div class="prog"><i id="upp"></i></div>');try{var b=await zipWebsite(function(i,n){$("#upp").style.width=(i/n*100)+"%";$("#upm").textContent=i+" / "+n});var nm="exports/isuru-vfx-website-"+stamp()+".zip";await writeFile(nm,b);closeModal();toast("✓ Saved: Claude web\\"+nm.replace("/","\\"),6000)}catch(e){closeModal();toast("Error: "+e.message,6000)}};r.appendChild(zb);a.appendChild(r);P.appendChild(a);
+  var n=panel("2. Netlify ekata one-click publish (FREE)","Netlify කියන්නේ නොමිලේ site එක online දාන්න පුළුවන් තැනක්. ඔයාගේ domain එකත් ඒකට සම්බන්ධ කරන්න පුළුවන්.");
+  n.appendChild(h('<ol class="steps hint"><li><b>app.netlify.com</b> eke free account ekak hadanna.</li><li>Palaweni parata: <b>Sites → Add new site → Deploy manually</b> walata, me software eken haduwa ZIP eka (hari <code>website</code> folder eka) drag karanna. Site eka hadenawa (e.g. <code>isuruvfx.netlify.app</code>).</li><li><b>User settings → Applications → Personal access tokens → New access token</b> eken token ekak hadala pahala danna.</li><li>Site eke nama (e.g. <code>isuruvfx.netlify.app</code>) pahala danna.</li><li>Ita passe hama welema <b>🚀 Publish now</b> click kalama site eka update wenawa.</li><li>Own domain eka (isuruvfx.com): <b>🌐 Domain &amp; Backup</b> page eka balanna.</li></ol>'));
+  var c=el("div","cols");c.appendChild(field("Netlify access token",cfg.nlToken,function(v){cfg.nlToken=v.trim();LS.set("cfg",cfg)},{type:"password"}));c.appendChild(field("Site name / ID",cfg.nlSite,function(v){cfg.nlSite=v.trim();LS.set("cfg",cfg)},{ph:"isuruvfx.netlify.app"}));n.appendChild(c);
+  var pb=el("button","b","🚀 Publish now");pb.onclick=async function(){cfg=LS.get("cfg",{});if(!cfg.nlToken||!cfg.nlSite)return toast("Token eka saha site name eka danna");if(dirty)await save();modal('<h3>Publishing…</h3><p id="upm" class="hint">Preparing files</p><div class="prog"><i id="upp"></i></div>');
+    try{var b=await zipWebsite(function(i,n2){$("#upp").style.width=(i/n2*60)+"%"});$("#upm").textContent="Uploading to Netlify…";$("#upp").style.width="80%";
+      var res=await fetch("https://api.netlify.com/api/v1/sites/"+encodeURIComponent(cfg.nlSite)+"/deploys",{method:"POST",headers:{"Content-Type":"application/zip",Authorization:"Bearer "+cfg.nlToken},body:b});var j=await res.json().catch(function(){return{}});if(!res.ok)throw new Error(j.message||("HTTP "+res.status));
+      LS.set("lastPublish",new Date().toISOString());closeModal();modal('<h3>🎉 Published!</h3><p>Site eka online update una.</p><p><a class="b" target="_blank" href="'+esc(j.ssl_url||j.deploy_ssl_url||("https://"+cfg.nlSite))+'">Open live site</a> <button class="b ghost" onclick="closeModal()">Close</button></p>')}
+    catch(e){closeModal();var net=/fetch|network|Load failed/i.test(e.message);modal('<h3>'+(net?'Netlify eka browser eken block karanawa':'Publish failed')+'</h3>'+(net?'<p>Kamak naha! Publish karanna <b>desktop eke "Publish Isuru VFX"</b> icon eka (nathnam <code>E:\\Claude web</code> folder eke <b>Publish Website to Netlify.bat</b>) double-click karanna.</p><p class="hint">Palaweni parata eka token eka saha site name eka ahanawa. Ilanga parawala kelinma publish wenawa.</p>':'<p class="hint">'+esc(e.message)+'</p><p class="hint">Token eka saha site name eka check karanna. Nathnam desktop eke "Publish Isuru VFX" icon eka use karanna.</p>')+'<button class="b ghost" onclick="closeModal()">Close</button>')}};
+  n.appendChild(pb);n.appendChild(h('<p class="hint" style="margin-top:12px">💡 Publish now wada nathnam: desktop eke <b>"Publish Isuru VFX"</b> icon eka double-click karanna (nathnam <code>Publish Website to Netlify.bat</code>). Eka Windows eken kelinma publish karanawa.</p>'));var lp=LS.get("lastPublish",null);if(lp)n.appendChild(el("p","hint","Last published: "+new Date(lp).toLocaleString()));P.appendChild(n);
+  var t3=panel("3. Domain, 2nd hosting & backup","isuruvfx.com domain එක, ලංකාවේ hosting එකක් (cPanel/FTP) සහ backups — ඔක්කොම 🌐 Domain & Backup page එකේ.");var gb=el("button","b ghost","🌐 Open Domain & Backup");gb.onclick=function(){go("host")};t3.appendChild(gb);P.appendChild(t3)};
+
+/* ================= Settings ================= */
+R.settings=function(P){var S=D.settings;
+  var w=panel("Website options");
+  [["snow","❄ Christmas snow"],["watermark","🔒 ISURU VFX watermark on images"],["protect","🛡 Block right-click / download"]].forEach(function(o){var l=el("label","f");l.style.cssText="display:flex;gap:10px;align-items:center";var c=el("input");c.type="checkbox";c.checked=S[o[0]]!==false;c.onchange=function(){S[o[0]]=c.checked;changed()};l.appendChild(c);l.appendChild(document.createTextNode(o[1]));w.appendChild(l)});
+  w.appendChild(field("Snow until (date)",S.snowUntil,function(v){S.snowUntil=v},{type:"date"}));P.appendChild(w);
+  var keys=LS.get("keys",{}),cfg=LS.get("cfg",{});
+  var k=panel("AI connections (optional)","API keys මේ computer එකේ විතරයි save වෙන්නේ. Website එකට යන්නේ නෑ.");var c=el("div","cols");
+  c.appendChild(field("Claude API key (console.anthropic.com)",keys.claude,function(v){keys.claude=v.trim();LS.set("keys",keys)},{type:"password",ph:"sk-ant-…"}));
+  c.appendChild(field("OpenAI API key (platform.openai.com)",keys.openai,function(v){keys.openai=v.trim();LS.set("keys",keys)},{type:"password",ph:"sk-…"}));
+  c.appendChild(field("Claude model",cfg.claudeModel||"claude-sonnet-5-5",function(v){cfg.claudeModel=v.trim();LS.set("cfg",cfg)}));
+  c.appendChild(field("ChatGPT image model",cfg.imgModel||"gpt-image-1",function(v){cfg.imgModel=v.trim();LS.set("cfg",cfg)}));
+  c.appendChild(field("ChatGPT text model",cfg.txtModel||"gpt-4o-mini",function(v){cfg.txtModel=v.trim();LS.set("cfg",cfg)}));
+  k.appendChild(c);k.appendChild(el("p","hint","(Me fields walata type karana dewal save wenna 'Saved' pill eka penne naha — eka kelinma save wenawa.)"));P.appendChild(k);
+  var im=panel("Import from old Claude website","පරණ site එකේ 'Download backup' ZIP එක මෙතනට දාන්න. Covers, character sheets, photo, logo, font ඔක්කොම එනවා.");
+  im.appendChild(dropZone("Old site backup ZIP (isuru-vfx-backup.zip)",function(fs){importOld(fs[0])},".zip,application/zip",false));P.appendChild(im);
+  var f=panel("Folder");f.appendChild(el("p","hint","Connected folder: "+(root?root.name:"—")+". Backups save wenne: Claude web\\backups"));var ch=el("button","b ghost sm","Change folder");ch.onclick=async function(){try{var hd=await window.showDirectoryPicker({id:"claudeweb",mode:"readwrite"});await useRoot(hd)}catch(e){}};f.appendChild(ch);P.appendChild(f)};
+
+async function importOld(file){if(!file)return;modal('<h3>Importing old site…</h3><p id="upm" class="hint"></p><div class="prog"><i id="upp"></i></div>');
+  try{var z=await JSZip.loadAsync(file),meta=JSON.parse(await z.file("backup.json").async("string")),files=meta.files||{};
+    var map={},ids=Object.keys(files),n=0;
+    async function get(id,prefix){if(!id||!files[id])return "";if(map[id])return map[id];var zf=z.file(files[id].name);if(!zf)return "";var b=await zf.async("blob");var f=new File([b],files[id].name,{type:files[id].type||""});n++;$("#upm").textContent=n+" / "+ids.length;$("#upp").style.width=(n/ids.length*100)+"%";
+      if(prefix==="font"){await writeFile("website/assets/namefont.otf",f);return map[id]="font"}var p="media/"+prefix+"-"+id.slice(0,10)+"."+(files[id].name.split(".").pop());await writeFile("website/"+p,f);return map[id]=p}
+    var s=meta.site||{};
+    for(var i=0;i<(s.covers||[]).length;i++){var p=await get(s.covers[i],"cover");if(p&&!D.covers.some(function(c){return c.src===p}))D.covers.push({src:p,type:"image"})}
+    for(i=0;i<(s.chars||[]).length;i++){p=await get(s.chars[i],"char");if(p&&D.characters.indexOf(p)<0)D.characters.push(p)}
+    if(s.portrait){p=await get(s.portrait,"photo");if(p)D.about.photo=p}
+    if(meta.logo){p=await get(meta.logo,"logo");if(p)D.brand.logo=p}
+    if(meta.font)await get(meta.font,"font");
+    for(var j=0;j<(meta.projects||[]).length;j++){var op=meta.projects[j],np={id:"p"+Date.now()+j,name:op.name||"Project",date:op.date||"",desc:"",thumb:"",items:[]};np.thumb=await get(op.thumb,"thumb");for(var q=0;q<(op.items||[]).length;q++){var it=op.items[q],sp=await get(it.assetId,"proj");if(sp)np.items.push({src:sp,kind:it.kind||"Image"})}D.projects.push(np)}
+    closeModal();changed();render();toast("✓ Import done! "+n+" files",5000)}
+  catch(e){closeModal();toast("Import failed: "+e.message,7000)}}
+
+/* ================= Live preview (right side) ================= */
+var LV={mode:LS.get("lvMode","desk"),hidden:LS.get("lvHidden",false),hash:"",ready:false};
+var PAGE_FILE={academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
+function lvFit(){var st=$("#lvStage"),f=$("#lvFrame");if(!st||LV.hidden)return;var W=st.clientWidth,H=st.clientHeight,fw,fh,s;if(!W||!H)return;st.classList.toggle("mob",LV.mode==="mob");
+  if(LV.mode==="mob"){fw=390;fh=844;s=Math.min((W-50)/fw,(H-50)/fh,1);f.style.width=fw+"px";f.style.height=fh+"px";f.style.transform="scale("+s+")";f.style.left=Math.round((W-fw*s)/2)+"px";f.style.top=Math.round((H-fh*s)/2)+"px"}
+  else{fw=1440;s=W/fw;f.style.width=fw+"px";f.style.height=Math.ceil(H/s)+"px";f.style.transform="scale("+s+")";f.style.left="0";f.style.top="0"}
+  document.querySelectorAll(".lvbar [data-m]").forEach(function(b){b.classList.toggle("on",b.dataset.m===LV.mode)})}
+function lvFlash(){var st=$("#lvStage");var fl=$(".flash",st);if(!fl){fl=el("span","flash","Updated ✓");st.appendChild(fl)}fl.classList.add("on");clearTimeout(fl._t);fl._t=setTimeout(function(){fl.classList.remove("on")},1400)}
+function lvReload(keepScroll){if(LV.hidden||!root||!LV.ready)return;var f=$("#lvFrame"),sy=null;
+  if(keepScroll!==false){try{sy=f.contentWindow.scrollY}catch(e){}}
+  f.onload=function(){if(sy!=null){try{f.contentWindow.scrollTo({top:sy,behavior:"instant"})}catch(e){}}lvFlash()};
+  f.src=window.SITE_REL+(PAGE_FILE[page]||"index.html")+"?preview=1&v="+Date.now()+(keepScroll===false&&LV.hash?"#"+LV.hash:"")}
+function lvGo(p){var hsh=PAGE_HASH[p]||"",fk=PAGE_FILE[p]||"index.html";if(hsh===LV.hash&&fk===LV.file&&LV.ready)return;LV.hash=hsh;LV.file=fk;lvReload(false)}
+function lvApply(){$("#live").classList.toggle("off",LV.hidden);$("#lvShow").style.display=LV.hidden?"":"none";if(!LV.hidden){lvFit();lvReload(false)}}
+function lvInit(){if(LV.ready)return;LV.ready=true;LV.hash=PAGE_HASH[page]||"";lvApply()}
+document.querySelectorAll(".lvbar [data-m]").forEach(function(b){b.onclick=function(){LV.mode=b.dataset.m;LS.set("lvMode",LV.mode);lvFit()}});
+$("#lvRef").onclick=function(){lvReload()};
+$("#lvHide").onclick=function(){LV.hidden=true;LS.set("lvHidden",true);lvApply()};
+$("#lvShow").onclick=function(){LV.hidden=false;LS.set("lvHidden",false);lvApply()};
+window.addEventListener("resize",lvFit);
+if(window.ResizeObserver)new ResizeObserver(lvFit).observe($("#lvStage"));
+
+/* ================= Website visitors (Abacus counter) ================= */
+var VIS={NS:"isuruvfx-site",API:"https://abacus.jasoncameron.dev/get/isuruvfx-site/",data:null,loading:false};
+function visDay(off){var t=new Date(Date.now()-off*86400000);return t.toLocaleDateString("en-CA",{timeZone:"Asia/Colombo"}).replace(/-/g,"")}
+async function visGet(k){try{var r=await fetch(VIS.API+k,{cache:"no-store"});if(r.status===404)return 0;if(!r.ok)return null;var j=await r.json();return +j.value||0}catch(e){return null}}
+async function loadVisitors(force){if(VIS.loading)return VIS.data;if(VIS.data&&!force&&Date.now()-VIS.data.t<60000)return VIS.data;VIS.loading=true;
+  try{var days=[];for(var i=6;i>=0;i--)days.push(visDay(i));
+    var keys=["visitors","views","m-"+days[6].slice(0,6)].concat(days.map(function(x){return "d-"+x}));
+    var vals=await Promise.all(keys.map(visGet));if(vals.every(function(v){return v===null}))throw new Error("offline");
+    VIS.data={t:Date.now(),total:vals[0]||0,views:vals[1]||0,month:vals[2]||0,days:days.map(function(d,i){return {d:d,v:vals[3+i]||0}})};
+    VIS.data.today=VIS.data.days[6].v}
+  catch(e){VIS.data={t:Date.now(),error:true}}
+  VIS.loading=false;return VIS.data}
+function visSignal(){var v=VIS.data;if(!v||v.error)return;var last=LS.get("visLastTotal",null),nw=last===null?0:Math.max(0,v.total-last);
+  var b=document.querySelector('#menu button[data-p="dash"] .tx');if(b){var badge=document.getElementById("visBadge");if(!badge){badge=el("span","visbadge");badge.id="visBadge";b.appendChild(badge)}badge.textContent=nw>0?"+"+nw:"";badge.style.display=nw>0?"":"none"}
+  return nw}
+async function visOnOpen(){var d=await loadVisitors(true);if(!d)return;var nw=visSignal();if(nw>0)toast("🔔 "+nw+" new visitor"+(nw>1?"s":"")+" since last time!",6000);if(page==="dash")render()}
+function visPanel(P){var p=panel("👀 Website visitors","ඔයාගේ online site එක (isuruvfx.netlify.app) බලපු අය. මේකට ඔයාගේ නම, phone එක වගේ කිසිම personal දෙයක් save වෙන්නේ නෑ, ගණන විතරයි.");P.appendChild(p);
+  var v=VIS.data;if(!v){p.appendChild(el("p","hint","Loading…"));if(!VIS.loading)loadVisitors().then(function(d){if(!d)return;visSignal();if(page==="dash")render()});return}
+  if(v.error){p.appendChild(el("p","hint","Visitor counts load karanna bari una. Internet connection eka check karanna."));}
+  else{var last=LS.get("visLastTotal",null),nw=last===null?0:Math.max(0,v.total-last);
+    if(nw>0){var al=el("div","visnew");al.textContent="🔔 Oya anthimata balapu welawata passe aluth visitors "+nw+" denek awilla!";p.appendChild(al)}
+    var st=el("div","stats");[["Today",v.today],["Last 7 days",v.days.reduce(function(a,x){return a+x.v},0)],["This month",v.month],["All visitors",v.total],["Page views",v.views]].forEach(function(s){var d=el("div","stat");d.innerHTML="<b>"+s[1]+"</b><span>"+s[0]+"</span>";st.appendChild(d)});p.appendChild(st);
+    var mx=Math.max.apply(null,v.days.map(function(x){return x.v}).concat([1])),ch=el("div","vischart");
+    v.days.forEach(function(x,i){var col=el("div","vc"),bar=el("i");bar.style.height=Math.max(3,Math.round(x.v/mx*100))+"%";bar.title=x.v+" visitors";var lab=new Date(x.d.slice(0,4)+"-"+x.d.slice(4,6)+"-"+x.d.slice(6)+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short"});col.appendChild(el("span","vn",String(x.v)));col.appendChild(bar);col.appendChild(el("span","vl",i===6?"Today":lab));ch.appendChild(col)});p.appendChild(ch)}
+  var r=el("div","row");r.style.marginTop="14px";var rb=el("button","b ghost sm","⟳ Refresh");rb.onclick=async function(){rb.disabled=true;await loadVisitors(true);visSignal();render()};r.appendChild(rb);
+  if(v&&!v.error){var mk=el("button","b ghost sm","✓ Mark as seen");mk.onclick=function(){LS.set("visLastTotal",v.total);visSignal();render()};r.appendChild(mk)}p.appendChild(r);
+  p.appendChild(h('<p class="hint" style="margin-top:12px">💡 Oyage visits count wenna epa nam: oyage phone eken saha computer eken ekaparak <code>https://isuruvfx.netlify.app/?me=1</code> open karanna. Ethakota e device eke visits count wenne naha.</p>'))}
+
+/* ================= Academy registrations (Netlify Forms -> sync-registrations.ps1 -> registrations/) ================= */
+var REG={list:[],st:{},sync:null,mt:0,tab:"all",filt:"all",q:"",loaded:false,urls:{}};
+async function regLoad(){try{var f=await readFile("registrations/registrations.json");if(f.lastModified===REG.mt&&REG.loaded)return false;REG.mt=f.lastModified;var t=(await f.text()).replace(/^﻿/,"");REG.list=JSON.parse(t||"[]")||[];if(!Array.isArray(REG.list))REG.list=[REG.list]}catch(e){REG.list=REG.list||[]}
+  try{REG.st=JSON.parse((await readText("registrations/status.json")).replace(/^﻿/,""))||{}}catch(e){REG.st=REG.st||{}}
+  try{REG.sync=JSON.parse((await readText("registrations/last-sync.json")).replace(/^﻿/,""))}catch(e){REG.sync=null}
+  REG.list.sort(function(a,b){return String(b.created).localeCompare(String(a.created))});REG.loaded=true;return true}
+async function regSaveSt(){try{await writeFile("registrations/status.json",JSON.stringify(REG.st,null,1))}catch(e){toast("Status save karanna bari una: "+e.message)}}
+function regStatus(r){return (REG.st[r.id]&&REG.st[r.id].s)||"new"}
+function regBadge(){var n=REG.list.filter(function(r){return regStatus(r)==="new"}).length;var b=document.querySelector('#menu button[data-p="reg"] .tx');if(!b)return;var bg=document.getElementById("regBadge");if(!bg){bg=el("span","visbadge regbadge");bg.id="regBadge";b.appendChild(bg)}bg.textContent=n;bg.style.display=n?"":"none"}
+async function regInit(){await regLoad();var seen=LS.get("regSeen",null),ids=REG.list.map(function(r){return r.id});if(seen){var nw=ids.filter(function(i){return seen.indexOf(i)<0}).length;if(nw)regAlert(nw)}LS.set("regSeen",ids);regBadge();
+  setInterval(async function(){var ch=await regLoad();if(!ch)return;var seen=LS.get("regSeen",[]),ids=REG.list.map(function(r){return r.id}),nw=ids.filter(function(i){return seen.indexOf(i)<0}).length;LS.set("regSeen",ids);regBadge();if(nw)regAlert(nw);if(page==="reg"||page==="dash")render()},20000)}
+function regAlert(n){toast("🧾 Aluth registration "+n+" k awa! (Registrations page eka balanna)",8000);try{var C=new (window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=880;g.gain.setValueAtTime(.15,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.6);o.start();o.stop(C.currentTime+.6)}catch(e){}}
+function regWa(num){num=String(num||"").replace(/[^\d]/g,"");if(num.indexOf("0")===0)num="94"+num.slice(1);return num}
+async function regSlipUrl(p){if(!p)return "";if(REG.urls[p])return REG.urls[p];try{var f=await readFile("registrations/"+p);return REG.urls[p]=URL.createObjectURL(f)}catch(e){return ""}}
+function regFmt(d){try{var x=new Date(d);return x.toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"})+" · "+x.toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"})}catch(e){return d||""}}
+function regCsv(rows){var H=["No","Date","Course","Name","Address","Phone","WhatsApp","Email","NIC/Age","Payment ref","Message","Status","Note"];var q=function(v){v=String(v==null?"":v);return '"'+v.replace(/"/g,'""')+'"'};
+  var L=[H.map(q).join(",")];rows.forEach(function(r){var st=REG.st[r.id]||{};L.push([r.number,regFmt(r.created),r.course,r.name,r.address,r.phone,r.whatsapp,r.email,r.nic,r.payref,r.message,regStatus(r),st.note||""].map(q).join(","))});
+  var b=new Blob(["﻿"+L.join("\r\n")],{type:"text/csv"}),a=el("a");a.href=URL.createObjectURL(b);a.download="academy-registrations-"+today()+".csv";a.click()}
+R.reg=function(P){if(!REG.loaded){P.appendChild(el("p","hint","Loading…"));regLoad().then(function(){regBadge();if(page==="reg")render()});return}
+  var top=panel("🧾 Academy registrations","Academy page එකේ form එක fill කරපු ළමයින්ගේ විස්තර මෙතනට auto එනවා (විනාඩි 5න් 5ට). Course එක අනුව වෙන වෙනම බලන්න පුළුවන්. Slip එක check කරලා ✅ Confirm කරන්න.");
+  var sy=REG.sync,sl=el("div","row");sl.style.marginBottom="12px";
+  var pill=el("span","pill "+(sy?(sy.ok?"ok":"err"):""),sy?(sy.ok?"● Synced "+regFmt(sy.time):"● Sync error"):"● Thama sync wela naha");sl.appendChild(pill);
+  var rb=el("button","b ghost sm","⟳ Reload");rb.onclick=async function(){REG.mt=0;await regLoad();regBadge();render();toast("Reloaded")};sl.appendChild(rb);
+  var ex=el("button","b ghost sm","📤 Export to Excel (CSV)");sl.appendChild(ex);top.appendChild(sl);
+  if(sy&&!sy.ok)top.appendChild(el("div","visnew regerr","⚠ "+sy.message));
+  if(!sy)top.appendChild(h('<p class="hint">Auto-sync patan ganna: <b>"Install Isuru VFX Studio.bat"</b> eka ekaparak aye run karanna (eken 5 minutes walata parak auto download wenna set wenawa). Ekaparatama ganna one nam <b>"Sync Registrations.bat"</b> double-click karanna. Form eka online wada karanne <b>Publish</b> karata passe.</p>'));
+  var all=REG.list,cn=[];((D.academy&&D.academy.courses)||[]).forEach(function(c){if(c&&c.name&&cn.indexOf(c.name)<0)cn.push(c.name)});all.forEach(function(r){if(r.course&&cn.indexOf(r.course)<0)cn.push(r.course)});
+  var st=el("div","stats");[["Total",all.length],["New",all.filter(function(r){return regStatus(r)==="new"}).length],["Confirmed",all.filter(function(r){return regStatus(r)==="ok"}).length]].concat(cn.map(function(c){return [c,all.filter(function(r){return r.course===c}).length]})).forEach(function(s){var d=el("div","stat");d.innerHTML="<b>"+s[1]+"</b><span>"+esc(s[0])+"</span>";st.appendChild(d)});top.appendChild(st);P.appendChild(top);
+  var bar=el("div","regbar"),tabs=el("div","regtabs");[["all","All courses ("+all.length+")"]].concat(cn.map(function(c){return [c,c+" ("+all.filter(function(r){return r.course===c}).length+")"]})).forEach(function(t){var b=el("button","b sm "+(REG.tab===t[0]?"":"ghost"),t[1]);b.onclick=function(){REG.tab=t[0];render()};tabs.appendChild(b)});bar.appendChild(tabs);
+  var fl=el("div","row");fl.style.gap="6px";[["all","All"],["new","🆕 New"],["ok","✅ Confirmed"],["no","❌ Rejected"]].forEach(function(t){var b=el("button","b sm "+(REG.filt===t[0]?"":"ghost"),t[1]);b.onclick=function(){REG.filt=t[0];render()};fl.appendChild(b)});
+  var qi=el("input","regq");qi.placeholder="🔍 Search name / phone";qi.value=REG.q;qi.oninput=function(){REG.q=qi.value;clearTimeout(qi._t);qi._t=setTimeout(function(){render();var n=$(".regq");if(n){n.focus();n.setSelectionRange(n.value.length,n.value.length)}},300)};fl.appendChild(qi);bar.appendChild(fl);P.appendChild(bar);
+  var q=REG.q.toLowerCase().trim(),rows=all.filter(function(r){return (REG.tab==="all"||r.course===REG.tab)&&(REG.filt==="all"||regStatus(r)===REG.filt)&&(!q||[r.name,r.phone,r.whatsapp,r.email,r.address].join(" ").toLowerCase().indexOf(q)>=0)});
+  ex.onclick=function(){if(!rows.length)return toast("Export karanna registrations naha");regCsv(rows)};
+  if(!rows.length){P.appendChild(el("div","empty",all.length?"Me filter ekata registrations naha.":"Thama registrations naha. Lamai academy page eke form eka fill karama methanata enawa."));return}
+  var g=el("div","reglist");rows.forEach(function(r){var s=regStatus(r),sto=REG.st[r.id]||{},c=el("div","regcard s-"+s);
+    var hd=el("div","rghd");hd.appendChild(el("span","rgno","#"+(r.number||"")));hd.appendChild(el("span","rgc",r.course||"—"));hd.appendChild(el("span","rgst",s==="ok"?"✅ Confirmed":s==="no"?"❌ Rejected":"🆕 New"));c.appendChild(hd);
+    c.appendChild(el("h3","rgname",r.name||"(no name)"));c.appendChild(el("div","rgdate",regFmt(r.created)));
+    var bd=el("div","rgbody"),inf=el("div","rginfo");
+    function line(ic,v,href){if(!v)return;var d=el("div","rgl");d.appendChild(el("span","ic",ic));if(href){var a=el("a",null,v);a.href=href;a.target="_blank";d.appendChild(a)}else d.appendChild(el("span",null,v));inf.appendChild(d)}
+    line("📞",r.phone,"tel:"+String(r.phone||"").replace(/\s/g,""));if(r.whatsapp&&r.whatsapp!==r.phone)line("💬",r.whatsapp,"https://wa.me/"+regWa(r.whatsapp));line("🏠",r.address);line("✉",r.email,r.email?"mailto:"+r.email:null);line("🪪",r.nic);line("🧾",r.payref?"Ref: "+r.payref:"");line("📝",r.message);bd.appendChild(inf);
+    var sb=el("div","rgslip");if(r.slip){sb.appendChild(el("small",null,"Payment slip"));if(/\.pdf$/i.test(r.slip)){var pa=el("button","b ghost sm","📄 Open PDF slip");pa.onclick=async function(){var u=await regSlipUrl(r.slip);if(u)window.open(u)};sb.appendChild(pa)}else{var im=el("img");im.alt="slip";regSlipUrl(r.slip).then(function(u){if(u)im.src=u;else sb.replaceChild(el("span","hint","Slip file eka naha"),im)});im.onclick=function(){var m=modal('<h3>'+esc(r.name)+' — payment slip</h3><img style="width:100%;border-radius:10px" src="'+im.src+'"><div class="row" style="margin-top:14px"><button class="b" id="mOk">✅ Confirm payment</button><button class="b ghost" id="mX">Close</button></div>');$("#mX",m).onclick=closeModal;$("#mOk",m).onclick=function(){setS("ok");closeModal()}};sb.appendChild(im)}}else sb.appendChild(el("span","hint","Slip naha"));bd.appendChild(sb);c.appendChild(bd);
+    function setS(v){REG.st[r.id]=Object.assign({},REG.st[r.id]||{},{s:v,at:new Date().toISOString()});regSaveSt();regBadge();render()}
+    var nt=el("input","rgnote");nt.placeholder="Note (e.g. paid cash, called)…";nt.value=sto.note||"";nt.onchange=function(){REG.st[r.id]=Object.assign({},REG.st[r.id]||{},{note:nt.value});regSaveSt()};c.appendChild(nt);
+    var ac=el("div","row rgact");
+    if(s!=="ok"){var ok=el("button","b sm","✅ Confirm");ok.onclick=function(){setS("ok")};ac.appendChild(ok)}
+    if(s!=="no"){var no=el("button","b ghost sm","❌ Reject");no.onclick=function(){setS("no")};ac.appendChild(no)}
+    if(s!=="new"){var nw=el("button","b ghost sm","↺ New");nw.onclick=function(){setS("new")};ac.appendChild(nw)}
+    var wn=regWa(r.whatsapp||r.phone);if(wn){var w=el("a","b ghost sm wa","💬 WhatsApp");var A=D.academy||{},cs=((A.courses||[]).filter(function(x){return x.name===r.course})[0])||{};
+      var msg=s==="ok"?"Hi "+r.name+", your registration for "+(A.title||"Isuru Ai Academy")+" — "+r.course+" is CONFIRMED ✅. "+(cs.schedule?"Class: "+cs.schedule+". ":"")+(A.location?"Location: "+A.location+". ":"")+"See you in class! — Isuru":"Hi "+r.name+", we received your registration for "+r.course+" at "+(A.title||"Isuru Ai Academy")+". — Isuru";
+      w.href="https://wa.me/"+wn+"?text="+encodeURIComponent(msg);w.target="_blank";ac.appendChild(w)}
+    c.appendChild(ac);g.appendChild(c)});P.appendChild(g)};
+
+/* ================= Domain, 2nd hosting & backup ================= */
+var HOST={h:null,st:{},loaded:false};
+async function hostLoad(){var h=null;try{h=JSON.parse((await readText("hosting.json")).replace(/^\uFEFF/,""))}catch(e){}h=h||{};h.domain=h.domain||"";h.backupFolder=h.backupFolder||"";h.ftp=Object.assign({enabled:false,host:"",user:"",folder:"public_html",ssl:true},h.ftp||{});HOST.h=h;
+  HOST.st={};for(var k of ["domain","backup","publish","ftp"]){try{HOST.st[k]=JSON.parse((await readText("status/"+k+".json")).replace(/^\uFEFF/,""))}catch(e){}}HOST.loaded=true}
+var hostSaveT=null;function hostSave(){clearTimeout(hostSaveT);hostSaveT=setTimeout(async function(){try{await writeFile("hosting.json",JSON.stringify(HOST.h,null,2));$("#saveState").textContent="Saved";$("#saveState").className="pill ok"}catch(e){toast("hosting.json save bari una: "+e.message)}},500)}
+function hField(label,val,onIn,opt){var l=field(label,val,function(v){onIn(v);hostSave()},opt);return l}
+function copyBtn(txt){var b=el("button","b ghost sm","⧉ Copy");b.onclick=function(){navigator.clipboard.writeText(txt).then(function(){toast("Copied: "+txt)})};return b}
+function since(t){if(!t)return "";var d=(Date.now()-new Date(t).getTime())/36e5;return d<1?"dan tika welawakata kalin":d<24?Math.round(d)+" hours kalin":Math.round(d/24)+" days kalin"}
+R.host=function(P){if(!HOST.loaded){P.appendChild(el("p","hint","Loading…"));hostLoad().then(function(){if(page==="host")render()});return}
+  var H=HOST.h,ST=HOST.st,dom=String(H.domain||"").trim().toLowerCase().replace(/^https?:\/\//,"").replace(/\/.*$/,"").replace(/^www\./,""),cfg=LS.get("cfg",{}),nl=(cfg.nlSite||"isuruvfx.netlify.app");if(nl.indexOf(".")<0)nl+=".netlify.app";
+  var ds=ST.domain&&ST.domain.domain===dom?ST.domain:null;
+  /* addresses */
+  var a=panel("🌐 Oyage website addresses","Netlify address එක කවදාවත් අයින් වෙන්නේ නෑ. Domain එක දැම්මත් දෙකම වැඩ කරනවා.");var t=el("div","hostaddr");
+  function addr(lbl,url,ok,note){var r=el("div","ha");r.appendChild(el("span","hl",lbl));var x=el("a",null,url.replace(/^https:\/\//,""));x.href=url;x.target="_blank";r.appendChild(x);r.appendChild(el("span","pill "+(ok===true?"ok":ok===false?"busy":""),note));t.appendChild(r)}
+  addr("Free (Netlify)","https://"+nl,true,"● Always ON");
+  if(dom)addr("Own domain","https://www."+dom,ds?(ds.https?true:false):null,ds?(ds.https?"● LIVE":ds.dnsOk?"● HTTPS hadenawa…":"● DNS waiting"):"● check karala naha");
+  if(H.ftp.enabled&&H.ftp.host)addr("2nd hosting",(dom?"https://www."+dom:"ftp://"+H.ftp.host),ST.ftp?ST.ftp.ok:null,ST.ftp?(ST.ftp.ok?"● "+ST.ftp.message:"● error"):"● thama upload karala naha");
+  a.appendChild(t);var pu=ST.publish;if(pu)a.appendChild(el("p","hint","Last publish: "+new Date(pu.time).toLocaleString()+" ("+since(pu.time)+") — Netlify: "+(pu.netlify||"-")+(pu.ftp?" · 2nd hosting: "+pu.ftp:"")));P.appendChild(a);
+  /* domain */
+  var d=panel("1. Own domain eka (isuruvfx.com)","Domain එක ගත්තම මෙතන type කරලා, පහළ steps 4 කරන්න. Hosting එක Netlify එකේම free — domain එකට විතරයි ගෙවන්න ඕන.");
+  d.appendChild(hField("Domain name",H.domain,function(v){H.domain=v.trim()},{ph:"isuruvfx.com",hint:"www nathuwa type karanna. Site eka penne https://www."+(dom||"isuruvfx.com")+" walin (isuruvfx.com type kalath ekatama yanawa)."}));
+  var D0=dom||"isuruvfx.com";
+  d.appendChild(h('<ol class="steps hint hsteps"><li><b>Domain eka ganna:</b> Namecheap, Cloudflare, Porkbun, GoDaddy wage domain company ekakin (nathnam Netlify eke <b>Domains → Register a domain</b> eken) <b>'+esc(D0)+'</b> eka search karala ganna. Card eken gewanna one. Avurudu 1ta parak renew karanna one.</li><li><b>Isuru VFX Tools</b> (desktop) → <b>[4] Domain eka connect karanna</b>. Eka Netlify site ekata domain eka add karanawa.</li><li>Domain company eke <b>DNS / Advanced DNS</b> settings walata gihin pahala records 2 danna. Parana <code>@</code> / <code>www</code> parking records thiyenawa nam eewa delete karanna.</li><li>Paya 1–24 k inna. Ita passe <b>Tools → [5] Domain / HTTPS check</b>. HTTPS (🔒) Netlify eken free hadenawa.</li></ol>'));
+  var tb=el("table","dnstab");tb.innerHTML="<tr><th>Type</th><th>Host / Name</th><th>Value / Points to</th><th></th><th></th></tr>";
+  [["A","@","75.2.60.5",ds&&ds.apexOk,ds&&ds.apexSeen],["CNAME","www",nl,ds&&ds.wwwOk,ds&&ds.wwwSeen]].forEach(function(r){var tr=el("tr");tr.appendChild(el("td",null,r[0]));tr.appendChild(el("td",null,r[1]));var v=el("td");v.appendChild(el("code",null,r[2]));tr.appendChild(v);var c=el("td");c.appendChild(copyBtn(r[2]));tr.appendChild(c);tr.appendChild(el("td","dst",ds?(r[3]?"✅ OK":"⏳ "+(r[4]?"now: "+r[4]:"not yet")):""));tb.appendChild(tr)});d.appendChild(tb);
+  if(ds)d.appendChild(el("div","visnew "+(ds.https?"":"regerr"),(ds.https?"✅ ":"⏳ ")+ds.message+" · checked "+since(ds.time)));P.appendChild(d);
+  /* 2nd hosting */
+  var f=panel("2. 2nd hosting (optional) — Lankawe cPanel / FTP hosting","ලංකාවේ hosting company එකකින් hosting එකක් ගත්තොත් මෙතනට. එතකොට Publish කරාම Netlify එකටයි ඒකටයි දෙකටම යනවා. Netlify අයින් වෙන්නේ නෑ.");
+  var fl=el("label","f");fl.style.cssText="display:flex;gap:12px;align-items:center";var fc=el("input");fc.type="checkbox";fc.checked=!!H.ftp.enabled;fc.onchange=function(){H.ftp.enabled=fc.checked;hostSave();render()};fl.appendChild(fc);fl.appendChild(document.createTextNode(H.ftp.enabled?"✅ Publish karaddi 2nd hosting ekatath upload karanna":"2nd hosting OFF (Netlify witharai)"));f.appendChild(fl);
+  var fcol=el("div","cols");fcol.appendChild(hField("FTP host",H.ftp.host,function(v){H.ftp.host=v.trim().replace(/^ftps?:\/\//,"")},{ph:"ftp.isuruvfx.com"}));fcol.appendChild(hField("FTP username",H.ftp.user,function(v){H.ftp.user=v.trim()}));fcol.appendChild(hField("Website folder on server",H.ftp.folder,function(v){H.ftp.folder=v.trim().replace(/^\/+|\/+$/g,"")},{ph:"public_html"}));f.appendChild(fcol);
+  var sl=el("label","f");sl.style.cssText="display:flex;gap:10px;align-items:center";var sc=el("input");sc.type="checkbox";sc.checked=H.ftp.ssl!==false;sc.onchange=function(){H.ftp.ssl=sc.checked;hostSave()};sl.appendChild(sc);sl.appendChild(document.createTextNode("Secure FTP (FTPS)"));f.appendChild(sl);
+  f.appendChild(h('<p class="hint">🔒 <b>Password eka mehe danne naha</b> (security). <b>Isuru VFX Tools → [6] 2nd hosting setup</b> eken type karanna — eka me computer eke encrypt wela save wenawa. Domain eka 2nd hosting ekata yawanna one nam, DNS records hosting company eka dena IP ekata danna (Netlify records wenuwata).</p>'));
+  if(ST.ftp)f.appendChild(el("div","visnew "+(ST.ftp.ok?"":"regerr"),(ST.ftp.ok?"✅ ":"⚠ ")+ST.ftp.host+" — "+ST.ftp.message+" · "+since(ST.ftp.time)));P.appendChild(f);
+  /* backup */
+  var b=panel("3. Backup & recovery 🛟","Computer එක නැති වුණත්, format වුණත්, website එක, Studio එක, registrations, settings ඔක්කොම ආයේ මේ විදිහටම ගන්න පුළුවන්.");var bs=ST.backup;
+  if(bs)b.appendChild(el("div","visnew "+(bs.ok?"":"regerr"),(bs.ok?"✅ "+bs.message+" · "+since(bs.time)+" · "+(bs.count||1)+" backups · "+bs.folder:"⚠ "+bs.message)));else b.appendChild(el("div","visnew regerr","⚠ Thama backup ekak gahala naha. Isuru VFX Tools → [3] eken USB / wena drive eke folder eka thoranna."));
+  b.appendChild(h('<ul class="steps hint"><li><b>Auto backup:</b> Studio open karana hama dawasakama (paya 20kata parak) + raa 9:15 ta + hama <b>Publish</b> ekakatama passe.</li><li>Backup ekak = <b>"Claude web" folder eka mulumanin</b> ZIP ekak (website, images, videos, Studio, registrations, domain/hosting settings) + <b>RECOVERY-LOG.txt</b> (mokakda thibbe, settings mokadda) + <b>RECOVERY-GUIDE.txt</b>.</li><li>Aluthma backups 15 thiyagannawa (parana eewa auto ain wenawa).</li><li><b>Aye ganna:</b> backup folder eke <b>RESTORE Isuru VFX.bat</b> double-click karanna → okkoma aye hadila Studio eka install wenawa.</li><li>Backup eke <b>naha</b>: Netlify token eka saha FTP password eka (security) — aluth computer ekaka aye type karanna one.</li></ul>'));
+  b.appendChild(hField("Backup folder",H.backupFolder,function(v){H.backupFolder=v.trim()},{ph:"D:\\ or F:\\ (USB)",hint:"Tools → [3] eken folder eka thoranna puluwan. E: drive eka nemei — wena drive ekak / USB ekak."}));
+  var br=el("div","row");var tp=el("button","b ghost sm","⬇ Download site template (data)");tp.onclick=async function(){if(dirty)await save();var x=el("a");x.href=URL.createObjectURL(new Blob(["window.SITE = "+JSON.stringify(D,null,1)+";\n"],{type:"text/javascript"}));x.download="isuruvfx-site-template-"+today()+".js";x.click();toast("Downloads folder ekata save una")};br.appendChild(tp);
+  var rf=el("button","b ghost sm","⟳ Refresh status");rf.onclick=async function(){await hostLoad();render()};br.appendChild(rf);b.appendChild(br);
+  b.appendChild(el("p","hint","💡 Site template = website\\data.js eke copy ekak (site eke okkoma text, lists, settings — images nathuwa). Emergency welawaka eka data.js ekata replace karala aye ganna puluwan."));P.appendChild(b)};
+
+/* ================= Services, showreel, numbers ================= */
+var SVC_DEF=[{title:"AI Commercials & TVC",text:"Product films and TV commercials made with AI and VFX, from storyboard to final edit."},{title:"VFX & Compositing",text:"Seamless visual effects, compositing and clean-up for advertising, television and film."},{title:"Character Design",text:"Consistent AI characters with full turnaround sheets for series, brands and films."},{title:"Cinematic & Devotional Films",text:"Mythological and cultural stories brought to life with cinematic AI."},{title:"AI Training",text:"Hands-on AI filmmaking classes, taught fully in Sinhala.",link:"academy"}];
+R.services=function(P){
+  var sr=D.showreel=D.showreel||{};var a=panel("🎬 Showreel","Work section එකේ උඩින්ම ලොකුවට පේන video එක. දාලා නැත්නම් ⭐ Featured projects වල videos වලින් auto reel එකක් play වෙනවා.");
+  if(sr.src||sr.embed){var r=el("div","row");if(sr.src){var v=el("video");v.src=mediaUrl(sr.src);v.muted=true;v.controls=true;v.style.cssText="height:150px;border-radius:10px;background:#000";r.appendChild(v)}else r.appendChild(el("span","pill ok","▶ "+sr.embed));var rb=el("button","b ghost sm","Remove showreel");rb.onclick=function(){var o=sr.src;D.showreel={};changed();render();if(o)cleanup(o)};r.appendChild(rb);a.appendChild(r)}
+  else{a.appendChild(dropZone("Showreel video eka (MP4, 60MB ta adu)",function(fs){runUploads(fs.slice(0,1),async function(f){D.showreel={src:await addMedia(f,"reel",2000)}},"Showreel")},"video/mp4,video/webm",false));
+    var yr=el("div","row"),yi=el("input");yi.type="url";yi.placeholder="nathnam YouTube / Vimeo link eka";yi.style.flex="1";var yb=el("button","b","＋ Add link");yb.onclick=function(){var v=parseVideoLink(yi.value);if(!v)return toast("Link eka hariyata danna");D.showreel={embed:v.embed,poster:v.thumb};changed();render()};yr.appendChild(yi);yr.appendChild(yb);a.appendChild(yr);
+    a.appendChild(h('<p class="hint">💡 Loku showreel ekak nam YouTube ekata Unlisted widihata upload karala link eka danna. Nathnam <b>Compress Video</b> eken podi karala upload karanna.</p>'))}
+  P.appendChild(a);
+  var s=panel("🛠 What I Do (services)","Site එකේ 'What I Do' කොටස. Title එකයි text එකයි වෙනස් කරන්න, අලුත් ඒවා දාන්න.");if(!D.services||!D.services.length)D.services=JSON.parse(JSON.stringify(SVC_DEF));
+  D.services.forEach(function(x,i){var c=el("div","cols");c.style.alignItems="end";c.appendChild(field((i+1)+". Title",x.title,function(v){x.title=v}));c.appendChild(field("Text",x.text,function(v){x.text=v}));var ct=el("div","row");if(i>0){var u=el("button","b ghost sm","↑");u.onclick=function(){D.services.splice(i-1,0,D.services.splice(i,1)[0]);changed();render()};ct.appendChild(u)}var d=el("button","b ghost sm","✕");d.onclick=function(){D.services.splice(i,1);changed();render()};ct.appendChild(d);c.appendChild(ct);s.appendChild(c);if(x.link==="academy")s.appendChild(el("p","hint","↳ Meka click kalama Academy page ekata yanawa (Academy visible nam witharai penne)."))});
+  var ab=el("button","b ghost sm","＋ Add service");ab.onclick=function(){D.services.push({title:"New service",text:""});changed();render()};s.appendChild(ab);P.appendChild(s);
+  var n=panel("🔢 Numbers & studios","Projects, characters, tools ගණන auto එනවා. Years ගණන සහ 'worked with' studios / brands මෙතන.");var c3=el("div","cols");
+  c3.appendChild(field("Years in the industry",D.years||"12+",function(v){D.years=v},{ph:"12+"}));
+  c3.appendChild(field("Extra clients / brands (comma walin)",(D.clients||[]).join(", "),function(v){D.clients=v.split(",").map(function(x){return x.trim()}).filter(Boolean)},{hint:"Experience eke companies auto enawa. Meke danne wena brands (e.g. clients)."}));n.appendChild(c3);
+  n.appendChild(field("Project categories (comma walin — filter tabs)",(D.categories||["Commercials","Mythology & Devotional","Beauty & Fashion","Short Films"]).join(", "),function(v){D.categories=v.split(",").map(function(x){return x.trim()}).filter(Boolean)},{hint:"Project ekaka category eka Projects → project eka open karala thoranna."}));P.appendChild(n)};
