@@ -684,3 +684,6 @@ body[data-page=home] #worked,body[data-page=work] #worked,body[data-page=stills]
 @keyframes mwave{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.1)}}
 @media(max-width:620px){.mgrid{grid-template-columns:1fr}.mform,.mdone{padding:22px 18px}}
 @media(min-width:901px){#contact.has-side .msgbox{max-width:min(600px,42%)}}
+
+/* ---------- motion.js (letter split) ---------- */
+.sw{display:inline-block;white-space:nowrap}.sc{display:inline-block;will-change:transform}

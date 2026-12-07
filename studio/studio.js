@@ -361,6 +361,7 @@ R.publish=function(P){var cfg=LS.get("cfg",{});
 
 /* ================= Settings ================= */
 R.settings=function(P){var S=D.settings;
+  (function(){var mp=panel("🎬 Scroll animations (GSAP)","Hero parallax · headings akuren akura · characters float");var l=el("label","hwchk");l.style.fontSize="15px";l.innerHTML='<input type="checkbox"'+(S.motion===false?"":" checked")+'> Website eke scroll animations on';l.querySelector("input").onchange=function(e){S.motion=e.target.checked;changed();toast(e.target.checked?"Animations ON — 🌐 Update website karanna":"Animations OFF — 🌐 Update website karanna",5000)};mp.appendChild(l);P.appendChild(mp)})();
   var w=panel("Website options");
   [["snow","❄ Christmas snow"],["watermark","🔒 ISURU VFX watermark on images"],["protect","🛡 Block right-click / download"]].forEach(function(o){var l=el("label","f");l.style.cssText="display:flex;gap:10px;align-items:center";var c=el("input");c.type="checkbox";c.checked=S[o[0]]!==false;c.onchange=function(){S[o[0]]=c.checked;changed()};l.appendChild(c);l.appendChild(document.createTextNode(o[1]));w.appendChild(l)});
   w.appendChild(field("Snow until (date)",S.snowUntil,function(v){S.snowUntil=v},{type:"date"}));P.appendChild(w);
