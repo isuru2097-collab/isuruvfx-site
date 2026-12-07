@@ -343,3 +343,33 @@ if(set.protect!==false){
  var b=document.getElementById("allwork");if(b&&b._projs)window.ivAllWork(b);
  var sb=document.getElementById("stillsBox");if(sb&&sb._items){var aw2=document.getElementById("allwork");if(aw2){aw2.parentNode.insertBefore(sb,aw2.nextSibling);sb.classList.add("under-work");var gs=document.getElementById("gallery");if(gs)gs.style.display="none"}window.ivMosaic(sb,sb._items,sb._opt)}
 })();
+
+/* ---------- Contact: message box -> Isuru VFX Studio inbox (+ email) ---------- */
+(function(){
+ var S=window.SITE||{},I=S.inbox||{},c=document.getElementById("contact");if(!c||!I.url)return;
+ var w=document.createElement("div");w.className="msgbox";w.id="msgbox";
+ w.innerHTML='<form class="mform" id="mForm" novalidate>'+
+  '<div class="mhead"><span class="mk">Send a message</span><h3>Let’s make something <i>amazing</i></h3><p>Leave your number — I’ll reply on WhatsApp.</p></div>'+
+  '<p class="hp" aria-hidden="true"><input name="hp" tabindex="-1" autocomplete="off"></p>'+
+  '<div class="mgrid"><label><span>Your name *</span><input name="name" maxlength="80" autocomplete="name" placeholder="Your name" required></label>'+
+  '<label><span>WhatsApp / phone number *</span><input name="phone" type="tel" maxlength="20" autocomplete="tel" placeholder="07X XXX XXXX" required></label>'+
+  '<label class="full"><span>Email <em>(optional)</em></span><input name="email" type="email" maxlength="120" autocomplete="email" placeholder="you@email.com"></label>'+
+  '<label class="full"><span>Message *</span><textarea name="message" rows="4" maxlength="3000" placeholder="Tell me about your project — ad, film, AI video, 3D…" required></textarea></label></div>'+
+  '<button class="btn msend" type="submit">Send message →</button><p class="mmsg" id="mMsg"></p></form>'+
+  '<div class="mdone" id="mDone" hidden><div class="mburst">🙏</div><h3>Thank you, <span id="mName"></span>!</h3><p>Your message reached me. I’ll get back to you on WhatsApp very soon.</p><button class="btn ghost" type="button" id="mAgain">Send another message</button></div>';
+ var cl=document.getElementById("clist");(cl&&cl.parentNode===c?cl:c.lastElementChild).insertAdjacentElement("afterend",w);
+ var F=document.getElementById("mForm"),M=document.getElementById("mMsg");
+ function err(t){M.textContent=t;M.className="mmsg err"}
+ F.onsubmit=async function(e){e.preventDefault();var d={type:"msg",page:(document.body.getAttribute("data-page")||"home")};
+  ["hp","name","phone","email","message"].forEach(function(k){d[k]=(F.elements[k].value||"").trim()});
+  if(!d.name)return err("Please enter your name.");
+  if(d.phone.replace(/\D/g,"").length<9)return err("Please enter a valid phone number (WhatsApp).");
+  if(d.email&&!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(d.email))return err("Please check the email address.");
+  if(d.message.length<2)return err("Please write a message.");
+  var b=F.querySelector(".msend");b.disabled=true;b.textContent="Sending…";M.textContent="";M.className="mmsg";
+  try{var r=await fetch(I.url,{method:"POST",body:JSON.stringify(d)});var j=await r.json();if(!j.ok)throw new Error(j.error||"Could not send");
+   document.getElementById("mName").textContent=d.name.split(" ")[0];F.hidden=true;var D=document.getElementById("mDone");D.hidden=false;D.classList.remove("pop");void D.offsetWidth;D.classList.add("pop");F.reset()}
+  catch(x){err((x&&x.message&&!/fetch|network/i.test(x.message))?x.message:"Could not send right now. Please try again, or message on WhatsApp.")}
+  finally{b.disabled=false;b.textContent="Send message →"}};
+ document.getElementById("mAgain").onclick=function(){document.getElementById("mDone").hidden=true;F.hidden=false};
+})();

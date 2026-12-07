@@ -16,12 +16,12 @@
 <link rel="icon" href="assets/icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Abhaya+Libre:wght@700;800&family=Noto+Sans+Sinhala:wght@700;800&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="assets/style.css?v=20261208u">
-<link rel="stylesheet" href="assets/academy.css?v=20261208u">
+<link rel="stylesheet" href="assets/style.css?v=20261208w">
+<link rel="stylesheet" href="assets/academy.css?v=20261208w">
 </head>
 <body class="academy">
 <div class="bgart"></div>
-<nav><a class="logo" href="index.html" id="logo"></a><div class="links"><a href="#courses">Courses</a><a href="#lessons">Lesson plan</a><a href="#pro" id="navPro">TVC Course</a><a href="#school" id="navSchool">weirdo</a><a href="#teacher">Teacher</a><a href="#register">Register</a><a href="index.html">← Main site</a></div></nav>
+<nav><a class="logo" href="index.html" id="logo"></a><div class="links"><a href="#courses">Courses</a><a href="#lessons">Lesson plan</a><a href="#pro" id="navPro">TVC Course</a><a href="#school" id="navSchool">weirdo</a><a href="#teacher">Teacher</a><a href="#register">Register</a><a href="#sgallery" id="navSg">Student Gallery</a><a href="#homework" id="navHw">Homework</a><a href="index.html">← Main site</a></div></nav>
 
 <header class="ahero" id="top">
   <div class="avid" id="aVid"></div><div class="ashade" id="aShade"></div>
@@ -124,12 +124,45 @@
   </div>
 </section>
 
+<section id="homework" class="hwsec" hidden>
+  <h2>Homework</h2>
+  <p class="sub">Registered students only — enter your register number to upload your class work (images and one video, max 15 MB).</p>
+  <div class="regwrap">
+  <form class="regform hwform" id="hwForm" novalidate>
+    <p class="hp" aria-hidden="true"><input name="hp" tabindex="-1" autocomplete="off"></p>
+    <div class="rstep"><b>1</b> Your register number</div>
+    <div class="hwreg"><input name="reg" id="hwReg" maxlength="40" placeholder="e.g. IVA-2026-001" autocapitalize="characters" autocomplete="off"><button class="btn" type="button" id="hwCheck">Continue →</button></div>
+    <p class="hwwho" id="hwWho" hidden></p>
+    <div id="hwStep2" hidden>
+      <div class="rstep"><b>2</b> Your work</div>
+      <div class="hwdrop" id="hwDrop">
+        <input type="file" id="hwFiles" accept="image/*,video/*" multiple>
+        <div class="hwdi">⬆</div><b>Tap to choose files</b><span>or drag them here · images + one video (max 15 MB) · up to 10 files</span>
+      </div>
+      <div class="hwlist" id="hwList"></div>
+      <label class="rf full"><span>Note to teacher</span><textarea name="note" rows="2" maxlength="1500" placeholder="optional — which lesson, prompt you used, questions…"></textarea></label>
+      <label class="rok"><input type="checkbox" id="hwShare" checked> <span>Isuru VFX Academy may show my best images in the Student Gallery.</span></label>
+      <button class="btn big rsend" type="submit" id="hwSend">📤 Upload homework</button>
+      <div class="hwbar" id="hwBar" hidden><i></i></div>
+    </div>
+    <p class="rmsg" id="hwMsg"></p>
+  </form>
+  <div class="regdone" id="hwDone" hidden><div class="rdi">🌟</div><h3>Homework received!</h3><p id="hwDoneTxt">Great work! Your teacher will review it soon.</p><button class="btn ghost" type="button" id="hwAgain">Upload more</button></div>
+  </div>
+</section>
+
+<section id="sgallery" class="sgsec" hidden>
+  <h2>Student Gallery</h2>
+  <p class="sub">Work created by our students in class — made with AI tools they learned at Isuru VFX Academy.</p>
+  <div class="sggrid" id="sgGrid"></div>
+</section>
+
 <footer><div>© <span id="yr"></span> Isuru VFX Academy</div><div class="upd"><a href="index.html" style="color:inherit">Isuru VFX — main site</a></div></footer>
 
 <div id="soon" class="soon"><div><div class="bl">ISURU <b>VFX</b></div><h1>Academy</h1><p>Coming soon.</p><a class="btn" href="index.html">Back to main site</a></div></div>
 
-<script src="assets/academy-defaults.js?v=20261208u"></script>
+<script src="assets/academy-defaults.js?v=20261208w"></script>
 <script>document.write('<script src="data.js?t='+Date.now()+'"><\/script>')</script>
-<script src="assets/academy.js?v=20261208u"></script>
+<script src="assets/academy.js?v=20261208w"></script>
 </body>
 </html>

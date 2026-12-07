@@ -1,5 +1,5 @@
 window.SITE = {
- "updated": "2026-12-06",
+ "updated": "2026-12-07",
  "brand": {
   "logo": "media/logo-a034033cdb.png",
   "tagline": "Create worlds that never existed",
@@ -65,21 +65,6 @@ window.SITE = {
   }
  ],
  "projects": [
-  {
-   "id": "p1796570433269",
-   "name": "Aluth Avurudu — The Taste of Kiribath",
-   "date": "2026-04-13",
-   "desc": "The sweetness of the Sinhala and Tamil New Year, served with a plate of warm kiribath.\n\nA festive short made to welcome a fresh start, wishing everyone a year full of success, joy and unforgettable moments. Happy Aluth Avurudu!\n\nAI x Human collaboration by Isuru Sampath.\n\nSong credit: Centigradz",
-   "thumb": "media/thumb-20261206-205040-tk7k.jpg",
-   "items": [
-    {
-     "src": "media/proj-20261206-205037-2ro1.mp4",
-     "kind": "Video"
-    }
-   ],
-   "category": "Short Films",
-   "role": "AI x Human Collaboration"
-  },
   {
    "id": "p1796567030883",
    "name": "Choco Heart — Taste the Love",
@@ -624,6 +609,21 @@ window.SITE = {
    "role": "AI & VFX Artist"
   },
   {
+   "id": "p1796570433269",
+   "name": "Aluth Avurudu — The Taste of Kiribath",
+   "date": "2026-04-13",
+   "desc": "The sweetness of the Sinhala and Tamil New Year, served with a plate of warm kiribath.\n\nA festive short made to welcome a fresh start, wishing everyone a year full of success, joy and unforgettable moments. Happy Aluth Avurudu!\n\nAI x Human collaboration by Isuru Sampath.\n\nSong credit: Centigradz",
+   "thumb": "media/thumb-20261206-205040-tk7k.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-205037-2ro1.mp4",
+     "kind": "Video"
+    }
+   ],
+   "category": "Short Films",
+   "role": "AI x Human Collaboration"
+  },
+  {
    "id": "p1796568848457",
    "name": "Blue Radiance Reimagined — The Deep Blue",
    "date": "2026-02-06",
@@ -894,7 +894,6 @@ window.SITE = {
   "media/strip-20261206-151058-g2f9.webp",
   "media/strip-20261206-151141-4z4n.webp",
   "media/strip-20261206-151142-yrio.webp",
-  "media/strip-20261206-151142-rs1u.webp",
   "media/strip-20261206-151142-o1hb.webp",
   "media/strip-20261206-151142-1ot5.webp",
   "media/strip-20261206-151142-hqg0.webp",

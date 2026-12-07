@@ -664,3 +664,23 @@ body[data-page=home] #worked,body[data-page=work] #worked,body[data-page=stills]
 .feat .pcard{transition:opacity .65s ease,transform .65s ease,filter .65s ease}
 .feat .pcard.fswap-out{opacity:0;transform:scale(.97);filter:blur(6px)}
 .feat .pcard.fswap-in{opacity:0;transform:scale(1.03);filter:blur(6px)}
+
+/* ---------- Contact message box ---------- */
+.msgbox{position:relative;z-index:3;max-width:640px;margin:34px auto 10px;text-align:left}
+.mform,.mdone{background:linear-gradient(160deg,rgba(255,255,255,.045),rgba(255,255,255,.015));border:1px solid var(--bd);border-radius:22px;padding:28px 28px 24px;box-shadow:0 30px 70px -40px rgba(0,0,0,.8);backdrop-filter:blur(6px)}
+.mhead{text-align:center;margin-bottom:18px}.mk{font:600 11px/1 Inter,sans-serif;letter-spacing:.3em;text-transform:uppercase;color:var(--amber)}
+.mhead h3{font-family:var(--serif);font-weight:400;font-size:clamp(26px,3.4vw,38px);margin:10px 0 6px;color:var(--cream)}.mhead h3 i{font-style:normal;background:linear-gradient(100deg,var(--orange),var(--amber));-webkit-background-clip:text;background-clip:text;color:transparent}
+.mhead p{margin:0;color:var(--mu);font-size:14px}
+.mgrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.mgrid .full{grid-column:1/-1}
+.mgrid label{display:flex;flex-direction:column;gap:6px;font-size:13px;color:var(--tx2)}.mgrid em{color:var(--mu);font-style:normal}
+.mgrid input,.mgrid textarea{font:inherit;font-size:15px;color:var(--tx);background:rgba(10,10,10,.45);border:1px solid var(--bd);border-radius:12px;padding:12px 14px;outline:none;transition:border-color .2s,box-shadow .2s;resize:vertical;width:100%;box-sizing:border-box}
+.mgrid input:focus,.mgrid textarea:focus{border-color:var(--orange);box-shadow:0 0 0 3px rgba(235,109,11,.18)}
+.msend{width:100%;justify-content:center;margin-top:18px}.msend:disabled{opacity:.6;cursor:wait}
+.mmsg{min-height:1em;margin:10px 0 0;font-size:14px;text-align:center}.mmsg.err{color:var(--amber)}
+.msgbox .hp{position:absolute;left:-9999px;height:0;overflow:hidden}
+.mdone{text-align:center;padding:42px 28px}.mburst{font-size:58px;line-height:1}.mdone h3{font-family:var(--serif);font-weight:400;font-size:clamp(28px,4vw,42px);margin:12px 0 8px;color:var(--cream)}.mdone p{color:var(--tx2);margin:0 0 22px}
+.mdone.pop{animation:mpop .7s cubic-bezier(.2,.9,.3,1.3)}.mdone.pop .mburst{animation:mwave 1.4s ease .2s}
+@keyframes mpop{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes mwave{0%,100%{transform:rotate(0)}25%{transform:rotate(-14deg) scale(1.15)}60%{transform:rotate(10deg) scale(1.1)}}
+@media(max-width:620px){.mgrid{grid-template-columns:1fr}.mform,.mdone{padding:22px 18px}}
+@media(min-width:901px){#contact.has-side .msgbox{max-width:min(600px,42%)}}

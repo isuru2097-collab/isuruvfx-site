@@ -113,25 +113,11 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["reg","🧾","Registrations"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["settings","⚙","Settings"]];
-(function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+(function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
-function go(p){page=p;if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
+function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
 function render(){if(!D)return;dropTarget=null;var P=$("#page");P.innerHTML="";var t=PAGES.filter(function(x){return x[0]===page})[0];$("#pageTitle").textContent=t?t[2]:"";(R[page]||R.dash)(P)}
-/* ---- one-click "Update website" (PC -> GitHub), handled by github-watch.ps1 ---- */
-(function(){var top=document.querySelector("#top .topr");if(!top||ONLINE)return;
- var b=document.createElement("button");b.className="b";b.id="ghUpBtn";b.textContent="🌐 Update website";b.title="Wenas okkoma GitHub site ekata yawanna";top.insertBefore(b,top.firstChild);
- var busy=false,t0="";function rd(n){return readText("status/"+n+".json").then(function(t){return JSON.parse(t.replace(/^﻿/,""))}).catch(function(){return null})}
- b.onclick=async function(){if(busy)return;if(typeof dirty!=="undefined"&&dirty)await save();var g=await rd("github");t0=g&&g.time||"";
-  try{await writeFile("status/sync-now.flag",String(Date.now()))}catch(e){toast("Flag eka liyanna bari una: "+e.message);return}
-  busy=true;b.disabled=true;b.textContent="⏳ Uploading…";var n=0;
-  var iv=setInterval(async function(){n++;var g2=await rd("github");
-   if(g2&&g2.time&&g2.time!==t0){clearInterval(iv);busy=false;b.disabled=false;
-    if(g2.ok){b.textContent="✅ Online in ~2 min";toast("Website update una! ("+(g2.up||0)+" files) Minute 2 kin online penawa.",6000)}else{b.textContent="⚠️ Update failed";toast("GitHub error: "+(g2.message||""),9000)}
-    setTimeout(function(){b.textContent="🌐 Update website"},9000);return}
-   if(n===10){var f=await exists("status/sync-now.flag");if(f){clearInterval(iv);busy=false;b.disabled=false;b.textContent="🌐 Update website";toast("Studio eka desktop icon eken aye open karanna (background helper eka run wela naha). Nathnam 'Update Website - GitHub.bat' run karanna.",10000)}}
-   if(n>200){clearInterval(iv);busy=false;b.disabled=false;b.textContent="🌐 Update website"}},3000)};
-})();
 $("#previewBtn").onclick=async function(){if(dirty)await save();window.open(window.SITE_REL+(PAGE_FILE[page]||"index.html")+"?preview=1&v="+Date.now(),"_blank")};
 
 /* small builders */
@@ -152,7 +138,7 @@ R.dash=function(P){setTimeout(function(){if(page==="dash"&&VIS.data&&!VIS.data.e
   var p=panel();p.innerHTML='<p class="hello">'+gr+', Isuru 👋</p><div class="bigclock" id="bigClock"></div><div class="hint" id="bigDate"></div>';P.appendChild(p);tick();
   var st=el("div","stats");[["Cover slides",D.covers.length,"covers"],["Hero row images",D.strip.length,"strip"],["Projects",D.projects.length,"projects"],["Character sheets",D.characters.length,"chars"],["Gallery images",D.gallery.length,"gallery"]].forEach(function(s){var d=el("div","stat");d.style.cursor="pointer";d.innerHTML="<b>"+s[1]+"</b><span>"+s[0]+"</span>";d.onclick=function(){go(s[2])};st.appendChild(d)});P.appendChild(st);visPanel(P);
   var q=panel("Quick actions","ඉක්මනින් කරන්න ඕන දේවල්");var r=el("div","row");
-  [["👁 Preview website",function(){$("#previewBtn").click()}],["＋ New project",function(){go("projects");newProject()}],["🎭 Add character sheets",function(){go("chars")}],["✨ Ask Claude / ChatGPT",function(){go("ai")}],["🚀 Publish website",function(){go("publish")}]].forEach(function(a,i){var b=el("button","b"+(i?" ghost":""),a[0]);b.onclick=a[1];r.appendChild(b)});q.appendChild(r);P.appendChild(q);
+  [["👁 Preview website",function(){$("#previewBtn").click()}],["＋ New project",function(){go("projects");newProject()}],["🎭 Add character sheets",function(){go("chars")}],["✨ Ask Claude / ChatGPT",function(){go("ai")}],["🚀 Publish website",function(){go("publish")}]].concat(ONLINE?[]:[["🌐 Update website",function(){runTask("github",this)}],["🛠 Tools",function(){go("tools")}]]).concat([["💬 Inbox",function(){go("inbox")}]]).forEach(function(a,i){var b=el("button","b"+(i?" ghost":""),a[0]);b.onclick=a[1];r.appendChild(b)});q.appendChild(r);P.appendChild(q);
   var info=panel("Website info");info.innerHTML+='<p class="hint">Last updated: <b>'+esc(D.updated||"—")+'</b><br>Website folder: <code>Claude web\\website</code> — me folder eka thamai domain ekata upload karanne.</p>';P.appendChild(info)};
 
 R.covers=function(P){var p=panel("Cover slideshow (Hero)","Images සහ කෙටි videos දෙකම දාන්න පුළුවන්. Video එක ඉවර වුනාම ඊළඟ එකට යනවා. Video 15MB ට අඩු නම් හොඳයි (MP4).");
@@ -496,14 +482,15 @@ R.reg=function(P){if(!REG.loaded){P.appendChild(el("p","hint","Loading…"));reg
     function line(ic,v,href){if(!v)return;var d=el("div","rgl");d.appendChild(el("span","ic",ic));if(href){var a=el("a",null,v);a.href=href;a.target="_blank";d.appendChild(a)}else d.appendChild(el("span",null,v));inf.appendChild(d)}
     line("📞",r.phone,"tel:"+String(r.phone||"").replace(/\s/g,""));if(r.whatsapp&&r.whatsapp!==r.phone)line("💬",r.whatsapp,"https://wa.me/"+regWa(r.whatsapp));line("🏠",r.address);line("✉",r.email,r.email?"mailto:"+r.email:null);line("🪪",r.nic);line("🧾",r.payref?"Ref: "+r.payref:"");line("📝",r.message);bd.appendChild(inf);
     var sb=el("div","rgslip");if(r.slip){sb.appendChild(el("small",null,"Payment slip"));if(/\.pdf$/i.test(r.slip)){var pa=el("button","b ghost sm","📄 Open PDF slip");pa.onclick=async function(){var u=await regSlipUrl(r.slip);if(u)window.open(u)};sb.appendChild(pa)}else{var im=el("img");im.alt="slip";regSlipUrl(r.slip).then(function(u){if(u)im.src=u;else sb.replaceChild(el("span","hint","Slip file eka naha"),im)});im.onclick=function(){var m=modal('<h3>'+esc(r.name)+' — payment slip</h3><img style="width:100%;border-radius:10px" src="'+im.src+'"><div class="row" style="margin-top:14px"><button class="b" id="mOk">✅ Confirm payment</button><button class="b ghost" id="mX">Close</button></div>');$("#mX",m).onclick=closeModal;$("#mOk",m).onclick=function(){setS("ok");closeModal()}};sb.appendChild(im)}}else sb.appendChild(el("span","hint","Slip naha"));bd.appendChild(sb);c.appendChild(bd);
-    function setS(v){REG.st[r.id]=Object.assign({},REG.st[r.id]||{},{s:v,at:new Date().toISOString()});regSaveSt();regBadge();render()}
+    function setS(v){var o=Object.assign({},REG.st[r.id]||{},{s:v,at:new Date().toISOString()});if(v==="ok"&&!o.reg)o.reg=nextReg();REG.st[r.id]=o;regSaveSt();regBadge();render();stuPush()}
+    if(s==="ok"){var rgw=el("div","rgreg");rgw.appendChild(el("span",null,"🎓 Register no."));var rgi=el("input");rgi.value=sto.reg||"";rgi.placeholder="IVA-2026-001";rgi.onchange=function(){REG.st[r.id]=Object.assign({},REG.st[r.id]||{},{reg:rgi.value.trim().toUpperCase()});regSaveSt();stuPush()};rgw.appendChild(rgi);c.appendChild(rgw)}
     var nt=el("input","rgnote");nt.placeholder="Note (e.g. paid cash, called)…";nt.value=sto.note||"";nt.onchange=function(){REG.st[r.id]=Object.assign({},REG.st[r.id]||{},{note:nt.value});regSaveSt()};c.appendChild(nt);
     var ac=el("div","row rgact");
     if(s!=="ok"){var ok=el("button","b sm","✅ Confirm");ok.onclick=function(){setS("ok")};ac.appendChild(ok)}
     if(s!=="no"){var no=el("button","b ghost sm","❌ Reject");no.onclick=function(){setS("no")};ac.appendChild(no)}
     if(s!=="new"){var nw=el("button","b ghost sm","↺ New");nw.onclick=function(){setS("new")};ac.appendChild(nw)}
     var wn=regWa(r.whatsapp||r.phone);if(wn){var w=el("a","b ghost sm wa","💬 WhatsApp");var A=D.academy||{},cs=((A.courses||[]).filter(function(x){return x.name===r.course})[0])||{};
-      var msg=s==="ok"?"Hi "+r.name+", your registration for "+(A.title||"Isuru Ai Academy")+" — "+r.course+" is CONFIRMED ✅. "+(cs.schedule?"Class: "+cs.schedule+". ":"")+(A.location?"Location: "+A.location+". ":"")+"See you in class! — Isuru":"Hi "+r.name+", we received your registration for "+r.course+" at "+(A.title||"Isuru Ai Academy")+". — Isuru";
+      var msg=s==="ok"?"Hi "+r.name+", your registration for "+(A.title||"Isuru Ai Academy")+" — "+r.course+" is CONFIRMED ✅. "+(sto.reg?"Your register number: "+sto.reg+" (use it to upload homework on our website). ":"")+(cs.schedule?"Class: "+cs.schedule+". ":"")+(A.location?"Location: "+A.location+". ":"")+"See you in class! — Isuru":"Hi "+r.name+", we received your registration for "+r.course+" at "+(A.title||"Isuru Ai Academy")+". — Isuru";
       w.href="https://wa.me/"+wn+"?text="+encodeURIComponent(msg);w.target="_blank";ac.appendChild(w)}
     c.appendChild(ac);g.appendChild(c)});P.appendChild(g)};
 
@@ -565,3 +552,189 @@ R.services=function(P){
   c3.appendChild(field("Years in the industry",D.years||"12+",function(v){D.years=v},{ph:"12+"}));
   c3.appendChild(field("Extra clients / brands (comma walin)",(D.clients||[]).join(", "),function(v){D.clients=v.split(",").map(function(x){return x.trim()}).filter(Boolean)},{hint:"Experience eke companies auto enawa. Meke danne wena brands (e.g. clients)."}));n.appendChild(c3);
   n.appendChild(field("Project categories (comma walin — filter tabs)",(D.categories||["Commercials","Mythology & Devotional","Beauty & Fashion","Short Films"]).join(", "),function(v){D.categories=v.split(",").map(function(x){return x.trim()}).filter(Boolean)},{hint:"Project ekaka category eka Projects → project eka open karala thoranna."}));P.appendChild(n)};
+
+/* ================= Inbox (website messages) + Homework (academy) — via Google Apps Script ================= */
+var INB={loaded:false,busy:false,data:null,err:"",cfg:{url:"",key:""},st:{read:{},replies:[],hw:{},gal:{},stuHash:""},sel:null,draft:{},inited:false,last:0,hwCourse:"",hwQ:"",hwNew:false};
+function jparse(t){return JSON.parse(String(t).replace(/^﻿/,""))}
+async function inbCfgLoad(){
+ if(ONLINE){try{var c=JSON.parse(localStorage.getItem("ivs_inbox")||"{}");INB.cfg.key=c.key||""}catch(e){}}
+ else{try{var c2=jparse(await readText("inbox/config.json"));INB.cfg.key=c2.key||"";INB.cfg.url=c2.url||""}catch(e){}}
+ if(D&&D.inbox&&D.inbox.url)INB.cfg.url=D.inbox.url;
+ try{var s=ONLINE?localStorage.getItem("ivs_inbox_st"):await readText("inbox/state.json");if(s){var o=jparse(s);INB.st={read:o.read||{},replies:o.replies||[],hw:o.hw||{},gal:o.gal||{},stuHash:o.stuHash||""}}}catch(e){}}
+async function inbStSave(){var s=JSON.stringify(INB.st);if(ONLINE){try{localStorage.setItem("ivs_inbox_st",s)}catch(e){}}else{try{await writeFile("inbox/state.json",s)}catch(e){}}}
+async function inbCfgSave(){D.inbox=D.inbox||{};D.inbox.url=INB.cfg.url;changed();
+ if(ONLINE){try{localStorage.setItem("ivs_inbox",JSON.stringify({key:INB.cfg.key}))}catch(e){}}else{await writeFile("inbox/config.json",JSON.stringify({url:INB.cfg.url,key:INB.cfg.key},null,1))}}
+function inbBeep(){try{var C=new (window.AudioContext||window.webkitAudioContext)(),o=C.createOscillator(),g=C.createGain();o.connect(g);g.connect(C.destination);o.frequency.value=660;g.gain.setValueAtTime(.12,C.currentTime);g.gain.exponentialRampToValueAtTime(.001,C.currentTime+.5);o.start();o.stop(C.currentTime+.5)}catch(e){}}
+function waNum(p){var d=String(p||"").replace(/\D/g,"");if(d.length===10&&d[0]==="0")d="94"+d.slice(1);else if(d.length===9&&d[0]==="7")d="94"+d;return d}
+function niceNum(n){return /^94\d{9}$/.test(n)?"+94 "+n.slice(2,4)+" "+n.slice(4,7)+" "+n.slice(7):"+"+n}
+function tAgo(iso){var t=new Date(iso),s=(Date.now()-t)/1000;if(isNaN(t))return "";if(s<60)return "now";if(s<3600)return Math.floor(s/60)+"m";if(s<86400)return Math.floor(s/3600)+"h";if(s<86400*7)return Math.floor(s/86400)+"d";return t.toLocaleDateString()}
+function tFull(iso){var t=new Date(iso);return isNaN(t)?"":t.toLocaleString([], {day:"numeric",month:"short",hour:"2-digit",minute:"2-digit"})}
+async function inbFetch(quiet){if(!INB.cfg.url||!INB.cfg.key){INB.loaded=true;return}if(INB.busy)return;INB.busy=true;var changedData=false;
+ try{var r=await fetch(INB.cfg.url+(INB.cfg.url.indexOf("?")<0?"?":"&")+"a=list&key="+encodeURIComponent(INB.cfg.key)+"&t="+Date.now());var j=await r.json();if(!j.ok)throw new Error(j.error||"Inbox error");
+  j.messages=j.messages||[];j.homework=j.homework||[];var old=INB.data;
+  changedData=!old||old.messages.length!==j.messages.length||old.homework.length!==j.homework.length;
+  if(old){var om={},oh={};old.messages.forEach(function(m){om[m.id]=1});old.homework.forEach(function(x){oh[x.id]=1});
+   var nm=j.messages.filter(function(m){return !om[m.id]}),nh=j.homework.filter(function(x){return !oh[x.id]});
+   if(nm.length){toast("💬 Aluth message: "+nm[nm.length-1].name,7000);inbBeep()}
+   if(nh.length){toast("📚 Aluth homework: "+nh[nh.length-1].name+" ("+nh[nh.length-1].reg+")",7000);inbBeep()}}
+  INB.data=j;INB.err="";INB.last=Date.now()}
+ catch(e){var was=INB.err;INB.err=(e&&e.message)||String(e);changedData=changedData||was!==INB.err}
+ INB.loaded=true;INB.busy=false;inbBadge();
+ if((page==="inbox"||page==="homework")&&(changedData||!quiet))render()}
+function inbUnread(){if(!INB.data)return 0;return INB.data.messages.filter(function(m){return !INB.st.read[m.id]}).length}
+function hwNewCount(){if(!INB.data)return 0;return INB.data.homework.filter(function(x){return !INB.st.hw[x.id]}).length}
+function inbBadge(){[["inbox",inbUnread()],["homework",hwNewCount()]].forEach(function(o){var b=document.querySelector('#menu button[data-p="'+o[0]+'"]');if(!b)return;var m=b.querySelector(".mb");if(o[1]){if(!m){m=el("b","mb");b.appendChild(m)}m.textContent=o[1]>99?"99+":o[1]}else if(m)m.remove()})}
+setInterval(function(){if(!INB.inited&&D&&root){INB.inited=true;inbCfgLoad().then(function(){inbFetch(true);stuPush()})}},1500);
+setInterval(function(){if(INB.inited&&!document.hidden)inbFetch(true)},30000);
+
+function inbSetup(P,back){
+ var p=panel("💬 Inbox setup — ekaparak witharai","Website message box + Academy homework, free Google account eken");
+ p.appendChild(h('<div class="hint" style="margin-bottom:14px">Messages saha homework save wenne <b>oyage Google Drive</b> eke. Hama message ekakma oyage <b>email</b> ekatath enawa. <b>isuruaivfx1@gmail.com</b> account eken log wela me steps karanna.</div>'));
+ var ol=h('<ol class="steps inbsteps"></ol>');
+ var s1=el("li");s1.innerHTML='<b>Backend code eka copy karanna</b><br>';var cb=el("button","b ghost","📋 Copy backend code");
+ cb.onclick=async function(){try{var t=await readText("inbox/backend.gs");await navigator.clipboard.writeText(t);cb.textContent="✅ Copied!";toast("Code eka copy una. Dan script.google.com eke paste karanna.",5000)}catch(e){toast(ONLINE?"Meka PC eke Studio eken karanna.":"Copy bari una: "+e.message,6000)}};s1.appendChild(cb);ol.appendChild(s1);
+ ol.appendChild(h('<li><a href="https://script.google.com/home/projects/create" target="_blank" rel="noopener"><b>script.google.com</b> → New project</a> open karanna. Ethana thiyena code okkoma makala, copy karapu code eka <b>paste</b> karala <b>💾 Save</b> (nama: <i>Isuru VFX Inbox</i>).</li>'));
+ ol.appendChild(h('<li>Uda function dropdown eken <b>setup</b> thoranna → <b>▶ Run</b> → <b>Review permissions</b> → oyage account eka → <b>Advanced → Go to Isuru VFX Inbox (unsafe)</b> → <b>Allow</b>. <span class="si">(Oyage ma script eka nisa "unsafe" kiyala awata bayawenna epa.)</span></li>'));
+ ol.appendChild(h('<li>Dakunu paththe uda <b>Deploy → New deployment</b> → ⚙ <b>Web app</b> → Execute as: <b>Me</b> · Who has access: <b>Anyone</b> → <b>Deploy</b> → ena <b>Web app URL</b> eka copy karanna.</li>'));
+ ol.appendChild(h('<li>URL eka yata paste karala <b>Connect & test</b> click karanna.</li>'));
+ p.appendChild(ol);
+ var u=el("input");u.placeholder="https://script.google.com/macros/s/…/exec";u.value=INB.cfg.url||"";
+ var lu=el("label","f");lu.appendChild(el("span",null,"Web app URL"));lu.appendChild(u);p.appendChild(lu);
+ var k=el("input");k.value=INB.cfg.key||"";k.placeholder="Secret key";var lk=el("label","f");lk.appendChild(el("span",null,"Secret key"+(ONLINE?" (PC Studio eke Inbox setup eken copy karanna)":" (backend code eke thiyena KEY eka — auto)")));lk.appendChild(k);p.appendChild(lk);
+ var r=el("div","row"),go1=el("button","b","🔗 Connect & test");r.appendChild(go1);if(back){var bk=el("button","b ghost","← Back");bk.onclick=function(){INB.setup=false;render()};r.appendChild(bk)}
+ if(!ONLINE&&INB.cfg.key){var ck=el("button","b ghost","🔑 Copy key (phone ekata)");ck.onclick=function(){navigator.clipboard.writeText(INB.cfg.key).then(function(){toast("Key copy una",3000)})};r.appendChild(ck)}
+ p.appendChild(r);var msg=el("p","hint");p.appendChild(msg);
+ go1.onclick=async function(){var url=u.value.trim(),key=k.value.trim();if(!/^https:\/\/script\.google(usercontent)?\.com\//.test(url)){msg.textContent="⚠ URL eka https://script.google.com/macros/s/…/exec wage wenna one.";return}if(!key){msg.textContent="⚠ Key eka denna.";return}
+  go1.disabled=true;msg.textContent="Testing…";
+  try{var x=await (await fetch(url+"?a=ping&key="+encodeURIComponent(key))).json();if(!x.ok)throw new Error(x.error==="Wrong key"?"Key eka waradi (backend code eke KEY ekata samana wenna one).":x.error);
+   INB.cfg.url=url;INB.cfg.key=key;await inbCfgSave();INB.setup=false;INB.data=null;INB.loaded=false;toast("✅ Inbox connect una! ("+(x.owner||"")+") Website ekata message box eka penna 🌐 Update website karanna.",9000);go("inbox")}
+  catch(e){msg.textContent="⚠ "+(e.message||e)+"  — Deploy eke 'Who has access: Anyone' da balanna."}finally{go1.disabled=false}};
+ P.appendChild(p)}
+
+function inbConvs(){var map={};(INB.data?INB.data.messages:[]).forEach(function(m){var n=waNum(m.phone)||("x"+m.id);var c=map[n]||(map[n]={num:n,name:m.name,email:"",items:[],unread:0,last:""});
+  c.name=m.name||c.name;if(m.email)c.email=m.email;c.items.push({dir:"in",text:m.message,time:m.time,id:m.id,page:m.page});if(!INB.st.read[m.id])c.unread++});
+ INB.st.replies.forEach(function(r){var c=map[r.num];if(c)c.items.push({dir:"out",text:r.text,time:r.time,via:r.via})});
+ var a=Object.keys(map).map(function(k){var c=map[k];c.items.sort(function(x,y){return new Date(x.time)-new Date(y.time)});c.last=c.items.length?c.items[c.items.length-1].time:"";return c});
+ a.sort(function(x,y){return new Date(y.last)-new Date(x.last)});return a}
+
+R.inbox=function(P){
+ if(INB.setup||!INB.cfg.url||!INB.cfg.key)return inbSetup(P,!!(INB.cfg.url&&INB.cfg.key));
+ if(!INB.loaded||(!INB.data&&!INB.err)){P.appendChild(el("p","hint","Messages load wenawa…"));inbFetch();return}
+ var bar=el("div","row inbbar");var st=el("span","pill"+(INB.err?" err":" ok"),INB.err?"⚠ "+INB.err:"● Connected · "+(INB.last?new Date(INB.last).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"}):""));bar.appendChild(st);
+ var rf=el("button","b ghost","⟳ Refresh");rf.onclick=function(){inbFetch()};bar.appendChild(rf);
+ if(INB.data&&INB.data.sheet){var sh=el("a","b ghost","📄 Google Sheet");sh.href=INB.data.sheet;sh.target="_blank";bar.appendChild(sh)}
+ var se=el("button","b ghost","⚙ Setup");se.onclick=function(){INB.setup=true;render()};bar.appendChild(se);P.appendChild(bar);
+ var cs=inbConvs();if(!cs.length){var e0=panel();e0.innerHTML='<div class="empty" style="padding:40px;text-align:center">💬<br><b>Thama messages naha.</b><br><span class="hint">Website eke Contact kotase message box eken ena messages methana WhatsApp wage penawa.</span></div>';P.appendChild(e0);return}
+ if(!INB.sel||!cs.some(function(c){return c.num===INB.sel}))INB.sel=window.innerWidth>820?cs[0].num:null;
+ var wa=el("div","wa"+(INB.sel&&window.innerWidth<=820?" open":""));var L=el("div","wal"),Rr=el("div","war");wa.appendChild(L);wa.appendChild(Rr);
+ var q=el("input","waq");q.placeholder="🔍 Search name / number";q.value=INB.q||"";q.oninput=function(){INB.q=q.value;drawList()};L.appendChild(q);var LL=el("div","wall");L.appendChild(LL);
+ function drawList(){LL.innerHTML="";var qq=(INB.q||"").toLowerCase();cs.filter(function(c){return !qq||(c.name+" "+c.num+" "+c.email).toLowerCase().indexOf(qq)>=0}).forEach(function(c){
+   var it=el("div","wai"+(c.num===INB.sel?" on":""));var av=el("div","wav",(c.name||"?").trim().charAt(0).toUpperCase());it.appendChild(av);
+   var mid=el("div","wam");mid.appendChild(el("b",null,c.name||niceNum(c.num)));var lst=c.items[c.items.length-1];mid.appendChild(el("span",null,(lst.dir==="out"?"↪ ":"")+String(lst.text).slice(0,60)));it.appendChild(mid);
+   var rt=el("div","wat");rt.appendChild(el("small",null,tAgo(c.last)));if(c.unread)rt.appendChild(el("i",null,c.unread));it.appendChild(rt);
+   it.onclick=function(){INB.sel=c.num;render()};LL.appendChild(it)})}
+ drawList();
+ var c=cs.filter(function(x){return x.num===INB.sel})[0];
+ if(!c){Rr.appendChild(el("div","waempty","← Conversation ekak thoranna"));P.appendChild(wa);return}
+ var dirty2=false;c.items.forEach(function(m){if(m.id&&!INB.st.read[m.id]){INB.st.read[m.id]=1;dirty2=true}});if(dirty2){inbStSave();setTimeout(inbBadge,0)}
+ var hd=el("div","wah");var bk=el("button","ib wabk","←");bk.onclick=function(){INB.sel=null;render()};hd.appendChild(bk);hd.appendChild(el("div","wav",(c.name||"?").charAt(0).toUpperCase()));
+ var hi=el("div","wahi");hi.appendChild(el("b",null,c.name||""));hi.appendChild(el("span",null,niceNum(c.num)+(c.email?" · "+c.email:"")));hd.appendChild(hi);
+ var acts=el("div","waha");var w1=el("a","b ghost","🟢 WhatsApp");w1.href="https://wa.me/"+c.num;w1.target="_blank";acts.appendChild(w1);var w2=el("a","b ghost","📞");w2.href="tel:+"+c.num;w2.title="Call";acts.appendChild(w2);if(c.email){var w3=el("a","b ghost","✉");w3.href="mailto:"+c.email;w3.title="Email";acts.appendChild(w3)}hd.appendChild(acts);Rr.appendChild(hd);
+ var body=el("div","wab");var lastDay="";c.items.forEach(function(m){var dy=new Date(m.time).toDateString();if(dy!==lastDay){lastDay=dy;body.appendChild(el("div","wad",new Date(m.time).toLocaleDateString([], {weekday:"short",day:"numeric",month:"short",year:"numeric"})))}
+   var bb=el("div","wbub "+m.dir);bb.appendChild(el("div","wtx",m.text));bb.appendChild(el("small",null,(m.dir==="out"?(m.via==="email"?"✉ email · ":"🟢 WhatsApp · "):(m.page?"🌐 "+m.page+" · ":""))+new Date(m.time).toLocaleTimeString([], {hour:"2-digit",minute:"2-digit"})+(m.dir==="out"?" ✓":"")));body.appendChild(bb)});
+ Rr.appendChild(body);setTimeout(function(){body.scrollTop=body.scrollHeight},0);
+ var qr=el("div","waqr");["Thank you for your message! 🙏 I'll get back to you shortly.","Hi "+(c.name||"").split(" ")[0]+"! Thanks for reaching out. Could you share more details about your project?","Sure! Let's talk — when is a good time to call you?"].forEach(function(t){var b=el("button",null,t.length>38?t.slice(0,36)+"…":t);b.title=t;b.onclick=function(){ta.value=t;INB.draft[c.num]=t;ta.focus()};qr.appendChild(b)});Rr.appendChild(qr);
+ var ft=el("div","waf");var ta=el("textarea");ta.rows=2;ta.placeholder="Reply ekak type karanna…";ta.value=INB.draft[c.num]||"";ta.oninput=function(){INB.draft[c.num]=ta.value};ft.appendChild(ta);
+ function logReply(via){var t=ta.value.trim();if(!t){toast("Reply eka type karanna",2500);return null}INB.st.replies.push({num:c.num,text:t,time:new Date().toISOString(),via:via});INB.draft[c.num]="";inbStSave();return t}
+ var sw=el("button","b wasend","🟢 Send on WhatsApp");sw.onclick=function(){var t=logReply("whatsapp");if(t==null)return;window.open("https://wa.me/"+c.num+"?text="+encodeURIComponent(t),"_blank");render()};ft.appendChild(sw);
+ if(c.email){var se2=el("button","b ghost","✉ Email");se2.onclick=function(){var t=logReply("email");if(t==null)return;window.open("mailto:"+c.email+"?subject="+encodeURIComponent("Re: your message to Isuru VFX")+"&body="+encodeURIComponent(t),"_blank");render()};ft.appendChild(se2)}
+ Rr.appendChild(ft);P.appendChild(wa)};
+
+R.homework=function(P){
+ if(INB.setup||!INB.cfg.url||!INB.cfg.key){var p0=panel("📚 Homework");p0.appendChild(el("p","hint","Homework upload eka wada karanna kalin Inbox setup eka karanna one (ekama Google backend eka)."));var b0=el("button","b","💬 Inbox setup");b0.onclick=function(){go("inbox")};p0.appendChild(b0);P.appendChild(p0);return}
+ if(!INB.loaded||(!INB.data&&!INB.err)){P.appendChild(el("p","hint","Homework load wenawa…"));inbFetch();return}
+ var bar=el("div","row inbbar");bar.appendChild(el("span","pill"+(INB.err?" err":" ok"),INB.err?"⚠ "+INB.err:"● "+(INB.data?INB.data.homework.length:0)+" submissions · "+hwNewCount()+" new"));
+ var rf=el("button","b ghost","⟳ Refresh");rf.onclick=function(){inbFetch()};bar.appendChild(rf);if(INB.data&&INB.data.drive){var dv=el("a","b ghost","📁 Drive folder");dv.href=INB.data.drive;dv.target="_blank";bar.appendChild(dv)}P.appendChild(bar);
+ if(!ONLINE){if(!STU.loaded){stuLoad().then(function(){if(page==="homework")render()});}else stuPanel(P)}sgPanel(P);stuPush();
+ var all=(INB.data?INB.data.homework:[]).slice().reverse();
+ var f=el("div","row hwfil");var cs=el("select");cs.innerHTML='<option value="">All courses</option>';Array.from(new Set(all.map(function(x){return x.course}))).forEach(function(n){var o=el("option",null,n);o.value=n;cs.appendChild(o)});cs.value=INB.hwCourse;cs.onchange=function(){INB.hwCourse=cs.value;render()};f.appendChild(cs);
+ var q=el("input");q.placeholder="🔍 Name / register no.";q.value=INB.hwQ;q.oninput=function(){INB.hwQ=q.value;clearTimeout(INB._hq);INB._hq=setTimeout(render,350)};f.appendChild(q);
+ var nw=el("label","hwchk");nw.innerHTML='<input type="checkbox"'+(INB.hwNew?" checked":"")+'> New only';nw.querySelector("input").onchange=function(e){INB.hwNew=e.target.checked;render()};f.appendChild(nw);P.appendChild(f);
+ var qq=INB.hwQ.toLowerCase();var list=all.filter(function(x){return (!INB.hwCourse||x.course===INB.hwCourse)&&(!qq||(x.name+" "+x.reg).toLowerCase().indexOf(qq)>=0)&&(!INB.hwNew||!INB.st.hw[x.id])});
+ if(!list.length){P.appendChild(el("div","empty","Homework thama naha."));return}
+ list.forEach(function(x){var card=el("div","panel hwc"+(INB.st.hw[x.id]?" done":""));var top=el("div","hwt");
+  top.appendChild(el("div","wav",(x.name||"?").charAt(0).toUpperCase()));var ti=el("div","hwti");ti.appendChild(el("b",null,x.name));ti.appendChild(el("span",null,x.reg+" · "+x.course+" · "+tFull(x.time)));top.appendChild(ti);
+  var ok=el("button","b "+(INB.st.hw[x.id]?"":"ghost"),INB.st.hw[x.id]?"✓ Reviewed":"Mark reviewed");ok.onclick=function(){if(INB.st.hw[x.id])delete INB.st.hw[x.id];else INB.st.hw[x.id]=1;inbStSave();inbBadge();render()};top.appendChild(ok);
+  if(x.folder){var fo=el("a","b ghost","📁");fo.href=x.folder;fo.target="_blank";fo.title="Open folder in Drive";top.appendChild(fo)}card.appendChild(top);
+  if(x.note)card.appendChild(el("p","hwnote","📝 "+x.note));
+  var noShare=/\[Do not show in Student Gallery\]/.test(x.note||"");if(noShare)card.appendChild(el("p","hint","🔒 Student kiyala thiyenawa Gallery eke pennanna epa kiyala."));
+  var g=el("div","hwg");(x.files||[]).forEach(function(fl){var wrap=el("div","hwfw");var a=el("a","hwf"+(/^video/.test(fl.mime)?" vid":""));a.href="https://drive.google.com/file/d/"+fl.id+"/view";a.target="_blank";a.title=fl.n;var im=el("img");im.loading="lazy";im.src="https://drive.google.com/thumbnail?id="+fl.id+"&sz=w480";im.onerror=function(){im.remove();a.classList.add("noth")};a.appendChild(im);if(/^video/.test(fl.mime))a.appendChild(el("span","hwpl","▶"));a.appendChild(el("small",null,(fl.size>1048576?(fl.size/1048576).toFixed(1)+" MB":Math.round(fl.size/1024)+" KB")));wrap.appendChild(a);
+   if(/^image/.test(fl.mime)&&!noShare){var ab=el("button","b sm "+(INB.st.gal[fl.id]?"":"ghost"),INB.st.gal[fl.id]?"✓ In gallery":"✅ Gallery");ab.disabled=!!INB.st.gal[fl.id];ab.title="Website eke Student Gallery ekata add karanna";ab.onclick=function(){sgApprove(fl,x,ab)};wrap.appendChild(ab)}
+   g.appendChild(wrap)});card.appendChild(g);P.appendChild(card)})};
+
+/* ================= Tools (everything from the old .bat files, inside the Studio) ================= */
+var TOOLS=[
+ ["Website",[["github","🌐","Update website","Wenas okkoma GitHub site ekata (2 min)","hidden"],["publish","🚀","Publish to Netlify","isuruvfx.netlify.app update karanna","window"],["ftppublish","🖥","Publish to 2nd hosting","cPanel / FTP hosting ekata","window"]]],
+ ["Backup",[["backup","💾","Backup now","USB / wena drive ekata full backup","hidden"],["backupdir","📁","Backup folder","Backup yana thana wenas karanna","window"],["restore","♻","Restore backup","Parana backup ekak aye ganna","window"]]],
+ ["Domain & hosting",[["domain","🔗","Connect domain","isuruvfx.com site ekata connect","window"],["domaincheck","✅","Check domain","Domain / HTTPS wada da balanna","window"],["ftpsetup","⚙","2nd hosting setup","cPanel / FTP wisthara","window"]]],
+ ["Academy & media",[["regsync","🧾","Sync registrations","Aluth registrations dan gannawa","hidden"],["compress","🎬","Compress video","Video eka web ekata podi karanna","window"]]],
+ ["Setup",[["githubsetup","🐙","GitHub setup","Username / repo / token","window"],["netlifykey","🔑","Netlify token","Netlify token eka wenas karanna","window"],["#inbox","💬","Inbox setup","Message box + homework backend","page"]]]];
+async function stRead(n){try{return jparse(await readText("status/"+n+".json"))}catch(e){return null}}
+function stTime(o){if(!o||!o.time)return 0;var t=new Date(o.time);return isNaN(t)?0:t.getTime()}
+async function helperAlive(){var hp=await stRead("helper2");return hp&&Date.now()-stTime(hp)<60000}
+async function runTask(name,btn){if(ONLINE){toast("Meka PC eke Studio eken witharai.",4000);return}
+ if(typeof dirty!=="undefined"&&dirty)await save();
+ if(!(await helperAlive())){toast("⚠ Studio helper eka run wenne naha. Studio eka close karala desktop eke 'Isuru VFX Studio' icon eken aye open karanna.",10000);return}
+ var watch=name==="github"?"github":"task-"+name,t0=stTime(await stRead(watch));
+ try{await writeFile("status/do-"+name+".flag",String(Date.now()))}catch(e){toast("Bari una: "+e.message,6000);return}
+ var def=null;TOOLS.forEach(function(g){g[1].forEach(function(x){if(x[0]===name)def=x})});var mode=def?def[4]:"hidden";
+ if(mode==="window"){toast("🪟 Window eka open wenawa — ehe thiyena de karanna.",5000);return}
+ var lbl=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="⏳ Working…"}var n=0;
+ var iv=setInterval(async function(){n++;var o=await stRead(watch);var done=o&&stTime(o)>t0&&(name==="github"||o.state==="done");
+  if(done||n>200){clearInterval(iv);if(btn){btn.disabled=false;btn.textContent=lbl}
+   if(name==="github"){if(o&&o.ok)toast("✅ Website update una! ("+(o.up||0)+" files) Minute 2 kin online penawa.",7000);else toast("⚠ GitHub: "+(o&&o.message||"timeout"),9000)}
+   else toast(done?(o.ok?"✅ Iwarai!":"⚠ Error ekak awa — Tools eke aye try karanna."):"⏳ Thama wenawa…",5000);if(page==="tools")render()}},3000)}
+R.tools=function(P){if(ONLINE){P.appendChild(el("p","hint","Tools PC eke Studio eke witharai."));return}
+ var hp=panel();hp.innerHTML='<div class="row"><span class="pill" id="hlpSt">Helper…</span><span class="hint">Me buttons wada karanne Studio eka desktop icon eken open karama.</span></div>';P.appendChild(hp);
+ helperAlive().then(function(a){var s=$("#hlpSt");if(s){s.className="pill "+(a?"ok":"err");s.textContent=a?"● Helper running":"● Helper off — Studio eka desktop icon eken aye open karanna"}});
+ TOOLS.forEach(function(g){var p=panel(g[0]);var gr=el("div","tgrid");g[1].forEach(function(x){var c=el("button","tcard");c.innerHTML='<span class="ti">'+x[1]+'</span><b>'+esc(x[2])+'</b><span class="hint">'+esc(x[3])+'</span><span class="tst" data-t="'+x[0]+'"></span>';
+   c.onclick=function(){if(x[4]==="page"){INB.setup=true;go("inbox");return}runTask(x[0],c.querySelector("b"))};gr.appendChild(c)});p.appendChild(gr);P.appendChild(p)});
+ (async function(){var map={github:"github",backup:"backup",regsync:"task-regsync",publish:"publish",domaincheck:"domain"};for(var k in map){var o=await stRead(map[k]);var s=document.querySelector('.tst[data-t="'+k+'"]');if(s&&o)s.textContent=(o.ok===false?"⚠ ":"✓ ")+(o.message?String(o.message).slice(0,48)+" · ":"")+(o.time?String(o.time).replace("T"," ").slice(5,16):"")}})()};
+
+/* ================= Students (register numbers) — only these can upload homework ================= */
+var STU={manual:[],loaded:false,busy:false,msg:""};
+async function stuLoad(){if(STU.loaded||ONLINE)return;try{STU.manual=jparse(await readText("registrations/students.json"))||[]}catch(e){STU.manual=[]}STU.loaded=true}
+async function stuSave(){try{await writeFile("registrations/students.json",JSON.stringify(STU.manual,null,1))}catch(e){toast("Students save bari una: "+e.message)}}
+function stuAll(){var out=[],seen={};(REG.list||[]).forEach(function(r){var o=REG.st[r.id]||{};if(o.s==="ok"&&o.reg){var k=o.reg.toUpperCase();if(!seen[k]){seen[k]=1;out.push({reg:k,name:r.name||"",course:r.course||"",src:"form"})}}});
+ STU.manual.forEach(function(m){var k=String(m.reg||"").toUpperCase();if(k&&!seen[k]){seen[k]=1;out.push({reg:k,name:m.name||"",course:m.course||"",src:"manual"})}});return out}
+function nextReg(){var y=new Date().getFullYear(),pre="IVA-"+y+"-",mx=0;var all=[];Object.keys(REG.st||{}).forEach(function(k){if(REG.st[k].reg)all.push(REG.st[k].reg)});STU.manual.forEach(function(m){all.push(m.reg)});
+ all.forEach(function(r){r=String(r||"").toUpperCase();if(r.indexOf(pre)===0){var n=parseInt(r.slice(pre.length),10);if(n>mx)mx=n}});return pre+String(mx+1).padStart(3,"0")}
+async function stuPush(force){if(ONLINE||!INB.cfg.url||!INB.cfg.key||STU.busy)return;await stuLoad();if(!REG.loaded){try{await regLoad()}catch(e){}}
+ var list=stuAll().map(function(x){return {reg:x.reg,name:x.name,course:x.course}}),hs=JSON.stringify(list);if(!force&&hs===INB.st.stuHash)return;STU.busy=true;
+ try{var j=await (await fetch(INB.cfg.url,{method:"POST",body:JSON.stringify({type:"students",key:INB.cfg.key,list:list})})).json();if(!j.ok)throw new Error(j.error||"error");INB.st.stuHash=hs;inbStSave();STU.msg="✓ "+j.count+" students synced";if(force)toast("✅ Students "+j.count+" website ekata sync una",4000)}
+ catch(e){STU.msg="⚠ Sync failed: "+(e.message||e)}finally{STU.busy=false;var m=$("#stuMsg");if(m)m.textContent=STU.msg}}
+
+function stuPanel(P){var p=panel("🎓 Students — register numbers","Me list eke thiyena register numbers walata witharai homework upload karanna puluwan");
+ var all=stuAll();var top=el("div","row");top.appendChild(el("span","pill ok",all.length+" students"));var sy=el("button","b ghost sm","⟳ Sync to website");sy.onclick=function(){stuPush(true)};top.appendChild(sy);var sm=el("span","hint",STU.msg||"");sm.id="stuMsg";top.appendChild(sm);p.appendChild(top);
+ p.appendChild(el("p","hint","Registrations page eke ✅ Confirm kalama register number eka auto hadenawa. Cash dila awa students la mehema at eken add karanna:"));
+ var f=el("div","row stuadd");var nm=el("input");nm.placeholder="Student name";var cs=el("select");((D.academy&&D.academy.courses)||[]).forEach(function(c){if(c.name){var o=el("option",null,c.name);o.value=c.name;cs.appendChild(o)}});
+ var rg=el("input");rg.value=nextReg();rg.style.maxWidth="160px";var ad=el("button","b sm","＋ Add student");
+ ad.onclick=async function(){if(!nm.value.trim()){toast("Nama denna",2500);return}var k=rg.value.trim().toUpperCase();if(stuAll().some(function(x){return x.reg===k})){toast("Me register number eka kalinma thiyenawa",3500);return}
+  STU.manual.push({reg:k,name:nm.value.trim(),course:cs.value});await stuSave();toast("✅ "+k+" add una",3000);render();stuPush()};
+ [nm,cs,rg,ad].forEach(function(x){f.appendChild(x)});p.appendChild(f);
+ if(all.length){var t=el("div","stulist");all.forEach(function(x){var r=el("div","stur");r.appendChild(el("b",null,x.reg));r.appendChild(el("span",null,x.name));r.appendChild(el("span","hint",x.course+(x.src==="form"?" · form":" · manual")));
+   if(x.src==="manual"){var dl=el("button","ib","✕");dl.title="Remove";dl.onclick=function(){confirmBtn(dl,async function(){STU.manual=STU.manual.filter(function(m){return String(m.reg).toUpperCase()!==x.reg});await stuSave();render();stuPush()})};r.appendChild(dl)}t.appendChild(r)});p.appendChild(t)}
+ P.appendChild(p)}
+
+function sgPanel(P){D.academy=D.academy||{};var G=D.academy.studentGallery=D.academy.studentGallery||[];
+ var p=panel("🖼 Student Gallery — website eke penna images ("+G.length+")","Homework eke images yata ✅ Gallery button eken add karanna. Website eke Academy page eke 'Student Gallery' widiyata penawa.");
+ if(!G.length){p.appendChild(el("div","empty","Thama images naha."));P.appendChild(p);return}
+ var g=el("div","mg");G.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(G,i,function(){G.splice(i,1);if(x.fid)delete INB.st.gal[x.fid];inbStSave();changed();render();if(typeof cleanup==="function")cleanup(x.src)}));var u=el("div","under");u.appendChild(el("small",null,(x.name||"")+(x.course?" · "+x.course:"")));t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)}
+
+async function sgApprove(fl,x,btn){if(INB.st.gal[fl.id])return;btn.disabled=true;btn.textContent="⏳ Adding…";
+ try{var j=await (await fetch(INB.cfg.url+"?a=file&key="+encodeURIComponent(INB.cfg.key)+"&id="+encodeURIComponent(fl.id))).json();if(!j.ok)throw new Error(j.error||"download failed");
+  var bin=atob(j.b64),u8=new Uint8Array(bin.length);for(var i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);var file=new File([u8],j.name||"student.jpg",{type:j.mime||"image/jpeg"});
+  var src=await addMedia(file,"stu",1800);D.academy=D.academy||{};D.academy.studentGallery=D.academy.studentGallery||[];
+  D.academy.studentGallery.push({src:src,name:String(x.name||"").trim().split(/\s+/)[0],course:x.course||"",date:String(x.time||"").slice(0,10),fid:fl.id});
+  INB.st.gal[fl.id]=1;inbStSave();changed();toast("✅ Student Gallery ekata add una. Website ekata yawanna 🌐 Update website karanna.",7000);render()}
+ catch(e){toast("⚠ Add karanna bari una: "+(e.message||e),7000);btn.disabled=false;btn.textContent="✅ Gallery"}}

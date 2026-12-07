@@ -113,3 +113,59 @@ $("#yr").textContent=new Date().getFullYear();
 /* protection */
 if(!(S.settings&&S.settings.protect===false)){document.addEventListener("contextmenu",function(e){if(e.target.tagName==="IMG")e.preventDefault()},true);document.addEventListener("dragstart",function(e){if(e.target.tagName==="IMG")e.preventDefault()},true)}
 })();
+
+/* ---------- Homework upload — registered students only (register number checked by the inbox backend) ---------- */
+(function(){
+ var S=window.SITE||{},I=S.inbox||{},sec=document.getElementById("homework"),nh=document.getElementById("navHw");if(!sec||!I.url){if(nh)nh.style.display="none";return}sec.hidden=false;
+ var F=document.getElementById("hwForm"),reg=document.getElementById("hwReg"),chk=document.getElementById("hwCheck"),who=document.getElementById("hwWho"),st2=document.getElementById("hwStep2"),inp=document.getElementById("hwFiles"),list=document.getElementById("hwList"),msg=document.getElementById("hwMsg"),bar=document.getElementById("hwBar"),drop=document.getElementById("hwDrop");
+ var files=[],MAXV=15*1048576,okReg="";
+ function err(t){msg.textContent=t;msg.className="rmsg err"}
+ function kb(n){return n>1048576?(n/1048576).toFixed(1)+" MB":Math.round(n/1024)+" KB"}
+ async function check(){var r=reg.value.trim().toUpperCase();msg.textContent="";if(r.length<3)return err("Please enter your register number.");
+  chk.disabled=true;chk.textContent="Checking…";
+  try{var j=await (await fetch(I.url+"?a=check&reg="+encodeURIComponent(r))).json();
+   if(!j.ok){okReg="";st2.hidden=true;who.hidden=true;return err("Register number not found. Please check it, or contact Isuru VFX Academy on WhatsApp.")}
+   okReg=r;reg.value=r;who.innerHTML="";who.appendChild(document.createTextNode("✅ Hi "+(j.name||"there")+"! "+(j.course?"Course: "+j.course:"")));who.hidden=false;st2.hidden=false}
+  catch(e){err("Could not check right now. Please try again.")}finally{chk.disabled=false;chk.textContent="Continue →"}}
+ chk.onclick=check;reg.addEventListener("keydown",function(e){if(e.key==="Enter"){e.preventDefault();check()}});reg.addEventListener("input",function(){if(okReg&&reg.value.trim().toUpperCase()!==okReg){okReg="";st2.hidden=true;who.hidden=true}});
+ function draw(){list.innerHTML="";files.forEach(function(f,i){var r=document.createElement("div");r.className="hwi";var t=document.createElement(/^video/.test(f.type)?"video":"img");t.src=URL.createObjectURL(f);if(t.tagName==="VIDEO"){t.muted=true;t.preload="metadata"}r.appendChild(t);var n=document.createElement("span");n.textContent=f.name+" · "+kb(f.size);r.appendChild(n);var x=document.createElement("button");x.type="button";x.textContent="×";x.setAttribute("aria-label","Remove");x.onclick=function(){files.splice(i,1);draw()};r.appendChild(x);list.appendChild(r)})}
+ function add(fs){msg.textContent="";[].slice.call(fs).forEach(function(f){
+   if(!/^(image|video)\//.test(f.type))return err("Only images and videos can be uploaded.");
+   if(/^video/.test(f.type)){if(f.size>MAXV)return err("“"+f.name+"” is "+kb(f.size)+". Video must be 15 MB or smaller.");if(files.some(function(x){return /^video/.test(x.type)}))return err("Only one video per upload.")}
+   if(files.length>=10)return err("Maximum 10 files at once.");files.push(f)});draw()}
+ inp.onchange=function(){add(inp.files);inp.value=""};
+ ["dragover","dragenter"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.add("hot")})});
+ ["dragleave","drop"].forEach(function(t){drop.addEventListener(t,function(e){e.preventDefault();drop.classList.remove("hot")})});
+ drop.addEventListener("drop",function(e){add(e.dataTransfer.files)});
+ function b64(blob){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(String(r.result).split(",")[1])};r.onerror=no;r.readAsDataURL(blob)})}
+ function shrink(f){return new Promise(function(ok){if(!/^image\/(jpeg|png|webp)$/.test(f.type)||f.size<1.5*1048576)return ok(f);var im=new Image();im.onload=function(){var s=Math.min(1,2400/Math.max(im.width,im.height)),c=document.createElement("canvas");c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext("2d").drawImage(im,0,0,c.width,c.height);c.toBlob(function(b){ok(b&&b.size<f.size?new File([b],f.name.replace(/\.\w+$/,"")+".jpg",{type:"image/jpeg"}):f)},"image/jpeg",.9)};im.onerror=function(){ok(f)};im.src=URL.createObjectURL(f)})}
+ F.onsubmit=async function(e){e.preventDefault();if(!okReg)return check();
+  var d={type:"hw",hp:F.elements.hp.value,reg:okReg,note:(F.elements.note.value.trim()+(document.getElementById("hwShare").checked?"":"\n[Do not show in Student Gallery]")).trim(),files:[]};
+  if(!files.length)return err("Please add your images or video.");
+  var btn=document.getElementById("hwSend");btn.disabled=true;btn.textContent="Preparing…";bar.hidden=false;msg.textContent="";msg.className="rmsg";
+  try{for(var i=0;i<files.length;i++){var f=await shrink(files[i]);d.files.push({name:f.name,mime:f.type,b64:await b64(f)})}
+   btn.textContent=files.some(function(x){return /^video/.test(x.type)})?"Uploading… (video takes a minute)":"Uploading…";
+   var r=await fetch(I.url,{method:"POST",body:JSON.stringify(d)}),j=await r.json();if(!j.ok)throw new Error(j.error||"Upload failed");
+   document.getElementById("hwDoneTxt").textContent="Great work! "+j.files+" file"+(j.files>1?"s":"")+" received. Your teacher will review it soon.";
+   F.hidden=true;document.getElementById("hwDone").hidden=false;files=[];draw();F.elements.note.value=""}
+  catch(x){err((x&&x.message&&!/fetch|network/i.test(x.message))?x.message:"Upload failed. Check your internet and try again.")}
+  finally{btn.disabled=false;btn.textContent="📤 Upload homework";bar.hidden=true}};
+ document.getElementById("hwAgain").onclick=function(){document.getElementById("hwDone").hidden=true;F.hidden=false};
+})();
+
+/* ---------- Student Gallery (images approved by Isuru in the Studio) ---------- */
+(function(){
+ var S=window.SITE||{},A=S.academy||{},G=(A.studentGallery||[]).filter(function(x){return x&&x.src}),sec=document.getElementById("sgallery"),nv=document.getElementById("navSg");
+ if(!sec||!G.length){if(nv)nv.style.display="none";return}sec.hidden=false;
+ var g=document.getElementById("sgGrid");
+ G.slice().reverse().forEach(function(x,i){var f=document.createElement("figure");f.className="sgi";var im=document.createElement("img");im.src=x.src;im.alt=(x.title||"Student work")+" by "+(x.name||"student");im.loading="lazy";im.decoding="async";im.draggable=false;f.appendChild(im);
+  var c=document.createElement("figcaption");var b=document.createElement("b");b.textContent=x.name||"Student";c.appendChild(b);if(x.course){var s=document.createElement("span");s.textContent=x.course;c.appendChild(s)}f.appendChild(c);
+  f.onclick=function(){open(i)};g.appendChild(f)});
+ var L=null,cur=0,arr=G.slice().reverse();
+ function open(i){cur=i;if(!L){L=document.createElement("div");L.className="sglb";L.innerHTML='<button class="sgx" aria-label="Close">×</button><button class="sgp" aria-label="Previous">‹</button><button class="sgn" aria-label="Next">›</button><figure><img alt=""><figcaption></figcaption></figure>';document.body.appendChild(L);
+   L.querySelector(".sgx").onclick=close;L.querySelector(".sgp").onclick=function(e){e.stopPropagation();show(cur-1)};L.querySelector(".sgn").onclick=function(e){e.stopPropagation();show(cur+1)};L.onclick=function(e){if(e.target===L)close()};
+   document.addEventListener("keydown",function(e){if(!L.classList.contains("on"))return;if(e.key==="Escape")close();if(e.key==="ArrowLeft")show(cur-1);if(e.key==="ArrowRight")show(cur+1)});L.addEventListener("contextmenu",function(e){e.preventDefault()})}
+  show(i);L.classList.add("on")}
+ function show(i){cur=(i+arr.length)%arr.length;var x=arr[cur];L.querySelector("img").src=x.src;L.querySelector("figcaption").textContent=(x.name||"Student")+(x.course?" · "+x.course:"")}
+ function close(){L.classList.remove("on")}
+})();
