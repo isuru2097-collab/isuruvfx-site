@@ -725,3 +725,8 @@ body[data-page=home] #worked,body[data-page=work] #worked,body[data-page=stills]
   .hbox>.acawrap .acabtn{white-space:nowrap}
   .hbox>.brainwrap{left:min(30vw,560px)}
 }
+/* hero computer: photo row full width again + text lined up with the logo */
+@media(min-width:1000px){
+  .hero>.hstrip{align-self:center;width:100vw;margin-left:0;margin-right:0}
+  .hbox{padding:0!important}
+}
