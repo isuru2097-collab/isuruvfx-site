@@ -1161,13 +1161,13 @@ window.SITE = {
    "s": 1.33
   },
   "contactLeft": {
-   "x": -73,
+   "x": -150,
    "y": 18,
    "s": 1.99
   },
   "contactRight": {
-   "x": 38,
-   "y": 27,
+   "x": 150,
+   "y": 13,
    "s": 1.71
   },
   "masterImg": {
