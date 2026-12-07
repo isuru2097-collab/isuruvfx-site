@@ -89,6 +89,7 @@ async function addMedia(file,prefix,max,opt){opt=opt||{};
   if(vid){if(file.size>60*1048576)throw new Error(file.name+" 60MB wadi. Desktop eke \"Compress Video\" icon ekata video eka drag karala podi karanna, nathnam YouTube link ekak danna.");}
   else if(!/^image\//.test(file.type)&&!/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name))throw new Error(file.name+" image/video ekak nemei.");
   var out=vid||opt.keep?file:await shrink(file,max);
+  if(!vid){try{out=await copyMark(out)}catch(e){}}
   var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
   await writeFile("website/media/"+name,out);return "media/"+name}
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
@@ -748,3 +749,28 @@ function doneDialog(ok,title,text,link){var old=document.getElementById("doneDlg
  var r=el("div","row");r.style.justifyContent="center";if(ok&&link){var a=el("a","b ghost","🌐 Open website");a.href=link;a.target="_blank";r.appendChild(a)}var k=el("button","b","OK");k.onclick=function(){w.classList.remove("on");setTimeout(function(){w.remove()},300)};r.appendChild(k);b.appendChild(r);w.appendChild(b);document.body.appendChild(w);
  requestAnimationFrame(function(){w.classList.add("on")});chime(ok);setTimeout(function(){k.focus()},50);
  if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){try{new Notification(title,{body:text})}catch(e){}}}
+
+
+/* ---- hidden copyright info (EXIF Artist/Copyright + XMP rights) added to every image the Studio saves — lossless ---- */
+var CP_OWNER="Isuru Sampath",CP_RIGHTS="© "+new Date().getFullYear()+" Isuru Sampath / Isuru VFX. All rights reserved. Do not copy or reuse without permission.",CP_URL="https://isuru2097-collab.github.io/isuruvfx-site/";
+function cpXmp(){var r=CP_RIGHTS.replace(/&/g,"&amp;").replace(/</g,"&lt;");return new TextEncoder().encode('<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?><x:xmpmeta xmlns:x="adobe:ns:meta/"><rdf:RDF xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"><rdf:Description rdf:about="" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:xmpRights="http://ns.adobe.com/xap/1.0/rights/" xmlns:photoshop="http://ns.adobe.com/photoshop/1.0/" xmpRights:Marked="True" xmpRights:WebStatement="'+CP_URL+'" photoshop:Credit="Isuru VFX"><dc:creator><rdf:Seq><rdf:li>'+CP_OWNER+'</rdf:li></rdf:Seq></dc:creator><dc:rights><rdf:Alt><rdf:li xml:lang="x-default">'+r+'</rdf:li></rdf:Alt></dc:rights><xmpRights:UsageTerms><rdf:Alt><rdf:li xml:lang="x-default">'+r+'</rdf:li></rdf:Alt></xmpRights:UsageTerms></rdf:Description></rdf:RDF></x:xmpmeta><?xpacket end="w"?>')}
+function cpAscii(t){var a=[];for(var i=0;i<t.length;i++){var c=t.charCodeAt(i);a.push(c===169?40:c<128?c:63)}return a}
+function cpExif(){var vals=[[0x013B,cpAscii(CP_OWNER).concat([0])],[0x8298,(function(){var a=cpAscii(CP_RIGHTS.replace("©","(c)"));a.push(0);return a})()]];var n=vals.length,dataOff=8+2+n*12+4,ents=[],blob=[];
+ function u16(v){return [v&255,v>>8&255]}function u32(v){return [v&255,v>>8&255,v>>16&255,v>>>24&255]}
+ vals.forEach(function(t){ents=ents.concat(u16(t[0]),u16(2),u32(t[1].length),u32(dataOff+blob.length));blob=blob.concat(t[1]);if(blob.length%2)blob.push(0)});
+ return new Uint8Array([73,73,42,0].concat(u32(8),u16(n),ents,u32(0),blob))}
+function cpCat(arrs){var n=0;arrs.forEach(function(a){n+=a.length});var o=new Uint8Array(n),p=0;arrs.forEach(function(a){o.set(a,p);p+=a.length});return o}
+function cpHas(b){var m=new TextEncoder().encode(CP_OWNER);outer:for(var i=0;i<b.length-m.length;i++){for(var j=0;j<m.length;j++)if(b[i+j]!==m[j])continue outer;return true}return false}
+function cpWebp(b){var dv=new DataView(b.buffer,b.byteOffset,b.byteLength);if(String.fromCharCode(b[0],b[1],b[2],b[3],b[8],b[9],b[10],b[11])!=="RIFFWEBP")return null;var ch=[],i=12;
+ while(i+8<=b.length){var id=String.fromCharCode(b[i],b[i+1],b[i+2],b[i+3]),sz=dv.getUint32(i+4,true);ch.push([id,b.subarray(i+8,i+8+sz)]);i+=8+sz+(sz&1)}
+ var ids=ch.map(function(c){return c[0]});if(ids.indexOf("ANIM")>=0)return null;ch=ch.filter(function(c){return c[0]!=="EXIF"&&c[0]!=="XMP "});
+ if(ch[0][0]!=="VP8X"){var d=ch[0][1],w,h,alpha=ids.indexOf("ALPH")>=0;if(ch[0][0]==="VP8 "){w=(d[6]|d[7]<<8)&0x3FFF;h=(d[8]|d[9]<<8)&0x3FFF}else if(ch[0][0]==="VP8L"){var bits=(d[1]|d[2]<<8|d[3]<<16|d[4]<<24)>>>0;w=(bits&0x3FFF)+1;h=((bits>>>14)&0x3FFF)+1;alpha=alpha||!!((bits>>>28)&1)}else return null;
+  var v=new Uint8Array(10);v[0]=alpha?0x10:0;v[4]=(w-1)&255;v[5]=(w-1)>>8&255;v[6]=(w-1)>>16&255;v[7]=(h-1)&255;v[8]=(h-1)>>8&255;v[9]=(h-1)>>16&255;ch.unshift(["VP8X",v])}
+ var x=new Uint8Array(ch[0][1]);x[0]|=0x0C;ch[0][1]=x;ch.push(["EXIF",cpExif()]);ch.push(["XMP ",cpXmp()]);
+ var parts=[];ch.forEach(function(c){var hd=new Uint8Array(8);for(var k=0;k<4;k++)hd[k]=c[0].charCodeAt(k);new DataView(hd.buffer).setUint32(4,c[1].length,true);parts.push(hd,c[1]);if(c[1].length&1)parts.push(new Uint8Array(1))});
+ var body=cpCat(parts),hdr=new Uint8Array(12);hdr.set([82,73,70,70]);new DataView(hdr.buffer).setUint32(4,4+body.length,true);hdr.set([87,69,66,80],8);return cpCat([hdr,body])}
+function cpJpeg(b){if(b[0]!==0xFF||b[1]!==0xD8)return null;var i=2;while(i+4<=b.length&&b[i]===0xFF&&b[i+1]===0xE0)i+=2+(b[i+2]<<8|b[i+3]);
+ function seg(p){var h=new Uint8Array(4);h[0]=0xFF;h[1]=0xE1;h[2]=(p.length+2)>>8;h[3]=(p.length+2)&255;return cpCat([h,p])}
+ var te=new TextEncoder();return cpCat([b.subarray(0,i),seg(cpCat([te.encode("Exif"),new Uint8Array(2),cpExif()])),seg(cpCat([te.encode("http://ns.adobe.com/xap/1.0/"),new Uint8Array(1),cpXmp()])),b.subarray(i)])}
+async function copyMark(f){if(!f||!/^image\/(webp|jpeg)$/.test(f.type||""))return f;var b=new Uint8Array(await f.arrayBuffer());if(cpHas(b))return f;
+ var o=f.type==="image/webp"?cpWebp(b):cpJpeg(b);if(!o)return f;return new File([o],f.name||("image."+(f.type==="image/webp"?"webp":"jpg")),{type:f.type})}

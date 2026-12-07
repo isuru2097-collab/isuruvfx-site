@@ -687,3 +687,4 @@ body[data-page=home] #worked,body[data-page=work] #worked,body[data-page=stills]
 
 /* ---------- motion.js (letter split) ---------- */
 .sw{display:inline-block;white-space:nowrap}.sc{display:inline-block;will-change:transform}
+.pcard,.pimg,.awm,.sgi,.gi,.feat,.pgrid,.hstrip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}

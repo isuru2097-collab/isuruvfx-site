@@ -885,7 +885,7 @@ window.SITE = {
  "settings": {
   "snow": true,
   "snowUntil": "2027-01-10",
-  "watermark": true,
+  "watermark": false,
   "protect": true
  },
  "expSideImage": "media/side-20261206-144011-jjl8-trim.webp",
