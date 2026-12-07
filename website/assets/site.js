@@ -140,16 +140,20 @@ function pCard(p,big){var c=el("article","pcard"+(big?" big":""));c.tabIndex=0;v
  c.onclick=function(){openPV(p)};c.onkeydown=function(e){if(e.key==="Enter")openPV(p)};return c}
 (function(){var g=$("#projGrid"),tabs=$("#ptabs"),feat=$("#feat"),more=$("#morew");if(!projs.length){g.appendChild(el("div","empty","Projects coming soon."));tabs.style.display=more.style.display="none";return}
  var used=CATS.filter(function(c){return projs.some(function(p){return p.category===c})});if(projs.some(function(p){return !p.category||CATS.indexOf(p.category)<0}))used.push("Other");
- var featured=PAGE==="home"?projs.filter(function(p){return p.featured}).slice(0,3):[];
+ var featured=PAGE==="home"?projs.slice().sort(function(){return Math.random()-.5}).slice(0,3):[];
  var cur="All";
  function inCat(p,c){return c==="All"||(c==="Other"?(!p.category||CATS.indexOf(p.category)<0):p.category===c)}
  function draw(){g.innerHTML="";feat.innerHTML="";var all=cur==="All",list=projs.filter(function(p){return inCat(p,cur)});
   if(all&&featured.length>=2){feat.className="feat n"+featured.length;featured.forEach(function(p,n){feat.appendChild(pCard(p,n===0))});list=list.filter(function(p){return featured.indexOf(p)<0});more.style.display=list.length?"":"none"}else more.style.display="none";
-  if(PAGE==="home"&&all&&list.length>6){list=list.slice(0,6)}
+  if(PAGE==="home"){list=[];more.style.display="none";g.style.display="none"}
   list.forEach(function(p){g.appendChild(pCard(p))});
-  var oldA=document.getElementById("allwork");if(oldA)oldA.remove();if(PAGE==="home"){var aw=el("div","allwork");aw.id="allwork";var a=el("a","btn","View all "+projs.length+" projects →");a.href="work.html";aw.appendChild(a);g.parentNode.insertBefore(aw,g.nextSibling)}[].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.c===cur);b.setAttribute("aria-selected",b.dataset.c===cur)})}
+  var oldA=document.getElementById("allwork");if(oldA)oldA.remove();if(PAGE==="home"){var aw=el("div","allwork");aw.id="allwork";aw._projs=projs;var a=el("a","btn","View all "+projs.length+" projects →");a.href="work.html";aw.appendChild(a);g.parentNode.insertBefore(aw,g.nextSibling);if(window.ivAllWork)window.ivAllWork(aw)}[].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.c===cur);b.setAttribute("aria-selected",b.dataset.c===cur)})}
  if(used.length>1&&PAGE!=="home"){["All"].concat(used).forEach(function(c){var b=el("button","ptab");b.type="button";b.dataset.c=c;b.setAttribute("role","tab");b.appendChild(document.createTextNode(c));b.appendChild(el("small",null,String(projs.filter(function(p){return inCat(p,c)}).length)));b.onclick=function(){cur=c;g.classList.add("fade");setTimeout(function(){draw();g.classList.remove("fade")},160)};tabs.appendChild(b)})}else tabs.style.display="none";
  draw();
+ /* home: featured cards swap to random projects one by one */
+ if(PAGE==="home"&&projs.length>3&&featured.length===3){var fSlot=0;setInterval(function(){if(document.hidden)return;var r=feat.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var pool=projs.filter(function(p){return featured.indexOf(p)<0});if(!pool.length)return;var np=pool[Math.floor(Math.random()*pool.length)],i=fSlot;fSlot=(fSlot+1)%3;
+  var old=feat.children[i];if(!old)return;old.classList.add("fswap-out");setTimeout(function(){var nc=pCard(np,i===0);nc.classList.add("fswap-in");feat.replaceChild(nc,old);featured[i]=np;requestAnimationFrame(function(){requestAnimationFrame(function(){nc.classList.remove("fswap-in")})})},650)},6000)}
  /* showreel: own reel (video / YouTube) or auto reel from featured project videos */
  var R=$("#reel"),SR=S.showreel||{};if(PAGE!=="home"){SR={};featured=[]}
  if(PAGE==="home")
@@ -179,7 +183,7 @@ function pCard(p,big){var c=el("article","pcard"+(big?" big":""));c.tabIndex=0;v
  var A=S.about||{},st=[[S.years||"12+","Years in the industry"],[projs.length,"Projects showcased"],[(S.characters||[]).length,"Characters designed"],[((A.aiTools||[]).length+(A.software||[]).length)||"",(A.aiTools||[]).length?"AI tools & software":""]].filter(function(x){return x[0]&&x[0]!=="0"&&x[1]});
  var sw=$("#stats");st.forEach(function(x){var d=el("div","st");d.appendChild(el("b",null,String(x[0])));d.appendChild(el("span",null,x[1]));sw.appendChild(d)});
  var names=[];function addN(c){String(c||"").split(/\s*[,|]\s*/).forEach(function(n){n=n.trim();if(n&&!names.some(function(x){return x.toLowerCase()===n.toLowerCase()}))names.push(n)})}(S.experience||[]).forEach(function(x){addN(x.company)});(S.clients||[]).forEach(addN);
- var ww=$("#worked");if(names.length){ww.appendChild(el("small",null,S.clientsTitle||"Studios & brands I've worked with"));var r=el("div","wn");names.forEach(function(n){r.appendChild(el("span",null,n))});ww.appendChild(r)}
+ var ww=$("#worked");if(names.length){ww.appendChild(el("small",null,S.clientsTitle||"Studios & brands I've worked with"));var r=el("div","wn");names.forEach(function(n){r.appendChild(el("span",null,n))});ww.appendChild(r);if(PAGE==="about"){var ex=$("#experience")||$("#about");if(ex){ww.classList.add("worked-about");ex.appendChild(ww)}}}
  var C=S.contact||{},em=(C.emails||[])[0],ph=(C.phones||[])[0],hb=$("#hirebtns");
  if(em){var a=el("a","btn","Get a quote");a.href="mailto:"+em+"?subject="+encodeURIComponent("Project enquiry — Isuru VFX");hb.appendChild(a)}
  if(ph){var n=String(ph).replace(/[^\d]/g,"");if(n.indexOf("0")===0)n="94"+n.slice(1);var b=el("a","btn ghost","WhatsApp");b.href="https://wa.me/"+n;b.target="_blank";b.rel="noopener";hb.appendChild(b)}
@@ -220,7 +224,9 @@ function drawPV(){var p=cur,c=$("#pvc");c.innerHTML="";
   t.style.setProperty("--d",Math.max(30,base.length*8)+"s")})})();
 
 /* ---------- gallery grid ---------- */
-(function(){var gl=(S.gallery||[]).filter(function(x){return x&&x.src}),g=$("#gal");if(!gl.length){$("#gallery").style.display="none";var a=document.querySelector('nav a[href="#gallery"]');if(a)a.style.display="none";return}
+(function(){var gl=(S.gallery||[]).filter(function(x){return x&&x.src}),g=$("#gal");if(!gl.length){gl=(S.strip||[]).filter(function(x){return x&&!isVid(x)}).map(function(x){return {src:x,title:""}})}
+ if(PAGE==="home"&&gl.length){var gb=el("div");gb.id="stillsBox";gb._items=gl.map(function(x){return {img:x.src}});gb._opt={kicker:"AI Gallery",title:"Work Stills",sub:gl.length+" stills  ·  key art, concepts & AI imagery",btn:"View all stills →",href:"stills.html"};g.parentNode.insertBefore(gb,g);g.style.display="none";if(window.ivMosaic)window.ivMosaic(gb,gb._items,gb._opt);return}
+ if(!gl.length){$("#gallery").style.display="none";var a=document.querySelector('nav a[href="#gallery"]');if(a)a.style.display="none";return}
  var srcs=gl.map(function(x){return x.src});
  gl.forEach(function(x,i){var d=el("div","gi"),im=el("img");im.src=x.src;im.alt=x.title||"";im.loading="lazy";im.decoding="async";d.appendChild(im);d.appendChild(wm());if(x.title)d.appendChild(el("div","gt",x.title));d.onclick=function(){openLb(srcs,i)};g.appendChild(d)})})();
 
@@ -295,3 +301,45 @@ if(set.protect!==false){
 
 /* ---------- side characters inside a frame, bigger and cropped by the frame ---------- */
 (function(){["about-side","exp-side","edu-side"].forEach(function(c){document.querySelectorAll("img."+c).forEach(function(im){if(im.parentNode.classList.contains("cframe"))return;var f=document.createElement("div");f.className="cframe cf-"+c;im.parentNode.insertBefore(f,im);f.appendChild(im)})})})();
+
+
+/* ---------- Home: living 4-tile mosaics ("All Projects" -> work.html, "Work Stills" -> stills.html) ---------- */
+(function(){
+ function vidOf(p){var it=(p.items||[]).filter(function(x){return x&&x.src&&/\.(mp4|webm|m4v|mov)$/i.test(x.src)})[0];return it?it.src:""}
+ function imgOf(p){if(p.thumb)return p.thumb;var it=(p.items||[]).filter(function(x){return x&&x.src&&/\.(webp|jpe?g|png|avif|gif)$/i.test(x.src)})[0];return it?it.src:""}
+ function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+ window.ivMosaic=function(box,items,o){
+  items=(items||[]).filter(function(x){return x&&(x.v||x.img)});if(!items.length)return;
+  var N=Math.min(4,items.length),pool=items.slice().sort(function(){return Math.random()-.5});
+  box.innerHTML="";box.classList.add("awm-wrap");
+  var a=document.createElement("a");a.className="awm";a.href=o.href;a.setAttribute("aria-label",o.btn);
+  var grid=document.createElement("div");grid.className="awm-grid n"+N;a.appendChild(grid);
+  var ov=document.createElement("div");ov.className="awm-ov";
+  ov.innerHTML='<span class="awm-k">'+esc(o.kicker)+'</span><h3 class="awm-t">'+esc(o.title)+'</h3><span class="awm-c">'+esc(o.sub)+'</span><span class="btn awm-b">'+esc(o.btn)+'</span>';
+  a.appendChild(ov);box.appendChild(a);
+  var tiles=[],shown=[],next=0,vis=false;
+  function layer(p){var e;
+   if(p.v){e=document.createElement("video");e.muted=true;e.defaultMuted=true;e.loop=true;e.playsInline=true;e.setAttribute("playsinline","");e.setAttribute("muted","");e.preload="auto";if(p.img)e.poster=p.img;e.src=p.v+"#t=0.5"}
+   else{e=document.createElement("img");e.alt="";e.decoding="async";e.src=p.img}
+   e.className="awm-l";e.draggable=false;return e}
+  function put(t,p){var L=layer(p),old=t.querySelector(".awm-l.on");t.appendChild(L);
+   var done=false;function show(){if(done)return;done=true;requestAnimationFrame(function(){L.classList.add("on")});if(L.tagName==="VIDEO"&&vis){var pr=L.play();if(pr&&pr.catch)pr.catch(function(){})}
+    if(old){setTimeout(function(){if(old.pause)old.pause();old.remove()},1700)}}
+   if(L.tagName==="VIDEO"){L.addEventListener("loadeddata",show,{once:true});setTimeout(show,2500)}else{if(L.complete)show();else{L.onload=show;L.onerror=show}}}
+  for(var i=0;i<N;i++){var t=document.createElement("div");t.className="awm-tile";grid.appendChild(t);tiles.push(t);shown[i]=pool[i];put(t,pool[i])}
+  next=N%pool.length;var ti=0;
+  function swap(){if(!vis||pool.length<=N||document.hidden)return;var p,guard=0;do{p=pool[next];next=(next+1)%pool.length;guard++}while(shown.indexOf(p)>=0&&guard<pool.length*2);
+   shown[ti]=p;put(tiles[ti],p);ti=(ti+1)%N}
+  setInterval(swap,o.every||3600);
+  function playAll(on){grid.querySelectorAll("video.awm-l").forEach(function(v){if(on){var pr=v.play();if(pr&&pr.catch)pr.catch(function(){})}else v.pause()})}
+  if("IntersectionObserver" in window){new IntersectionObserver(function(es){vis=es[0].isIntersecting;playAll(vis)},{threshold:.15}).observe(a)}else{vis=true;playAll(true)}
+  a.addEventListener("contextmenu",function(e){e.preventDefault()});
+ };
+ window.ivAllWork=function(box){
+  var all=(box._projs||[]).map(function(p){return {v:vidOf(p),img:imgOf(p)}}).filter(function(x){return x.v||x.img});
+  box.className="allwork";
+  window.ivMosaic(box,all,{kicker:"Portfolio",title:"All Projects",sub:(box._projs||[]).length+" projects  ·  commercials, films & more",btn:"View all projects →",href:"work.html"});
+ };
+ var b=document.getElementById("allwork");if(b&&b._projs)window.ivAllWork(b);
+ var sb=document.getElementById("stillsBox");if(sb&&sb._items){var aw2=document.getElementById("allwork");if(aw2){aw2.parentNode.insertBefore(sb,aw2.nextSibling);sb.classList.add("under-work");var gs=document.getElementById("gallery");if(gs)gs.style.display="none"}window.ivMosaic(sb,sb._items,sb._opt)}
+})();

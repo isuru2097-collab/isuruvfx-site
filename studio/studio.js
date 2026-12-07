@@ -118,6 +118,20 @@ var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["str
 var editProj=null;
 function go(p){page=p;if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
 function render(){if(!D)return;dropTarget=null;var P=$("#page");P.innerHTML="";var t=PAGES.filter(function(x){return x[0]===page})[0];$("#pageTitle").textContent=t?t[2]:"";(R[page]||R.dash)(P)}
+/* ---- one-click "Update website" (PC -> GitHub), handled by github-watch.ps1 ---- */
+(function(){var top=document.querySelector("#top .topr");if(!top||ONLINE)return;
+ var b=document.createElement("button");b.className="b";b.id="ghUpBtn";b.textContent="🌐 Update website";b.title="Wenas okkoma GitHub site ekata yawanna";top.insertBefore(b,top.firstChild);
+ var busy=false,t0="";function rd(n){return readText("status/"+n+".json").then(function(t){return JSON.parse(t.replace(/^﻿/,""))}).catch(function(){return null})}
+ b.onclick=async function(){if(busy)return;if(typeof dirty!=="undefined"&&dirty)await save();var g=await rd("github");t0=g&&g.time||"";
+  try{await writeFile("status/sync-now.flag",String(Date.now()))}catch(e){toast("Flag eka liyanna bari una: "+e.message);return}
+  busy=true;b.disabled=true;b.textContent="⏳ Uploading…";var n=0;
+  var iv=setInterval(async function(){n++;var g2=await rd("github");
+   if(g2&&g2.time&&g2.time!==t0){clearInterval(iv);busy=false;b.disabled=false;
+    if(g2.ok){b.textContent="✅ Online in ~2 min";toast("Website update una! ("+(g2.up||0)+" files) Minute 2 kin online penawa.",6000)}else{b.textContent="⚠️ Update failed";toast("GitHub error: "+(g2.message||""),9000)}
+    setTimeout(function(){b.textContent="🌐 Update website"},9000);return}
+   if(n===10){var f=await exists("status/sync-now.flag");if(f){clearInterval(iv);busy=false;b.disabled=false;b.textContent="🌐 Update website";toast("Studio eka desktop icon eken aye open karanna (background helper eka run wela naha). Nathnam 'Update Website - GitHub.bat' run karanna.",10000)}}
+   if(n>200){clearInterval(iv);busy=false;b.disabled=false;b.textContent="🌐 Update website"}},3000)};
+})();
 $("#previewBtn").onclick=async function(){if(dirty)await save();window.open(window.SITE_REL+(PAGE_FILE[page]||"index.html")+"?preview=1&v="+Date.now(),"_blank")};
 
 /* small builders */
@@ -210,7 +224,7 @@ R.about=function(P){var B=D.brand,A=D.about;
   var bl=el("label","f");bl.style.cssText="display:flex;gap:10px;align-items:center";var bc=el("input");bc.type="checkbox";bc.checked=B.heroBrain!==false;bc.onchange=function(){B.heroBrain=bc.checked;changed()};bl.appendChild(bc);bl.appendChild(document.createTextNode("🧠 Hero eke brain line art animation eka pennanna"));hp.appendChild(bl);
   P.appendChild(hp);
   var ip=panel("Logo, photo & name font","Logo එක, ඔයාගේ photo එක, About එකේ දකුණු පැත්තට character PNG එක (background නැති), සහ Contact එකේ නමට font එක.");var r=el("div","row");
-  [["Logo (PNG)","logo"],["My photo","photo"]].forEach(function(o){var w=el("div");w.style.cssText="text-align:center";var cur=o[1]==="logo"?B.logo:A.photo;if(cur){var im=el("img");im.src=mediaUrl(cur);im.style.cssText="height:90px;max-width:200px;object-fit:contain;display:block;margin:0 auto 8px;background:#0d0e17;border-radius:8px;padding:6px"}else im=el("div","hint","(none)");w.appendChild(im);
+  [["Logo (PNG)","logo"],["My photo","photo"]].forEach(function(o){var w=el("div");w.style.cssText="text-align:center";var cur=o[1]==="logo"?B.logo:A.photo;if(cur){var im=el("img");im.src=mediaUrl(cur);im.style.cssText="height:90px;max-width:200px;object-fit:contain;display:block;margin:0 auto 8px;background:#151516;border-radius:8px;padding:6px"}else im=el("div","hint","(none)");w.appendChild(im);
     var b=el("button","b ghost sm","Change "+o[0]);b.onclick=async function(){var f=await pickFiles("image/*");if(!f.length)return;try{var src=await addMedia(f[0],o[1],o[1]==="logo"?1200:900,{keep:o[1]==="logo"});var old=cur;if(o[1]==="logo")B.logo=src;else A.photo=src;changed();render();cleanup(old)}catch(e){toast(e.message)}};w.appendChild(b);r.appendChild(w)});
   var sw=el("div");sw.style.cssText="text-align:center";if(A.sideImage){var sim=el("img");sim.src=mediaUrl(A.sideImage);sim.style.cssText="height:90px;max-width:200px;object-fit:contain;display:block;margin:0 auto 8px;background:repeating-conic-gradient(#3a3c55 0 25%,#2a2c40 0 50%) 0 0/14px 14px;border-radius:8px;padding:4px";sw.appendChild(sim)}else sw.appendChild(el("div","hint","(none)"));
   var sb=el("button","b ghost sm",A.sideImage?"Change About character (PNG)":"Add About character (PNG)");sb.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=A.sideImage;A.sideImage=await addMedia(f[0],"side",1600);changed();render();cleanup(old)}catch(e){toast(e.message)}};sw.appendChild(sb);
@@ -257,7 +271,7 @@ R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Aca
   var l=el("label","f");l.style.cssText="display:flex;gap:12px;align-items:center;font-size:16px";var cb=el("input");cb.type="checkbox";cb.checked=!!A.visible;cb.onchange=function(){A.visible=cb.checked;changed();render()};l.appendChild(cb);l.appendChild(document.createTextNode(A.visible?"✅ VISIBLE — site eke menu eke 'Academy' link eka penawa":"🔒 HIDDEN — hadala iwara wenakan hangala thiyenawa"));vp.appendChild(l);
   vp.appendChild(el("p","hint",A.visible?"Online danna Publish Isuru VFX click karanna.":"Iwara unama meka on karala, Publish Isuru VFX click karanna."));P.appendChild(vp);
   var vpn=panel("Venue logo (udama lokuwata)","Class එක තියෙන තැනේ logo එක — academy page එකේ උඩින්ම ලොකුවට. Dark background නිසා සුදු / light logo එකක් හොඳයි (PNG, background නැති).");var vr=el("div","row");
-  var vsrc=A.venueLogo!=null?A.venueLogo:(window.ACADEMY_DEFAULTS||{}).venueLogo;if(vsrc){var vim=el("img");vim.src=window.SITE_REL+vsrc;vim.style.cssText="height:70px;max-width:280px;object-fit:contain;background:#2B2D42;border-radius:8px;padding:8px";vr.appendChild(vim)}
+  var vsrc=A.venueLogo!=null?A.venueLogo:(window.ACADEMY_DEFAULTS||{}).venueLogo;if(vsrc){var vim=el("img");vim.src=window.SITE_REL+vsrc;vim.style.cssText="height:70px;max-width:280px;object-fit:contain;background:#2a2a2c;border-radius:8px;padding:8px";vr.appendChild(vim)}
   var vb=el("button","b ghost sm",vsrc?"Change venue logo":"Add venue logo");vb.onclick=async function(){var f=await pickFiles("image/png,image/webp,image/svg+xml");if(!f.length)return;try{A.venueLogo=await addMedia(f[0],"venue",1400,{keep:true});changed();render()}catch(e){toast(e.message)}};vr.appendChild(vb);
   if(vsrc){var vd=el("button","b ghost sm","Remove");vd.onclick=function(){A.venueLogo="";changed();render()};vr.appendChild(vd)}vpn.appendChild(vr);
   vpn.appendChild(field("Small text under logo",A.venueLabel!=null?A.venueLabel:(window.ACADEMY_DEFAULTS||{}).venueLabel,function(v){A.venueLabel=v},{ph:"Class venue"}));P.appendChild(vpn);

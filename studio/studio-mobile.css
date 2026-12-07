@@ -37,4 +37,4 @@
  #toast{bottom:calc(84px + env(safe-area-inset-bottom,0px))!important}
 }
 body.online #lvShow{display:none!important}
-.ghform input{background:var(--p2,#23253a);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:12px 14px;font:inherit}
+.ghform input{background:var(--p2,#242426);border:1px solid var(--bd);color:var(--tx);border-radius:10px;padding:12px 14px;font:inherit}

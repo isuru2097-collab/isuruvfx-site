@@ -1004,7 +1004,7 @@ window.SITE = {
      }
     ],
     "seats": "Max 15 students",
-    "note": "Tools: Veo and ChatGPT only. No paid accounts needed — all practice is done with free accounts.",
+    "note": "",
     "tools": [
      "ChatGPT",
      "Veo 3"
