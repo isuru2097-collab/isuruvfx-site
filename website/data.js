@@ -1,5 +1,5 @@
 window.SITE = {
- "updated": "2026-12-07",
+ "updated": "2026-12-08",
  "brand": {
   "logo": "media/logo-a034033cdb.png",
   "tagline": "Create worlds that never existed",
@@ -1140,6 +1140,49 @@ window.SITE = {
  ],
  "years": "12+",
  "master": {
-  "loginImage": "media/master-20261207-233707-by3o.png"
+  "loginImage": "media/master-20261207-233707-by3o.png",
+  "loginBg": "media/masterbg-kolam-studio.webp"
+ },
+ "layout": {
+  "aboutSide": {
+   "x": 8,
+   "y": -27.2,
+   "s": 2.26
+  },
+  "expSide": {
+   "x": 1,
+   "y": -29,
+   "s": 1.94
+  },
+  "eduSide": {
+   "x": 0,
+   "y": 17,
+   "s": 1.33
+  },
+  "contactLeft": {
+   "x": -11,
+   "y": 0,
+   "s": 1.5
+  },
+  "contactRight": {
+   "x": 0,
+   "y": 21,
+   "s": 1.78
+  },
+  "masterImg": {
+   "x": 2,
+   "y": -0.8,
+   "s": 0.85
+  },
+  "masterBg": {
+   "x": 0,
+   "y": 0,
+   "s": 1.01
+  },
+  "masterTitle": {
+   "x": -9.2,
+   "y": 48.8,
+   "s": 1.36
+  }
  }
 };

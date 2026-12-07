@@ -229,3 +229,5 @@ body[data-pg=inbox] #lvShow,body[data-pg=homework] #lvShow,body[data-pg=tools] #
 .mstimgs{display:grid;grid-template-columns:repeat(auto-fill,minmax(110px,1fr));gap:8px;margin-top:8px}.mstimg{position:relative;border:1px solid var(--bd);border-radius:10px;overflow:hidden;background:#151516}.mstimg img{width:100%;aspect-ratio:1;object-fit:cover;display:block}.mstimg small{position:absolute;left:4px;bottom:4px;background:rgba(0,0,0,.7);font-size:10px;padding:1px 6px;border-radius:99px}.mstimg .ib{position:absolute;top:4px;right:4px}
 @media(max-width:1100px){.mstw{grid-template-columns:1fr}.mstl{position:static;max-height:none}}
 body[data-pg=master] #live,body[data-pg=master] #lvShow{display:none!important}
+.tcard.on{border-color:var(--ac);background:rgba(201,116,63,.12)}
+.layrow{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;margin:10px 0}.layrow span{color:var(--mu);font-size:14px}.layrow input{width:100%;accent-color:#c9743f}.layrow b{text-align:right;font-size:14px}

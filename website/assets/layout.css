@@ -1,0 +1,5 @@
+/* position & scale from Studio (computer view) */
+@media(min-width:861px){[data-lay]{translate:var(--lx,0%) var(--ly,0%);scale:var(--ls,1)}}
+.lay-edit{outline:3px dashed #F69F20!important;outline-offset:6px;cursor:move!important;pointer-events:auto!important;touch-action:none;z-index:60!important;animation:none!important}
+.lay-edit *{pointer-events:none!important}
+.lay-edit{-webkit-mask-image:none!important;mask-image:none!important;box-shadow:0 0 0 3px #F69F20,0 0 40px rgba(246,159,32,.35)!important}

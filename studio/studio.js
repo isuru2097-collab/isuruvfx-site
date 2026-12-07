@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -401,11 +401,11 @@ function lvFit(){var st=$("#lvStage"),f=$("#lvFrame");if(!st||LV.hidden)return;v
   else{fw=1440;s=W/fw;f.style.width=fw+"px";f.style.height=Math.ceil(H/s)+"px";f.style.transform="scale("+s+")";f.style.left="0";f.style.top="0"}
   document.querySelectorAll(".lvbar [data-m]").forEach(function(b){b.classList.toggle("on",b.dataset.m===LV.mode)})}
 function lvFlash(){var st=$("#lvStage");var fl=$(".flash",st);if(!fl){fl=el("span","flash","Updated ✓");st.appendChild(fl)}fl.classList.add("on");clearTimeout(fl._t);fl._t=setTimeout(function(){fl.classList.remove("on")},1400)}
-function lvReload(keepScroll){if(LV.hidden||!root||!LV.ready)return;var f=$("#lvFrame"),sy=null;
+function lvReload(keepScroll){if(LV.hidden||!root||!LV.ready)return;if(page==="layout"&&LAY.slot){layPost({type:"ivLayout",layout:D.layout||{}});return}var f=$("#lvFrame"),sy=null;
   if(keepScroll!==false){try{sy=f.contentWindow.scrollY}catch(e){}}
   f.onload=function(){if(sy!=null){try{f.contentWindow.scrollTo({top:sy,behavior:"instant"})}catch(e){}}lvFlash()};
   f.src=window.SITE_REL+(PAGE_FILE[page]||"index.html")+"?preview=1&v="+Date.now()+(keepScroll===false&&LV.hash?"#"+LV.hash:"")}
-function lvGo(p){var hsh=PAGE_HASH[p]||"",fk=PAGE_FILE[p]||"index.html";if(hsh===LV.hash&&fk===LV.file&&LV.ready)return;LV.hash=hsh;LV.file=fk;lvReload(false)}
+function lvGo(p){if(p==="layout")return;var hsh=PAGE_HASH[p]||"",fk=PAGE_FILE[p]||"index.html";if(hsh===LV.hash&&fk===LV.file&&LV.ready)return;LV.hash=hsh;LV.file=fk;lvReload(false)}
 function lvApply(){$("#live").classList.toggle("off",LV.hidden);$("#lvShow").style.display=LV.hidden?"":"none";if(!LV.hidden){lvFit();lvReload(false)}}
 function lvInit(){if(LV.ready)return;LV.ready=true;LV.hash=PAGE_HASH[page]||"";lvApply()}
 document.querySelectorAll(".lvbar [data-m]").forEach(function(b){b.onclick=function(){LV.mode=b.dataset.m;LS.set("lvMode",LV.mode);lvFit()}});
@@ -820,7 +820,11 @@ R.master=function(P){
  [iu,ip,ip2,sb].forEach(function(x){g.appendChild(x)});sp.appendChild(g);
  sp.appendChild(el("p","hint","⚠️ Password eka kisi kenekta kiyanna epa, Chrome eke save karanna epa. Amathaka unoth: methanin aluth ekak set karanna (lessons PC eke araksha sahithai)."));
  var li=el("div","row");li.style.marginTop="10px";var lt=D.master&&D.master.loginImage;if(lt){var th=thumbEl(lt);th.style.width="120px";li.appendChild(th)}
- var lb=el("button","b ghost",lt?"🖼 Login image wenas karanna":"🖼 Login image eka (PNG) upload karanna");lb.onclick=async function(){var fs=await pickFiles("image/*",false);if(!fs||!fs.length)return;try{var src=await addMedia(fs[0],"master",2600,{keep:/png$/i.test(fs[0].type)||/\.png$/i.test(fs[0].name)});D.master=D.master||{};D.master.loginImage=src;changed();render();toast("✅ Login image eka damma",3000)}catch(e){toast(e.message,6000)}};li.appendChild(lb);sp.appendChild(li);P.appendChild(sp);
+ var lb=el("button","b ghost",lt?"🖼 Login image wenas karanna":"🖼 Login image eka (PNG) upload karanna");lb.onclick=async function(){var fs=await pickFiles("image/*",false);if(!fs||!fs.length)return;try{var src=await addMedia(fs[0],"master",2600,{keep:/png$/i.test(fs[0].type)||/\.png$/i.test(fs[0].name)});D.master=D.master||{};D.master.loginImage=src;changed();render();toast("✅ Login image eka damma",3000)}catch(e){toast(e.message,6000)}};li.appendChild(lb);
+ var bgs=D.master&&D.master.loginBg;if(bgs){var tb2=thumbEl(bgs);tb2.style.width="160px";li.appendChild(tb2)}
+ var bb=el("button","b ghost",bgs?"🌌 Background art wenas karanna":"🌌 Background art (2D fantasy) upload karanna");bb.onclick=async function(){var fs=await pickFiles("image/*",false);if(!fs||!fs.length)return;try{var src=await addMedia(fs[0],"masterbg",2600);D.master=D.master||{};D.master.loginBg=src;changed();render();toast("✅ Background art eka damma",3000)}catch(e){toast(e.message,6000)}};li.appendChild(bb);
+ if(bgs){var rb=el("button","ib","✕");rb.title="Remove background";rb.onclick=function(){confirmBtn(rb,function(){delete D.master.loginBg;changed();render()})};li.appendChild(rb)}
+ sp.appendChild(li);P.appendChild(sp);
 
  /* ---- courses (3 sub pages) ---- */
  var tabs=el("div","row msttabs");MST.data.courses.forEach(function(c,i){var b=el("button","b "+(i===MST.cur?"":"ghost"),(c.name||"Course")+" ("+(c.lessons||[]).length+")");b.onclick=function(){MST.cur=i;MST.sel=null;MST.prev=false;render()};tabs.appendChild(b)});P.appendChild(tabs);
@@ -853,3 +857,37 @@ R.master=function(P){
  else{ta=el("textarea","mstta");ta.value=l.body||"";ta.rows=24;ta.spellcheck=false;ta.oninput=function(){l.body=ta.value;mstSave()};E.appendChild(ta)}
  if((l.images||[]).some(Boolean)){var ig=el("div","mstimgs");(l.images||[]).forEach(function(src,n){if(!src)return;var w=el("div","mstimg");var im=el("img");im.src=src;w.appendChild(im);w.appendChild(el("small",null,"img:"+n));var x=el("button","ib","✕");x.title="Remove image";x.onclick=function(){confirmBtn(x,function(){l.images[n]=null;mstSave();render()})};w.appendChild(x);ig.appendChild(w)});E.appendChild(el("div","hint","Images (text eke ![caption](img:N) kiyala thiyena thanata penawa):"));E.appendChild(ig)}
 };
+
+/* ================= 🎯 Position & Scale — move / resize character PNGs in the live preview ================= */
+var LAY={slot:null,hold:false,ready:false};
+var LAY_SLOTS=[
+ ["aboutSide","About — character","about.html","about"],
+ ["expSide","Experience — characters","about.html","experience"],
+ ["eduSide","Education — character","about.html","education"],
+ ["contactLeft","Contact — left character","index.html","contact"],
+ ["contactRight","Contact — right character","index.html","contact"],
+ ["masterImg","Master login — oyage photo","master.html",""],
+ ["masterBg","Master login — background art","master.html",""],
+ ["masterTitle","Master login — loku title","master.html",""]];
+function layFrame(){return $("#lvFrame")}
+function layPost(msg){var f=layFrame();try{f.contentWindow.postMessage(msg,"*")}catch(e){}}
+function layOpen(slot){var d=LAY_SLOTS.filter(function(s){return s[0]===slot})[0];if(!d)return;LAY.slot=slot;LAY.ready=false;
+ if(LV.hidden){LV.hidden=false;LS.set("lvHidden",false);lvApply()}if(LV.mode!=="desk"){LV.mode="desk";lvFit()}
+ LAY.hold=true;LV.file=d[2];LV.hash=d[3];var f=layFrame();f.onload=function(){LV.ready=true};f.src=window.SITE_REL+d[2]+"?preview=1&lay=1&v="+Date.now()+(d[3]?"#"+d[3]:"")}
+addEventListener("message",function(ev){var m=ev.data||{};if(!m.type||String(m.type).indexOf("ivLayout")!==0)return;
+ if(m.type==="ivLayoutHello"&&page==="layout"&&LAY.slot){layPost({type:"ivLayout",layout:D.layout||{}});layPost({type:"ivLayoutEdit",slot:LAY.slot})}
+ if(m.type==="ivLayoutReady"){LAY.ready=true;var s=$("#layMsg");if(s)s.textContent="✋ Preview eke image eka drag karanna (move) · mouse wheel (size)"}
+ if(m.type==="ivLayoutMissing"){var s2=$("#layMsg");if(s2)s2.textContent="⚠ Me image eka thama site eke naha (upload karala naha)."}
+ if(m.type==="ivLayoutSet"&&m.slot){D.layout=D.layout||{};D.layout[m.slot]={x:+m.v.x||0,y:+m.v.y||0,s:+m.v.s||1};changed();laySync()}});
+function laySync(){var v=(D.layout||{})[LAY.slot]||{x:0,y:0,s:1};[["x",v.x],["y",v.y],["s",Math.round((v.s||1)*100)]].forEach(function(o){var r=$("#lay_"+o[0]),n=$("#layv_"+o[0]);if(r)r.value=o[1];if(n)n.textContent=o[0]==="s"?o[1]+"%":o[1]+"%"})}
+R.layout=function(P){if(!D.layout)D.layout={};
+ var p=panel("🎯 Position & Scale","Characters / PNG images dan thiyena thanin move karanna, loku podi karanna. Computer view eke witharai (phone view eka auto hadenawa).");
+ p.appendChild(el("p","hint","1) Yata image ekak thoranna  2) Dakunu paththe live preview eke ehi image eka ⟶ drag karala thiyanna ona thanata gena yanna, mouse wheel eken loku / podi karanna  3) Save auto wenawa, ita passe 🌐 Update website."));
+ var g=el("div","tgrid");LAY_SLOTS.forEach(function(s){var b=el("button","tcard"+(LAY.slot===s[0]?" on":""));var v=D.layout[s[0]];b.innerHTML='<b>'+esc(s[1])+'</b><span class="hint">'+(v&&(v.x||v.y||(v.s&&v.s!==1))?"✏ Wenas karala ("+Math.round((v.s||1)*100)+"%)":"Default")+'</span>';b.onclick=function(){layOpen(s[0]);render()};g.appendChild(b)});p.appendChild(g);P.appendChild(p);
+ if(!LAY.slot){P.appendChild(el("p","hint","← Image ekak thoranna."));return}
+ var d=LAY_SLOTS.filter(function(s){return s[0]===LAY.slot})[0];var c=panel("✏ "+d[1]);var msg=el("p","hint","Preview eka load wenawa…");msg.id="layMsg";c.appendChild(msg);
+ [["x","↔ Left / Right",-150,150,1],["y","↕ Up / Down",-150,150,1],["s","🔍 Size",30,300,1]].forEach(function(o){var row=el("div","layrow");row.appendChild(el("span",null,o[1]));var r=el("input");r.type="range";r.min=o[2];r.max=o[3];r.step=o[4];r.id="lay_"+o[0];var n=el("b",null,"");n.id="layv_"+o[0];
+  r.oninput=function(){var v=D.layout[LAY.slot]=D.layout[LAY.slot]||{x:0,y:0,s:1};v[o[0]]=o[0]==="s"?(+r.value)/100:+r.value;n.textContent=r.value+"%";layPost({type:"ivLayout",layout:D.layout});clearTimeout(LAY.t);LAY.t=setTimeout(changed,400)};
+  row.appendChild(r);row.appendChild(n);c.appendChild(row)});
+ var rr=el("div","row");var rs=el("button","b ghost","↺ Reset (default)");rs.onclick=function(){delete D.layout[LAY.slot];changed();layPost({type:"ivLayout",layout:D.layout});laySync();render()};rr.appendChild(rs);
+ var op=el("button","b ghost","🖥 Full website eke balanna");op.onclick=function(){window.open(window.SITE_REL+d[2]+"?v="+Date.now()+(d[3]?"#"+d[3]:""),"_blank")};rr.appendChild(op);c.appendChild(rr);P.appendChild(c);setTimeout(laySync,0)};

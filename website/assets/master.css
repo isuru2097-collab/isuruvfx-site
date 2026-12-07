@@ -90,3 +90,30 @@ body.present .mbk pre{font-size:19px}body.present .mlh h2{font-size:58px}body.pr
  .mlart img{object-position:right bottom;filter:drop-shadow(18px 10px 40px rgba(0,0,0,.55))}
  .mlside{z-index:3}
 }
+
+/* 2D fantasy background art in the empty space (fades into the dark around it) */
+.mlbg{position:absolute;inset:0 auto 0 0;width:78%;z-index:0;pointer-events:none;
+ -webkit-mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 55%,transparent 96%),linear-gradient(180deg,transparent 0%,#000 16%,#000 78%,transparent 100%);-webkit-mask-composite:source-in;
+ mask-image:linear-gradient(90deg,transparent 0%,#000 14%,#000 55%,transparent 96%),linear-gradient(180deg,transparent 0%,#000 16%,#000 78%,transparent 100%);mask-composite:intersect}
+.mlbg img{width:100%;height:100%;object-fit:cover;object-position:center;opacity:.9;user-select:none;-webkit-user-drag:none;animation:mlbgin 2.4s ease both,mlbgdrift 40s ease-in-out 2.4s infinite alternate}
+@keyframes mlbgin{from{opacity:0;transform:scale(1.06)}to{opacity:.9;transform:scale(1.02)}}
+@keyframes mlbgdrift{from{transform:scale(1.02)}to{transform:scale(1.08) translateX(-1.5%)}}
+.mlart{z-index:1}
+@media(max-width:860px){.mlbg{width:100%;height:62%;-webkit-mask-image:linear-gradient(180deg,#000 40%,transparent 100%);mask-image:linear-gradient(180deg,#000 40%,transparent 100%)}}
+@media(prefers-reduced-motion:reduce){.mlbg img{animation:none}}
+/* keep the left side of the art (stupa, moon, lotus) in view */
+.mlbg img{object-position:left center}
+.mlbg{-webkit-mask-image:linear-gradient(90deg,rgba(0,0,0,.85) 0%,#000 6%,#000 58%,transparent 97%),linear-gradient(180deg,transparent 0%,#000 10%,#000 84%,transparent 100%);mask-image:linear-gradient(90deg,rgba(0,0,0,.85) 0%,#000 6%,#000 58%,transparent 97%),linear-gradient(180deg,transparent 0%,#000 10%,#000 84%,transparent 100%)}
+
+/* big "Master Lessons" title in the middle, behind the person */
+.mlbigt{position:absolute;z-index:1;left:0;right:0;top:50%;transform:translateY(-54%);display:flex;flex-direction:column;align-items:center;pointer-events:none;user-select:none;
+ font-family:'Life Sugar',Georgia,serif;font-weight:400;line-height:.82;letter-spacing:.01em;text-align:center;animation:mlbt 1.8s .2s cubic-bezier(.2,.7,.2,1) both}
+.mlbigt span{display:block;font-size:clamp(90px,13.5vw,300px);background:linear-gradient(180deg,#FFF3E2 0%,#EFD9C1 38%,#F69F20 78%,#EB6D0B 100%);-webkit-background-clip:text;background-clip:text;color:transparent;
+ filter:drop-shadow(0 10px 40px rgba(0,0,0,.65)) drop-shadow(0 0 30px rgba(246,159,32,.25))}
+.mlbigt span+span{margin-top:.02em;padding-left:.6em}
+@keyframes mlbt{from{opacity:0;transform:translateY(-48%) scale(1.06);letter-spacing:.08em}to{opacity:1;transform:translateY(-54%) scale(1);letter-spacing:.01em}}
+.mlart{z-index:2}.mlside{z-index:3}
+@media(min-width:861px){.mlbigt{right:min(400px,30vw)}}
+@media(max-width:860px){.mlbigt{top:24%}.mlbigt span{font-size:clamp(64px,22vw,140px)}}
+@media(prefers-reduced-motion:reduce){.mlbigt{animation:none;transform:translateY(-54%)}}
+.mlbigt{transform:translateY(-54%)}
