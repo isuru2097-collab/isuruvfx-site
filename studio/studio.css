@@ -205,3 +205,9 @@ body[data-pg=inbox] #lvShow,body[data-pg=homework] #lvShow,body[data-pg=tools] #
 .stulist{display:flex;flex-direction:column;gap:4px;max-height:260px;overflow:auto}.stur{display:flex;gap:14px;align-items:center;padding:8px 12px;border-radius:10px;background:var(--p2)}.stur b{min-width:120px;letter-spacing:.04em}.stur span{flex:1}.stur .hint{flex:none}
 .hwfw{display:flex;flex-direction:column;gap:6px}.hwfw .b{justify-content:center}
 .stuadd>*{width:auto!important;flex:1 1 160px;margin:0!important}.stuadd .b{flex:none}.hwfil select{width:auto!important;flex:1 1 200px}
+.donedlg{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-start;justify-content:center;padding-top:70px;background:rgba(0,0,0,0);pointer-events:none;transition:background .3s}
+.donedlg.on{background:rgba(0,0,0,.45);pointer-events:auto}
+.ddbox{width:min(440px,92vw);text-align:center;background:var(--p);border:1px solid var(--bd);border-radius:20px;padding:28px 26px 22px;box-shadow:0 30px 80px rgba(0,0,0,.6);transform:translateY(-40px) scale(.96);opacity:0;transition:transform .45s cubic-bezier(.2,.9,.3,1.2),opacity .3s}
+.donedlg.on .ddbox{transform:none;opacity:1}
+.donedlg.ok .ddbox{border-color:#5f9e6e}.donedlg.err .ddbox{border-color:#c9743f}
+.ddic{font-size:46px;line-height:1}.ddbox h3{margin:12px 0 6px;font-size:22px}.ddbox p{margin:0 0 20px;color:var(--mu);line-height:1.6}.ddbox .b{min-width:110px;justify-content:center}

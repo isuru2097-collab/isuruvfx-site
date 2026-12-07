@@ -692,7 +692,7 @@ async function runTask(name,btn){if(ONLINE){toast("Meka PC eke Studio eken witha
  var lbl=btn?btn.textContent:"";if(btn){btn.disabled=true;btn.textContent="⏳ Working…"}var n=0;
  var iv=setInterval(async function(){n++;var o=await stRead(watch);var done=o&&stTime(o)>t0&&(name==="github"||o.state==="done");
   if(done||n>200){clearInterval(iv);if(btn){btn.disabled=false;btn.textContent=lbl}
-   if(name==="github"){if(o&&o.ok)toast("✅ Website update una! ("+(o.up||0)+" files) Minute 2 kin online penawa.",7000);else toast("⚠ GitHub: "+(o&&o.message||"timeout"),9000)}
+   if(name==="github"){if(o&&o.ok)doneDialog(true,"Website update una!",(o.up?o.up+" file"+(o.up>1?"s":"")+" GitHub ekata giya. ":"Okkoma kalinma online thiyenawa. ")+"Minute 1–2 kin site eke aluth ewa penawa.",o.site);else doneDialog(false,"Update eka fail una",(o&&o.message)||"Time out — internet eka check karala aye try karanna.")}
    else toast(done?(o.ok?"✅ Iwarai!":"⚠ Error ekak awa — Tools eke aye try karanna."):"⏳ Thama wenawa…",5000);if(page==="tools")render()}},3000)}
 R.tools=function(P){if(ONLINE){P.appendChild(el("p","hint","Tools PC eke Studio eke witharai."));return}
  var hp=panel();hp.innerHTML='<div class="row"><span class="pill" id="hlpSt">Helper…</span><span class="hint">Me buttons wada karanne Studio eka desktop icon eken open karama.</span></div>';P.appendChild(hp);
@@ -738,3 +738,12 @@ async function sgApprove(fl,x,btn){if(INB.st.gal[fl.id])return;btn.disabled=true
   D.academy.studentGallery.push({src:src,name:String(x.name||"").trim().split(/\s+/)[0],course:x.course||"",date:String(x.time||"").slice(0,10),fid:fl.id});
   INB.st.gal[fl.id]=1;inbStSave();changed();toast("✅ Student Gallery ekata add una. Website ekata yawanna 🌐 Update website karanna.",7000);render()}
  catch(e){toast("⚠ Add karanna bari una: "+(e.message||e),7000);btn.disabled=false;btn.textContent="✅ Gallery"}}
+
+
+/* ---- big "done" popup at the top with a sound + OK button ---- */
+function chime(ok){try{var C=new (window.AudioContext||window.webkitAudioContext)(),t=C.currentTime;(ok?[[523.25,0],[659.25,.12],[783.99,.24],[1046.5,.38]]:[[392,0],[311.13,.2]]).forEach(function(n){var o=C.createOscillator(),g=C.createGain();o.type="sine";o.frequency.value=n[0];o.connect(g);g.connect(C.destination);g.gain.setValueAtTime(.0001,t+n[1]);g.gain.exponentialRampToValueAtTime(.22,t+n[1]+.02);g.gain.exponentialRampToValueAtTime(.0001,t+n[1]+(ok?.55:.7));o.start(t+n[1]);o.stop(t+n[1]+.8)})}catch(e){}}
+function doneDialog(ok,title,text,link){var old=document.getElementById("doneDlg");if(old)old.remove();
+ var w=el("div","donedlg "+(ok?"ok":"err"));w.id="doneDlg";var b=el("div","ddbox");b.appendChild(el("div","ddic",ok?"✅":"⚠️"));b.appendChild(el("h3",null,title));b.appendChild(el("p",null,text));
+ var r=el("div","row");r.style.justifyContent="center";if(ok&&link){var a=el("a","b ghost","🌐 Open website");a.href=link;a.target="_blank";r.appendChild(a)}var k=el("button","b","OK");k.onclick=function(){w.classList.remove("on");setTimeout(function(){w.remove()},300)};r.appendChild(k);b.appendChild(r);w.appendChild(b);document.body.appendChild(w);
+ requestAnimationFrame(function(){w.classList.add("on")});chime(ok);setTimeout(function(){k.focus()},50);
+ if(document.hidden&&"Notification" in window&&Notification.permission==="granted"){try{new Notification(title,{body:text})}catch(e){}}}
