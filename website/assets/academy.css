@@ -228,3 +228,4 @@ a.slink:hover{border-color:var(--ac);background:rgba(235,109,11,.15)}
 .sglb figure{margin:0;max-width:92vw;max-height:88vh;text-align:center}.sglb img{max-width:92vw;max-height:80vh;border-radius:10px}.sglb figcaption{color:#DCD2C4;margin-top:10px;font-size:14px}
 .sglb button{position:absolute;background:rgba(255,255,255,.08);border:0;color:#fff;width:48px;height:48px;border-radius:50%;font-size:26px;cursor:pointer}.sgx{top:18px;right:18px}.sgp{left:18px;top:50%;transform:translateY(-50%)}.sgn{right:18px;top:50%;transform:translateY(-50%)}
 #sgallery .sub,#homework .sub{margin-left:auto;margin-right:auto}
+.navmaster{opacity:.8}

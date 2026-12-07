@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -774,3 +774,82 @@ function cpJpeg(b){if(b[0]!==0xFF||b[1]!==0xD8)return null;var i=2;while(i+4<=b.
  var te=new TextEncoder();return cpCat([b.subarray(0,i),seg(cpCat([te.encode("Exif"),new Uint8Array(2),cpExif()])),seg(cpCat([te.encode("http://ns.adobe.com/xap/1.0/"),new Uint8Array(1),cpXmp()])),b.subarray(i)])}
 async function copyMark(f){if(!f||!/^image\/(webp|jpeg)$/.test(f.type||""))return f;var b=new Uint8Array(await f.arrayBuffer());if(cpHas(b))return f;
  var o=f.type==="image/webp"?cpWebp(b):cpJpeg(b);if(!o)return f;return new File([o],f.name||("image."+(f.type==="image/webp"?"webp":"jpg")),{type:f.type})}
+
+/* ================= 🎓 Master — private, encrypted lessons for the Academy (PC Studio) ================= */
+var MST={loaded:false,data:null,sec:null,cur:0,sel:null,prev:false,saveT:null,busy:false};
+var MST_FORMAT=["Write an AI class lesson for my Isuru VFX Academy in EXACTLY this format (plain text, no extra talk before or after):","",
+"# <Lesson title>","Summary: <one short sentence>","","## <Section heading>","<normal paragraphs, short and simple>","- bullet points are fine","1. numbered steps are fine","","```prompt","<a prompt the students copy into ChatGPT / Veo / Seedance>","```","","```negative","<optional negative prompt>","```","","> <a tip box for students>","","<a YouTube link alone on its own line becomes a video>","","Rules: use ## for sections, **bold** for key words, keep English simple (students are Sri Lankan beginners), put every prompt inside ```prompt blocks, no tables, no HTML."].join("\n");
+function mstId(){return "L"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)}
+function mstDefaults(){var cs=((D.academy&&D.academy.courses)||[]).filter(function(c){return c&&c.name}).slice(0,3).map(function(c){return c.name});while(cs.length<3)cs.push("Course "+(cs.length+1));
+ return {courses:cs.map(function(n,i){return {id:"c"+(i+1),name:n,lessons:[]}})}}
+async function mstLoad(){if(MST.loaded)return;try{MST.data=jparse(await readText("master/lessons.json"))}catch(e){MST.data=null}if(!MST.data||!MST.data.courses)MST.data=mstDefaults();
+ try{MST.sec=jparse(await readText("master/secret.json"))}catch(e){MST.sec=null}MST.loaded=true}
+function mstSave(){clearTimeout(MST.saveT);MST.saveT=setTimeout(async function(){try{await writeFile("master/lessons.json",JSON.stringify(MST.data));MST.data._dirty=true;var s=$("#mstSt");if(s)s.textContent="● Saved on PC · not published yet"}catch(e){toast("Save bari una: "+e.message)}},500)}
+function mstLesson(){var c=MST.data.courses[MST.cur];return c?(c.lessons||[]).filter(function(l){return l.id===MST.sel})[0]:null}
+function blobToDataURL(b){return new Promise(function(ok,no){var r=new FileReader();r.onload=function(){ok(r.result)};r.onerror=no;r.readAsDataURL(b)})}
+
+async function mstSetPassword(user,pass){var salt=MLITE.rnd(16),k=await MLITE.deriveKey(user,pass,salt,MLITE.ITER,true);
+ MST.sec={user:user.trim(),salt:MLITE.b64(salt),iter:MLITE.ITER,keyRaw:await MLITE.exportKey(k),set:new Date().toISOString()};await writeFile("master/secret.json",JSON.stringify(MST.sec))}
+async function mstPublish(alsoUpload){if(!MST.sec){toast("Mulinma username + password set karanna",4000);return false}MST.busy=true;
+ try{var key=await MLITE.importKey(MST.sec.keyRaw);
+  var index={updated:new Date().toISOString(),courses:MST.data.courses.map(function(c){return {id:c.id,name:c.name,lessons:(c.lessons||[]).map(function(l){return {id:l.id,title:l.title,summary:l.summary||""}})}})};
+  for(var ci=0;ci<MST.data.courses.length;ci++){var ls=MST.data.courses[ci].lessons||[];for(var li=0;li<ls.length;li++){var l=ls[li];
+    await writeFile("website/master/"+l.id+".json",JSON.stringify(await MLITE.enc(key,{title:l.title,summary:l.summary||"",body:l.body||"",images:l.images||[]})))}}
+  await writeFile("website/master/vault.json",JSON.stringify({v:1,salt:MST.sec.salt,iter:MST.sec.iter,box:await MLITE.enc(key,index)}));
+  MST.data._dirty=false;await writeFile("master/lessons.json",JSON.stringify(MST.data));
+  if(alsoUpload&&typeof runTask==="function"){runTask("github",null);toast("🔒 Lessons lock una. Website ekata upload wenawa…",6000)}else toast("🔒 Lessons lock karala save una. Online danna 🌐 Update website.",6000);return true}
+ catch(e){toast("⚠ Lock karanna bari una: "+(e.message||e),8000);return false}finally{MST.busy=false;if(page==="master")render()}}
+
+R.master=function(P){
+ if(ONLINE){P.appendChild(el("p","hint","🎓 Master lessons liyanna / lock karanna puluwan PC eke Studio eken witharai (security nisa)."));return}
+ if(!MST.loaded){P.appendChild(el("p","hint","Loading…"));mstLoad().then(function(){if(page==="master")render()});return}
+ /* ---- top: status + publish ---- */
+ var top=panel("🎓 Master — oyage private lessons","Website eke master.html eke penawa. Username + password nathuwa kawurutawath kiyawanna ba (AES-256 encrypted).");
+ var r=el("div","row");var st=el("span","pill "+(MST.sec?(MST.data._dirty?"busy":"ok"):"err"),MST.sec?(MST.data._dirty?"● Wenas thiyenawa — publish karanna":"● Locked & ready"):"● Password set karala naha");st.id="mstSt";r.appendChild(st);
+ var pb=el("button","b","🔒 Lock & publish");pb.disabled=!MST.sec||MST.busy;pb.onclick=function(){mstPublish(true)};r.appendChild(pb);
+ var op=el("a","b ghost","👁 Open Master page");op.href=window.SITE_REL+"master.html";op.target="_blank";r.appendChild(op);
+ var cf=el("button","b ghost","📋 Lesson format (Claude chat ekata)");cf.onclick=function(){navigator.clipboard.writeText(MST_FORMAT).then(function(){toast("Format eka copy una. Wena Claude chat ekata paste karala, ita yatin lesson eka mokakda kiyanna.",8000)})};r.appendChild(cf);
+ top.appendChild(r);P.appendChild(top);
+
+ /* ---- password + login image ---- */
+ var sp=panel(MST.sec?"🔑 Login: "+MST.sec.user:"🔑 Username & password set karanna","Password eka wenas karanna puluwan me Studio eken witharai. Wenas kalama okkoma lessons aluth password eken aye lock wenawa.");
+ var g=el("div","row mstpw");var iu=el("input");iu.placeholder="Username";iu.value=MST.sec?MST.sec.user:"";iu.autocomplete="off";var ip=el("input");ip.type="password";ip.placeholder="New password (12+ akuru)";ip.autocomplete="new-password";var ip2=el("input");ip2.type="password";ip2.placeholder="Password aye";ip2.autocomplete="new-password";
+ var sb=el("button","b"+(MST.sec?" ghost":""),MST.sec?"🔁 Change password":"✅ Set password");
+ sb.onclick=async function(){var u=iu.value.trim(),p=ip.value;if(u.length<3){toast("Username eka akuru 3+ wenna one",3500);return}if(p.length<12){toast("Password eka akuru 12k wath one (dikkata thiyanna, e.g. Isuru-Ramayana-2027!)",6000);return}if(p!==ip2.value){toast("Passwords dekama samana na",3500);return}
+  sb.disabled=true;sb.textContent="⏳ …";try{await mstSetPassword(u,p);ip.value=ip2.value="";toast("✅ Password set una. Dan lessons lock wenawa…",5000);await mstPublish(false)}catch(e){toast("Bari una: "+e.message,6000)}finally{sb.disabled=false;render()}};
+ [iu,ip,ip2,sb].forEach(function(x){g.appendChild(x)});sp.appendChild(g);
+ sp.appendChild(el("p","hint","⚠️ Password eka kisi kenekta kiyanna epa, Chrome eke save karanna epa. Amathaka unoth: methanin aluth ekak set karanna (lessons PC eke araksha sahithai)."));
+ var li=el("div","row");li.style.marginTop="10px";var lt=D.master&&D.master.loginImage;if(lt){var th=thumbEl(lt);th.style.width="120px";li.appendChild(th)}
+ var lb=el("button","b ghost",lt?"🖼 Login image wenas karanna":"🖼 Login image eka (PNG) upload karanna");lb.onclick=async function(){var fs=await pickFiles("image/*",false);if(!fs||!fs.length)return;try{var src=await addMedia(fs[0],"master",2600,{keep:/png$/i.test(fs[0].type)||/\.png$/i.test(fs[0].name)});D.master=D.master||{};D.master.loginImage=src;changed();render();toast("✅ Login image eka damma",3000)}catch(e){toast(e.message,6000)}};li.appendChild(lb);sp.appendChild(li);P.appendChild(sp);
+
+ /* ---- courses (3 sub pages) ---- */
+ var tabs=el("div","row msttabs");MST.data.courses.forEach(function(c,i){var b=el("button","b "+(i===MST.cur?"":"ghost"),(c.name||"Course")+" ("+(c.lessons||[]).length+")");b.onclick=function(){MST.cur=i;MST.sel=null;MST.prev=false;render()};tabs.appendChild(b)});P.appendChild(tabs);
+ var C=MST.data.courses[MST.cur];C.lessons=C.lessons||[];
+ var cn=el("div","row");cn.style.margin="0 0 14px";var ci=el("input");ci.value=C.name;ci.className="mstcn";ci.title="Course nama";ci.onchange=function(){C.name=ci.value.trim()||C.name;mstSave();render()};cn.appendChild(el("span","hint","Course nama:"));cn.appendChild(ci);P.appendChild(cn);
+
+ var wrap=el("div","mstw");var L=el("div","mstl panel"),E=el("div","mste panel");wrap.appendChild(L);wrap.appendChild(E);P.appendChild(wrap);
+ var nb=el("button","b sm","＋ New lesson");nb.onclick=function(){var l={id:mstId(),title:"New lesson",summary:"",body:"## Introduction\n\n",images:[]};C.lessons.push(l);MST.sel=l.id;MST.prev=false;mstSave();render()};
+ var pa=el("button","b ghost sm","📥 Paste from Claude");pa.onclick=function(){var m=modal('<h3 style="margin-top:0">📥 Claude dunna lesson eka paste karanna</h3><textarea id="mstPaste" rows="14" style="width:100%;font:13px/1.5 ui-monospace,Consolas,monospace" placeholder="# Lesson title&#10;Summary: ...&#10;&#10;## ..."></textarea><div class="row" style="margin-top:12px"><button class="b" id="mstPOk">✅ Add lesson</button><button class="b ghost" id="mstPNo">Cancel</button></div>');
+  $("#mstPNo").onclick=closeModal;$("#mstPOk").onclick=function(){var t=$("#mstPaste").value.replace(/\r/g,"").trim();if(!t){closeModal();return}t=t.replace(/^```(?:markdown|md)?\n([\s\S]*)\n```$/,"$1");var lines=t.split("\n"),title="New lesson",sum="";
+   if(/^#\s+/.test(lines[0])){title=lines.shift().replace(/^#\s+/,"").trim()}while(lines.length&&!lines[0].trim())lines.shift();if(/^summary\s*:/i.test(lines[0]||""))sum=lines.shift().replace(/^summary\s*:\s*/i,"").trim();
+   var l={id:mstId(),title:title,summary:sum,body:lines.join("\n").trim()+"\n",images:[]};C.lessons.push(l);MST.sel=l.id;MST.prev=true;mstSave();closeModal();render();toast("✅ Lesson add una. Images danna one nam 🖼 Image button eka.",6000)}};
+ var lh=el("div","row");lh.style.marginBottom="10px";lh.appendChild(nb);lh.appendChild(pa);L.appendChild(lh);
+ if(!C.lessons.length)L.appendChild(el("div","empty","Thama lessons naha."));
+ C.lessons.forEach(function(l,i){var it=el("div","mstli"+(l.id===MST.sel?" on":""));it.appendChild(el("span","mstk",MLITE.letter(i)));var tt=el("div","mstt");tt.appendChild(el("b",null,l.title||"Lesson"));if(l.summary)tt.appendChild(el("small",null,l.summary));it.appendChild(tt);
+  var ct=el("div","mstc");[["↑",-1],["↓",1]].forEach(function(o){var b=el("button","ib",o[0]);b.onclick=function(e){e.stopPropagation();var j=i+o[1];if(j<0||j>=C.lessons.length)return;var t=C.lessons[i];C.lessons[i]=C.lessons[j];C.lessons[j]=t;mstSave();render()};ct.appendChild(b)});
+  var dl=el("button","ib","✕");dl.title="Delete";dl.onclick=function(e){e.stopPropagation();confirmBtn(dl,function(){C.lessons.splice(i,1);if(MST.sel===l.id)MST.sel=null;mstSave();render()})};ct.appendChild(dl);it.appendChild(ct);
+  it.onclick=function(){MST.sel=l.id;MST.prev=false;render()};L.appendChild(it)});
+
+ var l=mstLesson();if(!l){E.appendChild(el("div","empty","← Lesson ekak thoranna, nathnam ＋ New lesson"));return}
+ var idx=C.lessons.indexOf(l);E.appendChild(el("div","hint","Lesson "+MLITE.letter(idx)+" · "+C.name));
+ E.appendChild(field("Title",l.title,function(v){l.title=v;mstSave()}));E.appendChild(field("Summary (one line)",l.summary,function(v){l.summary=v;mstSave()}));
+ var tb=el("div","row msttb");var ta;
+ function ins(t){var s=ta.selectionStart||ta.value.length,e2=ta.selectionEnd||s;ta.value=ta.value.slice(0,s)+t+ta.value.slice(e2);ta.selectionStart=ta.selectionEnd=s+t.length;ta.focus();l.body=ta.value;mstSave()}
+ [["## Heading","\n## Heading\n"],["✨ Prompt","\n```prompt\nYour prompt here\n```\n"],["⛔ Negative","\n```negative\nblurry, distorted hands\n```\n"],["💡 Tip","\n> Tip text\n"],["• List","\n- point one\n- point two\n"],["▶ YouTube","\nhttps://youtu.be/VIDEO_ID\n"]].forEach(function(o){var b=el("button","b ghost sm",o[0]);b.onclick=function(){if(MST.prev){MST.prev=false;render();return}ins(o[1])};tb.appendChild(b)});
+ var ib=el("button","b ghost sm","🖼 Image");ib.onclick=async function(){var fs=await pickFiles("image/*",true);if(!fs||!fs.length)return;l.images=l.images||[];
+  for(var k=0;k<fs.length;k++){try{var bl=await shrink(fs[k],1600,.82);var du=await blobToDataURL(bl);l.images.push(du);var n=l.images.length-1;if(ta)ins("\n![Image caption](img:"+n+")\n");else l.body+="\n![Image caption](img:"+n+")\n"}catch(e){toast(e.message,5000)}}mstSave();render()};tb.appendChild(ib);
+ var pv=el("button","b sm "+(MST.prev?"":"ghost"),MST.prev?"✏ Edit":"👁 Preview");pv.onclick=function(){MST.prev=!MST.prev;render()};tb.appendChild(pv);E.appendChild(tb);
+ if(MST.prev){var pr=el("div","mstprev");pr.innerHTML=MLITE.render(l.body,l.images);MLITE.wireCopy(pr);E.appendChild(pr)}
+ else{ta=el("textarea","mstta");ta.value=l.body||"";ta.rows=24;ta.spellcheck=false;ta.oninput=function(){l.body=ta.value;mstSave()};E.appendChild(ta)}
+ if((l.images||[]).some(Boolean)){var ig=el("div","mstimgs");(l.images||[]).forEach(function(src,n){if(!src)return;var w=el("div","mstimg");var im=el("img");im.src=src;w.appendChild(im);w.appendChild(el("small",null,"img:"+n));var x=el("button","ib","✕");x.title="Remove image";x.onclick=function(){confirmBtn(x,function(){l.images[n]=null;mstSave();render()})};w.appendChild(x);ig.appendChild(w)});E.appendChild(el("div","hint","Images (text eke ![caption](img:N) kiyala thiyena thanata penawa):"));E.appendChild(ig)}
+};

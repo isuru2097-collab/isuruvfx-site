@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Master — Isuru VFX Academy</title>
+<meta name="robots" content="noindex,nofollow,noarchive">
+<meta name="referrer" content="no-referrer">
+<meta name="theme-color" content="#1b1b1c">
+<link rel="icon" href="assets/icon.png">
+<link rel="preload" href="assets/fonts/lifesugar.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/master.css?v=20261208a">
+</head>
+<body class="locked">
+
+<!-- ===== Login ===== -->
+<main class="mlogin" id="mLogin">
+  <div class="mlart" id="mArt"></div>
+  <div class="mlside">
+    <form class="mlcard" id="mForm" autocomplete="off" novalidate>
+      <a class="mlback" href="academy.html">← Academy</a>
+      <div class="mlbrand">ISURU <b>VFX</b></div>
+      <h1>Master</h1>
+      <p class="mlsub">Teacher access only</p>
+      <label><span>Username</span><input id="mUser" name="m-u-x" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <label><span>Password</span><input id="mPass" name="m-p-x" type="text" class="secret" autocomplete="off" autocapitalize="off" spellcheck="false" required></label>
+      <button class="mbtn" id="mGo" type="submit">Unlock 🔓</button>
+      <p class="mlmsg" id="mMsg" role="alert"></p>
+      <p class="mlnote">🔒 Lessons are encrypted. Nothing is saved on this computer — you are logged out when you close the tab.</p>
+    </form>
+  </div>
+</main>
+
+<!-- ===== Lessons ===== -->
+<div class="mapp" id="mApp" hidden>
+  <header class="mtop">
+    <div class="mtbrand">ISURU <b>VFX</b> <span>Master</span></div>
+    <nav class="mtabs" id="mTabs" role="tablist"></nav>
+    <div class="mtact">
+      <button class="mbtn ghost" id="mPresent" type="button" title="Full screen for the class">🖥 Present</button>
+      <button class="mbtn ghost" id="mOut" type="button">🔒 Logout</button>
+    </div>
+  </header>
+  <div class="mbody">
+    <aside class="mside" id="mSide">
+      <input class="msearch" id="mSearch" type="search" placeholder="🔍 Search lessons" autocomplete="off">
+      <div class="mlist" id="mList"></div>
+    </aside>
+    <article class="mles" id="mLes"></article>
+  </div>
+</div>
+
+<script>document.write('<script src="data.js?t='+Date.now()+'"><\/script>')</script>
+<script src="assets/mlite.js?v=20261208a"></script>
+<script src="assets/master.js?v=20261208a"></script>
+</body>
+</html>
