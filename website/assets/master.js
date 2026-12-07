@@ -7,7 +7,7 @@ function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null
 var key=null,idx=null,cur=0,curLes=null,cache={},tries=0,lockUntil=0,idle=null,IDLE_MIN=20;
 
 /* login art: his PNG, big, fading from the side into the middle */
-(function(){if(CFG.loginBg){var bg=el("div","mlbg");var bi=el("img");bi.src=CFG.loginBg;bi.alt="";bi.draggable=false;bg.appendChild(bi);var L=$("#mLogin");L.insertBefore(bg,L.firstChild);L.classList.add("hasbg")}})();
+(function(){if(CFG.loginBg){var bg=el("div","mlbg");var bi=el("img");bi.src=CFG.loginBg;bi.alt="";bi.draggable=false;bg.appendChild(bi);var L=$("#mLogin");L.insertBefore(bg,L.firstChild);L.classList.add("hasbg");var op=parseFloat(CFG.bgOpacity);L.style.setProperty("--mlbgo",isFinite(op)?op:.45)}})();
 (function(){var a=$("#mArt");if(CFG.loginImage){var im=el("img");im.src=CFG.loginImage;im.alt="";im.draggable=false;a.appendChild(im)}else a.classList.add("noimg")})();
 /* don't let the browser offer to save the password: masked text field instead of type=password where supported */
 (function(){var p=$("#mPass");if(!(window.CSS&&CSS.supports&&(CSS.supports("-webkit-text-security","disc")||CSS.supports("text-security","disc")))){p.type="password";p.autocomplete="new-password"}})();

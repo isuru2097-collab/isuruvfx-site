@@ -117,3 +117,7 @@ body.present .mbk pre{font-size:19px}body.present .mlh h2{font-size:58px}body.pr
 @media(max-width:860px){.mlbigt{top:24%}.mlbigt span{font-size:clamp(64px,22vw,140px)}}
 @media(prefers-reduced-motion:reduce){.mlbigt{animation:none;transform:translateY(-54%)}}
 .mlbigt{transform:translateY(-54%)}
+/* background art dimmer so the big title reads clearly (Studio: Background brightness) */
+.mlbg img{opacity:var(--mlbgo,.45);animation:mlbgin2 2.4s ease both,mlbgdrift 40s ease-in-out 2.4s infinite alternate}
+@keyframes mlbgin2{from{opacity:0;transform:scale(1.06)}to{opacity:var(--mlbgo,.45);transform:scale(1.02)}}
+.mlbigt span{filter:drop-shadow(0 6px 18px rgba(0,0,0,.85)) drop-shadow(0 18px 60px rgba(0,0,0,.7)) drop-shadow(0 0 30px rgba(246,159,32,.25))}

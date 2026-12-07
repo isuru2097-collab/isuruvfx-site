@@ -1141,7 +1141,8 @@ window.SITE = {
  "years": "12+",
  "master": {
   "loginImage": "media/master-20261207-233707-by3o.png",
-  "loginBg": "media/masterbg-kolam-studio.webp"
+  "loginBg": "media/masterbg-kolam-studio.webp",
+  "bgOpacity": 0.41
  },
  "layout": {
   "aboutSide": {
