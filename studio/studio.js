@@ -794,8 +794,8 @@ async function mstPublish(alsoUpload){if(!MST.sec){toast("Mulinma username + pas
  try{var key=await MLITE.importKey(MST.sec.keyRaw);
   var index={updated:new Date().toISOString(),courses:MST.data.courses.map(function(c){return {id:c.id,name:c.name,lessons:(c.lessons||[]).map(function(l){return {id:l.id,title:l.title,summary:l.summary||""}})}})};
   for(var ci=0;ci<MST.data.courses.length;ci++){var ls=MST.data.courses[ci].lessons||[];for(var li=0;li<ls.length;li++){var l=ls[li];
-    await writeFile("website/master/"+l.id+".json",JSON.stringify(await MLITE.enc(key,{title:l.title,summary:l.summary||"",body:l.body||"",images:l.images||[]})))}}
-  await writeFile("website/master/vault.json",JSON.stringify({v:1,salt:MST.sec.salt,iter:MST.sec.iter,box:await MLITE.enc(key,index)}));
+    await writeFile("website/master/"+l.id+".js","window.__ML=window.__ML||{};window.__ML["+JSON.stringify(l.id)+"]="+JSON.stringify(await MLITE.enc(key,{title:l.title,summary:l.summary||"",body:l.body||"",images:l.images||[]}))+";\n")}}
+  await writeFile("website/master/vault.js","window.__MV="+JSON.stringify({v:1,salt:MST.sec.salt,iter:MST.sec.iter,box:await MLITE.enc(key,index)})+";\n");
   MST.data._dirty=false;await writeFile("master/lessons.json",JSON.stringify(MST.data));
   if(alsoUpload&&typeof runTask==="function"){runTask("github",null);toast("🔒 Lessons lock una. Website ekata upload wenawa…",6000)}else toast("🔒 Lessons lock karala save una. Online danna 🌐 Update website.",6000);return true}
  catch(e){toast("⚠ Lock karanna bari una: "+(e.message||e),8000);return false}finally{MST.busy=false;if(page==="master")render()}}

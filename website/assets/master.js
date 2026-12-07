@@ -14,13 +14,16 @@ var key=null,idx=null,cur=0,curLes=null,cache={},tries=0,lockUntil=0,idle=null,I
 document.addEventListener("contextmenu",function(e){if(e.target.closest(".mlart,.mimg"))e.preventDefault()});
 
 function msg(t,ok){var m=$("#mMsg");m.textContent=t||"";m.className="mlmsg"+(ok?" ok":"")}
-async function getJSON(u){var r=await fetch(u+(u.indexOf("?")<0?"?":"&")+"t="+Date.now(),{cache:"no-store"});if(!r.ok)throw new Error("HTTP "+r.status);return r.json()}
+/* lessons are stored as small .js files (works online AND when opened from the PC as file://) */
+function loadJS(u){return new Promise(function(ok,no){var sc=document.createElement("script");sc.src=u+"?t="+Date.now();sc.onload=function(){sc.remove();ok()};sc.onerror=function(){sc.remove();no(new Error("load"))};document.head.appendChild(sc)})}
+async function getVault(){window.__MV=null;await loadJS("master/vault.js");if(!window.__MV)throw new Error("empty");var v=window.__MV;window.__MV=null;return v}
+async function getLesson(id){window.__ML=window.__ML||{};await loadJS("master/"+id+".js");var b=window.__ML[id];delete window.__ML[id];if(!b)throw new Error("empty");return b}
 
 $("#mForm").onsubmit=async function(e){e.preventDefault();
  if(Date.now()<lockUntil){msg("Too many tries. Wait "+Math.ceil((lockUntil-Date.now())/1000)+"s.");return}
  var u=$("#mUser").value.trim(),p=$("#mPass").value;if(!u||!p){msg("Enter username and password.");return}
  var b=$("#mGo");b.disabled=true;b.textContent="Unlocking…";msg("");
- try{var v=await getJSON("master/vault.json");
+ try{var v=await getVault();
   var k=await M.deriveKey(u,p,M.unb64(v.salt),v.iter);
   try{idx=await M.dec(k,v.box)}catch(x){throw new Error("bad")}
   key=k;tries=0;$("#mPass").value="";$("#mUser").value="";openApp()}
@@ -48,7 +51,7 @@ function drawList(){[].forEach.call($("#mTabs").children,function(b,i){b.classLi
 $("#mSearch").oninput=drawList;
 function showFirst(){var ls=lessons();if(ls.length)show(ls[0].id);else $("#mLes").innerHTML='<div class="mempty big">📚<br>No lessons in this course yet.</div>'}
 async function show(id){curLes=id;drawList();var A=$("#mLes");A.innerHTML='<div class="mload">Opening lesson…</div>';
- try{var d=cache[id];if(!d){d=await M.dec(key,await getJSON("master/"+id+".json"));cache[id]=d}
+ try{var d=cache[id];if(!d){d=await M.dec(key,await getLesson(id));cache[id]=d}
   var ls=lessons(),i=ls.findIndex(function(x){return x.id===id});
   A.innerHTML="";var hd=el("div","mlh");hd.appendChild(el("span","mlbig",M.letter(i)));var tt=el("div");tt.appendChild(el("small",null,((idx.courses[cur]||{}).name||"")+" · Lesson "+M.letter(i)));tt.appendChild(el("h2",null,d.title||""));if(d.summary)tt.appendChild(el("p",null,d.summary));hd.appendChild(tt);A.appendChild(hd);
   var body=el("div","mmd");body.innerHTML=M.render(d.body,d.images);M.wireCopy(body);A.appendChild(body);
