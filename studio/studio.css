@@ -231,3 +231,4 @@ body[data-pg=inbox] #lvShow,body[data-pg=homework] #lvShow,body[data-pg=tools] #
 body[data-pg=master] #live,body[data-pg=master] #lvShow{display:none!important}
 .tcard.on{border-color:var(--ac);background:rgba(201,116,63,.12)}
 .layrow{display:grid;grid-template-columns:150px 1fr 60px;gap:12px;align-items:center;margin:10px 0}.layrow span{color:var(--mu);font-size:14px}.layrow input{width:100%;accent-color:#c9743f}.layrow b{text-align:right;font-size:14px}
+.undob{padding:8px 14px!important;font-size:13px}.undob:disabled{opacity:.35;cursor:default}

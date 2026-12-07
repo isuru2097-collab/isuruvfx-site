@@ -60,14 +60,14 @@ else $("#gateBtn").onclick=async function(){
   $("#gateMsg").innerHTML='Welcome back Isuru! 👋<br><span class="si">පහළ button එක ඔබලා "Allow" / "Edit files" ඔබන්න.</span>'})();
 
 /* ================= data ================= */
-async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);
+async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);UNDO.stack=[];UNDO.redo=[];UNDO.cur=null;setTimeout(undoBase,0);
   D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
   setState("ok","Saved")}
 function setState(c,t){var s=$("#saveState");s.className="pill "+c;s.textContent=t}
 function changed(){dirty=true;setState("busy","Saving…");clearTimeout(saveT);saveT=setTimeout(save,700)}
 async function save(){if(saving){clearTimeout(saveT);saveT=setTimeout(save,400);return}saving=true;
   try{if(!backedUp){try{var old=await readText("website/data.js");await writeFile("backups/data-"+stamp()+".js",old)}catch(e){}backedUp=true}
-    D.updated=today();await writeFile("website/data.js","window.SITE = "+JSON.stringify(D,null,1)+";\n");dirty=false;try{if(!ONLINE)ownMtime=(await readFile("website/data.js")).lastModified}catch(e){}
+    D.updated=today();undoRecord();await writeFile("website/data.js","window.SITE = "+JSON.stringify(D,null,1)+";\n");dirty=false;try{if(!ONLINE)ownMtime=(await readFile("website/data.js")).lastModified}catch(e){}
     setState("ok","Saved ✓ "+new Date().toLocaleTimeString("en-US",{hour:"2-digit",minute:"2-digit"}));lvReload()}
   catch(e){setState("err","Save failed");toast("Save karanna bari una: "+e.message,5000)}saving=false}
 window.addEventListener("beforeunload",function(e){if(dirty){save();e.preventDefault();e.returnValue=""}});
@@ -95,7 +95,7 @@ async function addMedia(file,prefix,max,opt){opt=opt||{};
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
   a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});
   D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
-async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;await removeFile("website/"+p)}
+async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;try{if(!ONLINE){var f=await readFile("website/"+p);await writeFile("backups/trash/"+p.slice(6),f)}}catch(e){}await removeFile("website/"+p)}
 function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
 async function runUploads(files,fn,label){if(!files.length)return;var m=modal('<h3>'+esc(label||"Uploading")+'…</h3><p id="upm" class="hint"></p><div class="prog"><i id="upp"></i></div>');var errs=[];
   for(var i=0;i<files.length;i++){$("#upm").textContent=(i+1)+" / "+files.length+" — "+files[i].name+(files[i].size>15*1048576&&/^video/.test(files[i].type)?"  (video eka loku nisa tikak welawa yai)":"");$("#upp").style.width=(i/files.length*100)+"%";
@@ -270,7 +270,7 @@ R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Aca
   var sc3=el("div","cols");[["title","Section title"],["personName","Name"],["personRole","Role (e.g. Principal & Instructor)"],["phone","Phone"],["facebook","Facebook link"],["fbLabel","Facebook label"],["location","Location"]].forEach(function(f){sc3.appendChild(field(f[1],SC[f[0]],function(v){SC[f[0]]=v}))});sp.appendChild(sc3);
   sp.appendChild(field("About the school",SC.desc,function(v){SC.desc=v},{area:true,rows:3}));P.appendChild(sp);
   var hp=panel("Page top (hero)");var c=el("div","cols");
-  c.appendChild(field("Title",A.title,function(v){A.title=v},{hint:"'Academy' wachanaya rathu paatin penawa"}));c.appendChild(field("Big Sinhala headline (සිංහල)",A.siHead!=null?A.siHead:(window.ACADEMY_DEFAULTS||{}).siHead,function(v){A.siHead=v},{hint:"Loku akurin, gold-red paatin penawa. His thibboth penne naha."}));c.appendChild(field("Tagline",A.tagline,function(v){A.tagline=v}));hp.appendChild(c);
+  c.appendChild(field("Title",A.title,function(v){A.title=v},{hint:"'Academy' wachanaya rathu paatin penawa"}));c.appendChild(field("Big Sinhala headline (සිංහල)",A.siHead!=null?A.siHead:(window.ACADEMY_DEFAULTS||{}).siHead,function(v){A.siHead=v},{hint:"Loku akurin, gold-red paatin penawa. His thibboth penne naha."}));c.appendChild(field("Sinhala sub line (headline eka yatin)",A.siSub!=null?A.siSub:(window.ACADEMY_DEFAULTS||{}).siSub,function(v){A.siSub=v},{hint:"Podi akurin, Sinhala + English. 'Premium' saha 'අදම' wachana orange paatin penawa."}));c.appendChild(field("Tagline",A.tagline,function(v){A.tagline=v}));hp.appendChild(c);
   hp.appendChild(field("Intro text",A.intro,function(v){A.intro=v},{area:true,rows:3}));
   var c2=el("div","cols");c2.appendChild(field("Class location",A.location,function(v){A.location=v}));c2.appendChild(field("Class size (hero)",A.seats,function(v){A.seats=v},{ph:"Max 15 students per class"}));c2.appendChild(field("WhatsApp number (register)",A.whatsapp,function(v){A.whatsapp=v},{ph:"+94 77 ..."}));c2.appendChild(field("Academy email (academy page only)",A.email!=null?A.email:(window.ACADEMY_DEFAULTS||{}).email,function(v){A.email=v.trim()},{type:"email",hint:"Main site eke email eka meke penne naha."}));hp.appendChild(c2);P.appendChild(hp);
   var rp=panel("🧾 Registration form — fee & payment details","Academy page එකේ registration form එකේ පේන fee එක සහ ගෙවන්න ඕන bank / eZ Cash විස්තර. ළමයි form එක fill කරාම Studio එකේ 🧾 Registrations page එකට එනවා.");var c3=el("div","cols");
@@ -892,3 +892,24 @@ R.layout=function(P){if(!D.layout)D.layout={};
   row.appendChild(r);row.appendChild(n);c.appendChild(row)});
  var rr=el("div","row");var rs=el("button","b ghost","↺ Reset (default)");rs.onclick=function(){delete D.layout[LAY.slot];changed();layPost({type:"ivLayout",layout:D.layout});laySync();render()};rr.appendChild(rs);
  var op=el("button","b ghost","🖥 Full website eke balanna");op.onclick=function(){window.open(window.SITE_REL+d[2]+"?v="+Date.now()+(d[3]?"#"+d[3]:""),"_blank")};rr.appendChild(op);c.appendChild(rr);P.appendChild(c);setTimeout(laySync,0)};
+
+
+/* ================= ↶ Undo / ↷ Redo (every saved change; Ctrl+Z / Ctrl+Y) ================= */
+var UNDO={stack:[],redo:[],cur:null,skip:false,max:80,busy:false};
+function undoSnap(){var c=JSON.parse(JSON.stringify(D));delete c.updated;return JSON.stringify(c)}
+function undoBase(){if(D&&UNDO.cur==null)UNDO.cur=undoSnap();undoBtns()}
+function undoRecord(){if(!D)return;var s=undoSnap();if(UNDO.cur==null){UNDO.cur=s;undoBtns();return}
+ if(UNDO.skip){UNDO.skip=false;UNDO.cur=s;undoBtns();return}
+ if(s!==UNDO.cur){UNDO.stack.push(UNDO.cur);if(UNDO.stack.length>UNDO.max)UNDO.stack.shift();UNDO.redo=[];UNDO.cur=s}undoBtns()}
+async function undoRestoreMedia(){if(ONLINE)return;var refs=allRefs(),n=0;for(var p in refs){if(!/^media\//.test(p))continue;if(await exists("website/"+p))continue;
+ try{var f=await readFile("backups/trash/"+p.slice(6));await writeFile("website/"+p,f);n++}catch(e){}}return n}
+async function undoGo(back){if(UNDO.busy||!D)return;if(typeof dirty!=="undefined"&&dirty){clearTimeout(saveT);await save()}
+ var from=back?UNDO.stack:UNDO.redo,to=back?UNDO.redo:UNDO.stack;if(!from.length){toast(back?"Undo karanna deyak naha":"Redo karanna deyak naha",2000);return}
+ UNDO.busy=true;try{to.push(UNDO.cur);var snap=from.pop();var keep=D.updated;D=JSON.parse(snap);D.updated=keep;
+  if(D.master===undefined)D.master={};await undoRestoreMedia();UNDO.skip=true;UNDO.cur=snap;changed();render();toast(back?"↶ Undo":"↷ Redo",1600)}
+ finally{UNDO.busy=false;undoBtns()}}
+function undoBtns(){var u=$("#undoBtn"),r=$("#redoBtn");if(u){u.disabled=!UNDO.stack.length;u.title="Undo (Ctrl+Z)"+(UNDO.stack.length?" — "+UNDO.stack.length+" steps":"")}if(r){r.disabled=!UNDO.redo.length;r.title="Redo (Ctrl+Y)"}}
+(function(){var top=document.querySelector("#top .topr");if(!top)return;var u=el("button","b ghost undob","↶ Undo");u.id="undoBtn";u.onclick=function(){undoGo(true)};var r=el("button","b ghost undob","↷");r.id="redoBtn";r.onclick=function(){undoGo(false)};
+ top.insertBefore(r,top.firstChild);top.insertBefore(u,top.firstChild);undoBtns()})();
+document.addEventListener("keydown",function(e){if(!(e.ctrlKey||e.metaKey))return;var t=e.target,typing=t&&(/^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName)||t.isContentEditable);if(typing)return;
+ var k=(e.key||"").toLowerCase();if(k==="z"&&!e.shiftKey){e.preventDefault();undoGo(true)}else if(k==="y"||(k==="z"&&e.shiftKey)){e.preventDefault();undoGo(false)}});

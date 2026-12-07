@@ -689,3 +689,39 @@ body[data-page=home] #worked,body[data-page=work] #worked,body[data-page=stills]
 .sw{display:inline-block;white-space:nowrap}.sc{display:inline-block;will-change:transform}
 .pcard,.pimg,.awm,.sgi,.gi,.feat,.pgrid,.hstrip{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 .footmaster{color:inherit;opacity:.55;text-decoration:none}.footmaster:hover{opacity:1}
+
+/* ---------- Contact: both characters stand on the same bottom line, never cover the text ---------- */
+@media(min-width:901px){
+  #contact.has-side{min-height:clamp(760px,92vh,1000px);overflow:hidden}
+  #contact.has-side .cside{bottom:0!important;top:auto;height:min(94%,920px);width:auto;max-width:29%;object-fit:contain;animation:none!important;z-index:1}
+  #contact.has-side .cside.l{object-position:left bottom}
+  #contact.has-side .cside.r{object-position:right bottom}
+  #contact.has-side .bigname,#contact.has-side .clist,#contact.has-side>h2,#contact.has-side>.sub,#contact.has-side .msgbox{position:relative;z-index:3}
+}
+@media(min-width:901px){
+  #contact.has-side .cside{max-width:calc(50% - 310px)}
+  #contact.has-side .cside.l{left:1.5vw!important;right:auto}
+  #contact.has-side .cside.r{right:1.5vw!important;left:auto}
+}
+@media(min-width:901px){#contact.has-side .bigname{max-width:min(46%,640px)}#contact.has-side .bigname span{font-size:clamp(3rem,5.2vw,6.2rem)}#contact.has-side .bigname i{white-space:nowrap}}
+
+/* ---------- Home hero (computer): title + brain line art on the LEFT, buttons on the RIGHT ---------- */
+@media(min-width:1000px){
+  .hero{align-items:stretch}
+  .hero>.shade{display:block!important;background:linear-gradient(90deg,rgba(18,17,17,.82) 0%,rgba(18,17,17,.62) 30%,rgba(18,17,17,.25) 55%,rgba(18,17,17,0) 72%),linear-gradient(180deg,rgba(36,36,37,0) 55%,rgba(36,36,37,.85) 100%)!important}
+  .hbox{display:grid!important;grid-template-columns:minmax(0,1.3fr) minmax(0,.7fr);grid-template-rows:auto auto auto auto;column-gap:4vw;width:100%!important;max-width:1440px;margin:0 auto;padding:0 var(--pad,4vw)!important;text-align:left!important;align-items:end}
+  .hbox>#tagline{grid-column:1;grid-row:1;justify-self:start}
+  .hbox>h1.poster{grid-column:1;grid-row:2;justify-self:start;align-items:flex-start!important;margin:.12em 0 .3em!important;font-size:clamp(3rem,7.2vw,7.6rem)}
+  .hbox>h1.poster .pw:nth-child(1){transform:none}
+  .hbox>h1.poster .pw:nth-child(2){transform:translateX(.35em)}
+  .hbox>h1.poster .pw:nth-child(3){transform:translateX(.9em)}
+  .hbox>.brainwrap{left:31%;top:46%;width:min(640px,46vw)}
+  .hbox>#heroText{grid-column:1;grid-row:3;margin:0!important;max-width:560px;text-align:left}
+  .hbox>.hero-cta{grid-column:2;grid-row:2 / 4;align-self:end;justify-self:end;justify-content:flex-end!important;margin:0!important;max-width:420px}
+  .hbox>.acawrap{grid-column:2;grid-row:4;justify-content:flex-end!important;justify-self:end;margin-top:18px}
+}
+@media(min-width:1000px){
+  .hbox{max-width:none!important;padding:0 5vw!important;grid-template-columns:minmax(0,1fr) auto}
+  .hbox>.acawrap .acabtn{white-space:nowrap}
+  .hbox>.brainwrap{left:min(30vw,560px)}
+}

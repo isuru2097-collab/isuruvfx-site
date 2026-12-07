@@ -5,6 +5,7 @@ window.ACADEMY_DEFAULTS = {
  "venueLogo": "assets/weirdo-logo.png",
  "venueLabel": "Class venue",
  "siHead": "සම්පූර්ණයෙන්ම සිංහලෙන්",
+ "siSub": "Premium AI subscription class එකකින් ඉගෙන ගන්න — ඔබත් අදම එන්න! ✨",
  "tagline": "Learn to create worlds that never existed",
  "intro": "Hands-on physical classes in AI filmmaking — AI images, AI video, character design and cinematic storytelling — taught by Isuru Sampath, a VFX, 3D and AI artist with over 12 years in Sri Lankan advertising, television and film.",
  "location": "Kottawa, Sri Lanka",

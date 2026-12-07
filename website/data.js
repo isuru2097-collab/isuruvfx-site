@@ -1160,16 +1160,6 @@ window.SITE = {
    "y": 17,
    "s": 1.33
   },
-  "contactLeft": {
-   "x": -150,
-   "y": 18,
-   "s": 1.99
-  },
-  "contactRight": {
-   "x": 150,
-   "y": 13,
-   "s": 1.71
-  },
   "masterImg": {
    "x": 2,
    "y": -0.8,

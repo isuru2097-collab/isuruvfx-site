@@ -24,7 +24,7 @@ if(LOGO){var li=el("img");li.src=LOGO;li.alt="Isuru Sampath";lg.appendChild(li)}
 })();
 /* hero */
 (function(){var h=$("#aTitle"),t=A.title||"Isuru VFX Academy",m=/^(.*?)(Academy)(.*)$/i.exec(t);if(m){h.appendChild(document.createTextNode(m[1]));h.appendChild(el("span",null,m[2]));if(m[3])h.appendChild(document.createTextNode(m[3]))}else h.textContent=t})();
-var SD=window.ACADEMY_DEFAULTS||{};(function(){var vl=A.venueLogo!=null?A.venueLogo:SD.venueLogo;if(!vl){$("#venue").classList.add("off");return}$("#venueImg").src=vl;$("#venueLbl").textContent=(A.venueLabel!=null?A.venueLabel:SD.venueLabel)||""})();$("#siHead").textContent=(A.siHead!=null?A.siHead:SD.siHead)||"";
+var SD=window.ACADEMY_DEFAULTS||{};(function(){var vl=A.venueLogo!=null?A.venueLogo:SD.venueLogo;if(!vl){$("#venue").classList.add("off");return}$("#venueImg").src=vl;$("#venueLbl").textContent=(A.venueLabel!=null?A.venueLabel:SD.venueLabel)||""})();$("#siHead").textContent=(A.siHead!=null?A.siHead:SD.siHead)||"";(function(){var t=(A.siSub!=null?A.siSub:SD.siSub)||"",e=$("#siSub");if(!e)return;e.innerHTML="";t.split(/(Premium|අදම)/).forEach(function(w){if(!w)return;var x=document.createElement(/^(Premium|අදම)$/.test(w)?"b":"span");x.textContent=w;e.appendChild(x)})})();
 $("#aTag").textContent=A.tagline||"";$("#aIntro").textContent=A.intro||"";
 var allC=(A.courses||[]).filter(function(c){return c&&c.name}),courses=allC.filter(function(c){return !c.separate}),proC=allC.filter(function(c){return c.separate});
 var wa=String(A.whatsapp||"").replace(/[^\d]/g,"");if(wa.indexOf("0")===0)wa="94"+wa.slice(1);
