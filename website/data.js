@@ -824,10 +824,6 @@ window.SITE = {
    "album": "Ahinsa"
   },
   {
-   "src": "media/gal-20261212-005248-9hg6.webp",
-   "title": ""
-  },
-  {
    "src": "media/gal-20261212-005248-z46c.webp",
    "title": "",
    "album": "Rosi"
@@ -1046,6 +1042,611 @@ window.SITE = {
    "src": "media/gal-20261212-010008-taxo.webp",
    "title": "",
    "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-010346-jkuf.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010347-9bfx.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010347-dhba.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010347-xs3u.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010347-z741.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010347-27qo.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010348-ign1.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010348-f99s.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010348-hut5.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010348-6uaq.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010348-u385.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010348-we45.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010349-hoyv.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010349-ttma.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010349-mks6.webp",
+   "title": "",
+   "album": "Miss you"
+  },
+  {
+   "src": "media/gal-20261212-010525-yjw7.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010525-jrf2.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010525-ca8u.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010526-x0h3.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010526-84xe.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010526-gyy2.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010526-9vsu.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010527-er64.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010527-ko38.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010527-h4x2.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010527-zxy0.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010528-zj34.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010528-8ea8.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010528-ky27.webp",
+   "title": "",
+   "album": "Rawana"
+  },
+  {
+   "src": "media/gal-20261212-010712-mh9d.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010713-7z0o.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010713-r7kf.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010713-hc5a.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010713-m9mg.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010713-2cky.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010714-1cjl.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010714-55d1.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010714-jls2.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010714-s79m.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010714-9ucl.gif",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010715-50ye.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010715-16kh.webp",
+   "title": "",
+   "album": "Milk"
+  },
+  {
+   "src": "media/gal-20261212-010835-qmvk.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010835-upfp.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010835-h43n.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010835-uxvx.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010836-8x60.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010836-4bka.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010836-88pl.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010836-6lm6.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010836-sh5b.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010836-anl8.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010836-7g5a.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010837-cm3j.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010837-3007.webp",
+   "title": "",
+   "album": "Blak prince"
+  },
+  {
+   "src": "media/gal-20261212-010927-xn6g.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-010927-lpxe.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-010928-3jrq.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-010928-lovt.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-010928-vlf4.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-010928-wocq.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-010928-kdwq.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-010929-0g3q.webp",
+   "title": "",
+   "album": "Froke dissing"
+  },
+  {
+   "src": "media/gal-20261212-011053-x02l.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011053-lzi7.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011054-wts9.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011054-qtcr.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011054-v2o2.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011054-e76r.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011055-n42d.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011055-44r0.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011055-heso.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011055-ylxy.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011055-uzxp.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011055-3ofa.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011056-4hg1.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011056-sljm.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011056-bjst.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011056-8a7o.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011057-j0sh.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011057-9vsd.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011057-p70j.webp",
+   "title": "",
+   "album": "Navy"
+  },
+  {
+   "src": "media/gal-20261212-011130-ue1a.webp",
+   "title": "",
+   "album": "Thero"
+  },
+  {
+   "src": "media/gal-20261212-011130-j80a.webp",
+   "title": "",
+   "album": "Thero"
+  },
+  {
+   "src": "media/gal-20261212-011130-dylp.jpeg",
+   "title": "",
+   "album": "Thero"
+  },
+  {
+   "src": "media/gal-20261212-011131-qwww.webp",
+   "title": "",
+   "album": "Thero"
+  },
+  {
+   "src": "media/gal-20261212-011131-5bwk.webp",
+   "title": "",
+   "album": "Thero"
+  },
+  {
+   "src": "media/gal-20261212-011249-es9n.webp",
+   "title": "",
+   "album": "Kids"
+  },
+  {
+   "src": "media/gal-20261212-011600-tv8c.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011600-mx75.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011600-h6sz.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011601-oixq.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011601-2h0i.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011601-4lmb.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011601-7iw9.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011602-tt6e.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011602-5l7z.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011602-zt9h.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011602-3wru.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011603-2u9n.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011603-evax.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011603-43ga.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011603-o9c7.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011604-1ino.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011604-vnpe.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011604-amvl.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011604-4h2w.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011605-wlqh.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011605-yfbe.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011605-1j93.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011605-wvba.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011606-pyvi.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011606-d69p.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011606-u4ad.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011606-pipb.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011606-ghbv.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011607-feza.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011607-3eaj.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011607-4pn2.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011607-427n.webp",
+   "title": "",
+   "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-011607-k54g.jpg",
+   "title": "",
+   "album": "Aurudu"
   }
  ],
  "about": {
@@ -1475,7 +2076,16 @@ window.SITE = {
    "Ahinsa",
    "Rosi",
    "Kukul hami",
-   "Krishna"
+   "Krishna",
+   "Miss you",
+   "Rawana",
+   "Milk",
+   "Blak prince",
+   "Froke dissing",
+   "Navy",
+   "Thero",
+   "Kids",
+   "Aurudu"
   ],
   "fineart": [
    "Kindara"

@@ -207,7 +207,7 @@ function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.alb
     var lf=el("button","btn ghost","← Move left");lf.onclick=function(){var i=AL.indexOf(sel);if(i>0){AL.splice(i,1);AL.splice(i-1,0,sel);changed();render()}};
     var dl=el("button","btn ghost","🗑 Delete album");dl.onclick=function(){if(!confirm("'"+sel+"' album eka delete karanna da? Images delete wenne naha, 'No album' ekata yanawa."))return;arr.forEach(function(x){if(x.album===sel)delete x.album});AL.splice(AL.indexOf(sel),1);ALBSEL[key]="__all";changed();render()};
     tools.appendChild(rn);tools.appendChild(lf);tools.appendChild(dl);p.appendChild(tools)}
-  var tgt=(sel!=="__all"&&sel!=="__none")?sel:"";
+  var tgt=(sel!=="__all"&&sel!=="__none")?sel:"";var vw=(sel==="__all"&&AL.length)?"__none":sel;
   p.appendChild(dropZone(tgt?("'"+tgt+"' album ekata images"):"Images (album ekak select karala danna puluwan)",function(fs){runUploads(fs,async function(f){var o={src:await addMedia(f,prefix,maxW),title:""};if(tgt)o.album=tgt;arr.push(o)},"Adding images")},"image/*"));
   if(key==="gallery"&&!arr.length&&(D.strip||[]).filter(function(x){return !isVid(x)}).length){var im=el("button","btn","⤵ Hero row images "+(D.strip||[]).filter(function(x){return !isVid(x)}).length+" gallery ekata copy karanna (albums hadanna)");im.onclick=function(){(D.strip||[]).filter(function(x){return !isVid(x)}).forEach(function(s){D.gallery.push({src:s,title:""})});changed();render()};p.appendChild(im)}
   /* select many images -> make an album / move them */
@@ -219,14 +219,16 @@ function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.alb
    if(AL.length){var mv=el("select","alsel alsel2");var o0=el("option",null,"➜ Move to album…");o0.value="";mv.appendChild(o0);AL.forEach(function(a){var o=el("option",null,"📁 "+a);o.value=a;mv.appendChild(o)});mv.onchange=function(){if(!mv.value)return;var n=mv.value;arr.forEach(function(x){if(PK.indexOf(x.src)>=0)x.album=n});PK.length=0;changed();render()};sb.appendChild(mv)}
    var ra=el("button","btn ghost","Remove from album");ra.onclick=function(){arr.forEach(function(x){if(PK.indexOf(x.src)>=0)delete x.album});PK.length=0;changed();render()};sb.appendChild(ra);
    var cl=el("button","btn ghost","✕ Clear");cl.onclick=function(){PK.length=0;render()};sb.appendChild(cl)}
-  var sa=el("button","btn ghost","☑ Select all shown");sa.onclick=function(){arr.forEach(function(x){if(sel==="__none"&&x.album)return;if(sel!=="__all"&&sel!=="__none"&&x.album!==sel)return;if(PK.indexOf(x.src)<0)PK.push(x.src)});render()};sb.appendChild(sa);
+  var sa=el("button","btn ghost","☑ Select all shown");sa.onclick=function(){arr.forEach(function(x){if(vw==="__none"&&x.album)return;if(vw!=="__all"&&vw!=="__none"&&x.album!==vw)return;if(PK.indexOf(x.src)<0)PK.push(x.src)});render()};sb.appendChild(sa);
   p.appendChild(sb);
+  if(vw!==sel){var fg=el("div","alfolders");AL.forEach(function(a){var its=arr.filter(function(x){return x.album===a}),c=el("div","alfold");var cv=el("div","alfcv");if(its[0]){var im=el("img");im.src=mediaUrl(its[0].src);im.loading="lazy";cv.appendChild(im)}else cv.appendChild(el("span",null,"📁"));c.appendChild(cv);var t=el("div","alft");t.appendChild(el("b",null,"📁 "+a));t.appendChild(el("span",null,its.length+" images"));c.appendChild(t);c.onclick=function(){ALBSEL[key]=a;render()};fg.appendChild(c)});p.appendChild(fg);
+   p.appendChild(el("h4","alnone",arr.filter(function(x){return !x.album}).length?"Album naththa images":""))}
   var g=el("div","mg"),shown=0;
-  arr.forEach(function(x,i){if(sel==="__none"&&x.album)return;if(sel!=="__all"&&sel!=="__none"&&x.album!==sel)return;shown++;
+  arr.forEach(function(x,i){if(vw==="__none"&&x.album)return;if(vw!=="__all"&&vw!=="__none"&&x.album!==vw)return;shown++;
     var t=thumbEl(x.src);var ck=el("button","alck"+(PK.indexOf(x.src)>=0?" on":""),PK.indexOf(x.src)>=0?"✓":"");ck.title="Select";ck.onclick=function(e){e.stopPropagation();var k=PK.indexOf(x.src);if(k<0)PK.push(x.src);else PK.splice(k,1);render()};t.appendChild(ck);if(PK.indexOf(x.src)>=0)t.classList.add("picked");if(x.album){t.appendChild(el("span","altag","📁 "+x.album))}t.appendChild(ctls(arr,i,function(){arr.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);
     var s=el("select","alsel");[["","— No album —"]].concat(AL.map(function(a){return [a,"📁 "+a]})).forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if((x.album||"")===o[0])op.selected=true;s.appendChild(op)});s.onchange=function(){if(s.value)x.album=s.value;else delete x.album;changed();render()};u.appendChild(s);
     t.appendChild(u);g.appendChild(t)});
-  if(!shown)g.appendChild(el("div","empty","Me album eke images naha. Uda box ekata drag karanna, nathnam 'All' eke image ekaka album eka select karanna."));
+  if(!shown&&vw===sel)g.appendChild(el("div","empty","Me album eke images naha. Uda box ekata drag karanna, nathnam 'All' eke image ekaka album eka select karanna."));
   p.appendChild(g);P.appendChild(p)}
 R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
 R.gallery=function(P){albumEditor(P,"gallery","Work Stills Gallery","Stills, concepts, AI art. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","gal",2000)};

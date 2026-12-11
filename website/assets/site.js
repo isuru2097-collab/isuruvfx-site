@@ -251,10 +251,10 @@ function drawPV(){var p=cur,c=$("#pvc");c.innerHTML="";
  function card(name,list){var c=el("button","alcard");c.type="button";var cv=el("div","alcv");list.slice(0,3).forEach(function(x,k){var im=el("img");im.src=x.src;im.alt="";im.loading="lazy";im.className="a"+k;cv.appendChild(im)});c.appendChild(cv);var t=el("div","alt");t.appendChild(el("b",null,name));t.appendChild(el("span",null,list.length+(list.length===1?" image":" images")));c.appendChild(t);
   c.onclick=function(){show(name,list)};return c}
  function show(name,list){[].forEach.call(ab.children,function(x){x.classList.toggle("on",x._n===name)});hd.innerHTML="";var bk=el("button","alback","← All albums");bk.type="button";bk.onclick=function(){show(null)};if(name){hd.appendChild(bk);hd.appendChild(el("h3",null,name))}
-  grid(name?list:gl);if(name)hd.scrollIntoView({behavior:"smooth",block:"start"})}
+  if(name){g.style.display="";grid(list);hd.scrollIntoView({behavior:"smooth",block:"start"})}else{g.innerHTML="";g.style.display="none";ab.scrollIntoView({behavior:"smooth",block:"start"})}}
  AL.forEach(function(a){var c=card(a,gl.filter(function(x){return x.album===a}));c._n=a;ab.appendChild(c)});
  if(loose.length){var c2=card("More images",loose);c2._n="More images";ab.appendChild(c2)}
- grid(gl)})();
+ g.style.display="none"})();
 
 /* ---------- about ---------- */
 var A=S.about||{};
