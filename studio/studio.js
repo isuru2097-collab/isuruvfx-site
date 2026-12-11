@@ -61,7 +61,7 @@ else $("#gateBtn").onclick=async function(){
 
 /* ================= data ================= */
 async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);UNDO.stack=[];UNDO.redo=[];UNDO.cur=null;setTimeout(undoBase,0);
-  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.vfx=D.vfx||[];D.graphics=D.graphics||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
+  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.vfx=D.vfx||[];D.graphics=D.graphics||[];D.photos=D.photos||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
   setState("ok","Saved")}
 function setState(c,t){var s=$("#saveState");s.className="pill "+c;s.textContent=t}
 function changed(){dirty=true;setState("busy","Saving…");clearTimeout(saveT);saveT=setTimeout(save,700)}
@@ -93,7 +93,7 @@ async function addMedia(file,prefix,max,opt){opt=opt||{};
   var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
   await writeFile("website/media/"+name,out);return "media/"+name}
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
-  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});
+  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});(D.photos||[]).forEach(function(g){a(g.src)});var PCV=D.pageCovers||{};Object.keys(PCV).forEach(function(k){a(PCV[k])});
   D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
 async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;try{if(!ONLINE){var f=await readFile("website/"+p);await writeFile("backups/trash/"+p.slice(6),f)}}catch(e){}await removeFile("website/"+p)}
 function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -200,6 +200,12 @@ function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.alb
   if(!AL.length)arr.forEach(function(x){if(x.album&&AL.indexOf(x.album)<0)AL.push(x.album)});
   if(typeof ALBSEL==="undefined")window.ALBSEL={};var sel=ALBSEL[key]||"__all";
   var p=panel(title,info);
+  /* page cover image (big image behind the page title) */
+  (function(){D.pageCovers=D.pageCovers||{};var cv=D.pageCovers[key],w=el("div","pcov");w.appendChild(el("b",null,"🖼 Page cover"));
+   if(cv){var t=thumbEl(cv);t.classList.add("pcovth");w.appendChild(t);var rm=el("button","btn ghost","✕ Remove cover");rm.onclick=function(){var o=D.pageCovers[key];delete D.pageCovers[key];changed();render();cleanup(o)};w.appendChild(rm)}
+   w.appendChild(dropZone(cv?"Cover eka maru karanna image eka danna":"Page eke uda loku cover image eka (16:9)",function(fs){runUploads(fs.slice(0,1),async function(f){var o=D.pageCovers[key];D.pageCovers[key]=await addMedia(f,"cover",2400);if(o)setTimeout(function(){cleanup(o)},500)},"Cover")},"image/*",false));
+   p.appendChild(w)})();
+  (function(){D.pageNotes=D.pageNotes||{};var nw=el("div","pcov");nw.appendChild(el("b",null,"📝 Page note (page eke title ekata yatin podi note ekak — his nam penne naha)"));var ta=el("textarea");ta.rows=2;ta.style.width="100%";ta.value=D.pageNotes[key]||"";ta.placeholder="eg: These photos are from 2015–2020…";ta.oninput=function(){var v=ta.value.trim();if(v)D.pageNotes[key]=ta.value;else delete D.pageNotes[key];changed()};nw.appendChild(ta);p.appendChild(nw)})();
   /* albums bar */
   var bar=el("div","albar");function chip(name,label,n){var b=el("button","alchip"+(sel===name?" on":""),label+(n!=null?" ("+n+")":""));b.onclick=function(){ALBSEL[key]=name;render()};bar.appendChild(b)}
   chip("__all","All",arr.length);AL.forEach(function(a){chip(a,"📁 "+a,arr.filter(function(x){return x.album===a}).length)});
@@ -224,7 +230,17 @@ function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.alb
    var cl=el("button","btn ghost","✕ Clear");cl.onclick=function(){PK.length=0;render()};sb.appendChild(cl)}
   var sa=el("button","btn ghost","☑ Select all shown");sa.onclick=function(){arr.forEach(function(x){if(vw==="__none"&&x.album)return;if(vw!=="__all"&&vw!=="__none"&&x.album!==vw)return;if(PK.indexOf(x.src)<0)PK.push(x.src)});render()};sb.appendChild(sa);
   p.appendChild(sb);
-  if(vw!==sel){var fg=el("div","alfolders");AL.forEach(function(a){var its=arr.filter(function(x){return x.album===a}),c=el("div","alfold");var cv=el("div","alfcv");if(its[0]){var im=el("img");im.src=mediaUrl(its[0].src);im.loading="lazy";cv.appendChild(im)}else cv.appendChild(el("span",null,"📁"));c.appendChild(cv);var t=el("div","alft");t.appendChild(el("b",null,"📁 "+a));t.appendChild(el("span",null,its.length+" images"));c.appendChild(t);c.onclick=function(){ALBSEL[key]=a;render()};fg.appendChild(c)});p.appendChild(fg);
+  if(vw!==sel){var fg=el("div","alfolders");AL.forEach(function(a){var its=arr.filter(function(x){return x.album===a}),c=el("div","alfold");var cv=el("div","alfcv");if(its[0]){var im=el("img");im.src=mediaUrl(its[0].src);im.loading="lazy";cv.appendChild(im)}else cv.appendChild(el("span",null,"📁"));c.appendChild(cv);var t=el("div","alft");t.appendChild(el("b",null,"📁 "+a));t.appendChild(el("span",null,its.length+" images"));c.appendChild(t);c.onclick=function(){ALBSEL[key]=a;render()};
+    var oi=AL.indexOf(a),od=el("div","alford");od.onclick=function(e){e.stopPropagation()};
+    var bl=el("button","ib","←");bl.title="Move left";bl.disabled=oi===0;bl.onclick=function(){if(oi>0){AL.splice(oi,1);AL.splice(oi-1,0,a);changed();render()}};
+    var nu=el("input","alnum");nu.type="number";nu.min=1;nu.max=AL.length;nu.value=oi+1;nu.title="Position number";nu.onchange=function(){var n=Math.max(1,Math.min(AL.length,parseInt(nu.value,10)||1))-1;if(n!==oi){AL.splice(oi,1);AL.splice(n,0,a);changed();render()}};
+    var br=el("button","ib","→");br.title="Move right";br.disabled=oi===AL.length-1;br.onclick=function(){if(oi<AL.length-1){AL.splice(oi,1);AL.splice(oi+1,0,a);changed();render()}};
+    od.appendChild(bl);od.appendChild(nu);od.appendChild(br);c.appendChild(od);
+    c.draggable=true;c.ondragstart=function(e){e.dataTransfer.setData("text/alb",a);c.classList.add("drag")};c.ondragend=function(){c.classList.remove("drag")};
+    c.ondragover=function(e){if([].indexOf.call(e.dataTransfer.types,"text/alb")>=0){e.preventDefault();c.classList.add("over")}};c.ondragleave=function(){c.classList.remove("over")};
+    c.ondrop=function(e){e.preventDefault();c.classList.remove("over");var f=e.dataTransfer.getData("text/alb");if(!f||f===a)return;var fi=AL.indexOf(f);AL.splice(fi,1);AL.splice(AL.indexOf(a)+(fi<oi?1:0),0,f);changed();render()};
+    fg.appendChild(c)});
+   p.appendChild(el("div","si","↔ Album piliwela: card eka drag karala thawa card ekak udata danna, nathnam ← → / number eka wenas karanna. Website eketh me piliwelama penawa."));p.appendChild(fg);
    p.appendChild(el("h4","alnone",arr.filter(function(x){return !x.album}).length?"Album naththa images":""))}
   var g=el("div","mg"),shown=0;
   arr.forEach(function(x,i){if(vw==="__none"&&x.album)return;if(vw!=="__all"&&vw!=="__none"&&x.album!==vw)return;shown++;
@@ -237,6 +253,7 @@ R.vfx=function(P){var p=panel("💥 VFX Work","VFX videos (MP4). Home eke 'VFX W
   p.appendChild(dropZone("VFX videos (MP4)",function(fs){runUploads(fs,async function(f){D.vfx.push({src:await addMedia(f,"vfx",1920),title:""})},"Adding VFX videos")},"video/*"));
   var g=el("div","mg");if(!D.vfx.length)g.appendChild(el("div","empty","VFX videos naha. Uda box ekata drag karanna."));
   D.vfx.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(D.vfx,i,function(){D.vfx.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (eg: Fire VFX breakdown)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+R.photos=function(P){albumEditor(P,"photos","📷 Photography","Oyage photography. Album hadala shoot eken shoot ekata danna puluwan (eg: Wedding, Portraits, Events).","photo",2400)};
 R.graphics=function(P){albumEditor(P,"graphics","🖌 Graphics","Posters, cut-outs, key visuals. PNG cut-outs transparent widiyatama thiyenawa. Album hadala set eken set ekata danna puluwan.","grx",2400)};
 R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
 R.gallery=function(P){albumEditor(P,"gallery","Work Stills Gallery","Stills, concepts, AI art. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","gal",2000)};
@@ -438,7 +455,7 @@ async function importOld(file){if(!file)return;modal('<h3>Importing old site…<
 
 /* ================= Live preview (right side) ================= */
 var LV={mode:LS.get("lvMode","desk"),hidden:LS.get("lvHidden",false),hash:"",ready:false};
-var PAGE_FILE={graphics:"graphics.html",vfx:"vfx.html",fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
+var PAGE_FILE={photos:"photography.html",graphics:"graphics.html",vfx:"vfx.html",fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
 function lvFit(){var st=$("#lvStage"),f=$("#lvFrame");if(!st||LV.hidden)return;var W=st.clientWidth,H=st.clientHeight,fw,fh,s;if(!W||!H)return;st.classList.toggle("mob",LV.mode==="mob");
   if(LV.mode==="mob"){fw=390;fh=844;s=Math.min((W-50)/fw,(H-50)/fh,1);f.style.width=fw+"px";f.style.height=fh+"px";f.style.transform="scale("+s+")";f.style.left=Math.round((W-fw*s)/2)+"px";f.style.top=Math.round((H-fh*s)/2)+"px"}
   else{fw=1440;s=W/fw;f.style.width=fw+"px";f.style.height=Math.ceil(H/s)+"px";f.style.transform="scale("+s+")";f.style.left="0";f.style.top="0"}

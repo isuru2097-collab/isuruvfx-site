@@ -248,23 +248,31 @@ function drawPV(){var p=cur,c=$("#pvc");c.innerHTML="";
   t.style.setProperty("--d",Math.max(30,base.length*8)+"s")})})();
 
 /* ---------- gallery grid ---------- */
-(function(){if(PAGE==="vfx")return;var GR=PAGE==="graphics",FA=PAGE==="fineart"||GR,grx=(S.graphics||[]).filter(function(x){return x&&x.src}),fa=(GR?grx:(S.fineart||[])).filter(function(x){return x&&x.src}),gl=FA?fa:(S.gallery||[]).filter(function(x){return x&&x.src}),g=$("#gal");if(!gl.length&&!FA){gl=(S.strip||[]).filter(function(x){return x&&!isVid(x)}).map(function(x){return {src:x,title:""}})}
+(function(){if(PAGE==="vfx")return;var PH=PAGE==="photography",GR=PAGE==="graphics"||PH,FA=PAGE==="fineart"||GR,phx=(S.photos||[]).filter(function(x){return x&&x.src}),grx=(S.graphics||[]).filter(function(x){return x&&x.src}),fa=(PH?phx:GR?grx:(S.fineart||[])).filter(function(x){return x&&x.src}),gl=FA?fa:(S.gallery||[]).filter(function(x){return x&&x.src}),g=$("#gal");if(!gl.length&&!FA){gl=(S.strip||[]).filter(function(x){return x&&!isVid(x)}).map(function(x){return {src:x,title:""}})}
+ if(PAGE==="home"&&phx.length){var px=el("div");px.id="photoBox";px._items=phx.map(function(x){return {img:x.src}});px._opt={kicker:"Photography",title:"Photography",sub:phx.length+" photos  ·  portraits, events & stills",btn:"View photography →",href:"photography.html"};g.parentNode.insertBefore(px,g)}
  if(PAGE==="home"&&grx.length){var gx=el("div");gx.id="grxBox";gx._items=grx.map(function(x){return {img:x.src}});gx._opt={kicker:"Graphic Design",title:"Graphics",sub:grx.length+" designs  ·  posters, cut-outs & key visuals",btn:"View graphics →",href:"graphics.html"};g.parentNode.insertBefore(gx,g)}
  if(PAGE==="home"&&fa.length){var fb=el("div");fb.id="fineBox";fb._items=fa.map(function(x){return {img:x.src}});fb._opt={kicker:"Fine Art",title:"Fine Art Gallery",sub:fa.length+" artworks  ·  fine art & painterly AI pieces",btn:"View fine art →",href:"fineart.html"};g.parentNode.insertBefore(fb,g)}
  if(PAGE==="home"&&gl.length){var gb=el("div");gb.id="stillsBox";gb._items=gl.map(function(x){return {img:x.src}});gb._opt={kicker:"AI Gallery",title:"Work Stills",sub:gl.length+" stills  ·  key art, concepts & AI imagery",btn:"View all stills →",href:"stills.html"};g.parentNode.insertBefore(gb,g);g.style.display="none";if(window.ivMosaic)window.ivMosaic(gb,gb._items,gb._opt);return}
  if(!gl.length){$("#gallery").style.display="none";var a=document.querySelector('nav a[href="#gallery"]');if(a)a.style.display="none";return}
- var AL=((S.albums||{})[GR?"graphics":FA?"fineart":"gallery"]||[]).filter(function(a){return gl.some(function(x){return x.album===a})});gl.forEach(function(x){if(x.album&&AL.indexOf(x.album)<0)AL.push(x.album)});
+ var AL=((S.albums||{})[PH?"photos":GR?"graphics":FA?"fineart":"gallery"]||[]).filter(function(a){return gl.some(function(x){return x.album===a})});gl.forEach(function(x){if(x.album&&AL.indexOf(x.album)<0)AL.push(x.album)});
  function grid(list){g.innerHTML="";var srcs=list.map(function(x){return x.src});
   list.forEach(function(x,i){var d=el("div","gi"),im=el("img");im.src=x.src;im.alt=x.title||"";im.loading="lazy";im.decoding="async";d.appendChild(im);d.appendChild(wm());if(x.title)d.appendChild(el("div","gt",x.title));d.onclick=function(){openLb(srcs,i)};g.appendChild(d)})}
  if(!AL.length){grid(gl);return}
  /* albums: cards on top, click one to see that set */
  var ab=el("div","albums"),hd=el("div","alhead");g.parentNode.insertBefore(ab,g);g.parentNode.insertBefore(hd,g);
  var loose=gl.filter(function(x){return !x.album});
- function card(name,list){var c=el("button","alcard");c.type="button";var cv=el("div","alcv");list.slice(0,3).forEach(function(x,k){var im=el("img");im.src=x.src;im.alt="";im.loading="lazy";im.className="a"+k;cv.appendChild(im)});c.appendChild(cv);var t=el("div","alt");t.appendChild(el("b",null,name));t.appendChild(el("span",null,list.length+(list.length===1?" image":" images")));c.appendChild(t);
+ function card(name,list){var c=el("button","alcard");c.type="button";var cv=el("div","alcv");
+  var order=list.slice().sort(function(){return Math.random()-.5}),slots=[el("div","alsl a0"),el("div","alsl a1")],ptr=0;
+  function nextSrc(){var x=order[ptr%order.length];ptr++;return x.src}
+  function put(sl){var im=el("img");im.alt="";im.decoding="async";im.src=nextSrc();var old=sl.querySelector("img.on");sl.appendChild(im);var go=function(){requestAnimationFrame(function(){im.classList.add("on")});if(old)setTimeout(function(){old.remove()},1300)};if(im.complete)go();else{im.onload=go;im.onerror=go}}
+  slots.forEach(function(sl){cv.appendChild(sl);put(sl)});
+  if(order.length>2){var turn=0;c._tick=function(){put(slots[turn]);turn=1-turn}}c.appendChild(cv);var t=el("div","alt");t.appendChild(el("b",null,name));t.appendChild(el("span",null,list.length+(list.length===1?" image":" images")));c.appendChild(t);
   c.onclick=function(){show(name,list)};return c}
  function show(name,list){[].forEach.call(ab.children,function(x){x.classList.toggle("on",x._n===name)});hd.innerHTML="";var bk=el("button","alback","← All albums");bk.type="button";bk.onclick=function(){show(null)};if(name){hd.appendChild(bk);hd.appendChild(el("h3",null,name))}
   if(name){g.style.display="";grid(list);hd.scrollIntoView({behavior:"smooth",block:"start"})}else{g.innerHTML="";g.style.display="none";ab.scrollIntoView({behavior:"smooth",block:"start"})}}
  AL.forEach(function(a){var c=card(a,gl.filter(function(x){return x.album===a}));c._n=a;ab.appendChild(c)});
+ setTimeout(function(){var cards=[].slice.call(ab.children),vis=true;if("IntersectionObserver" in window)new IntersectionObserver(function(es){vis=es[0].isIntersecting},{threshold:0}).observe(ab);
+  setInterval(function(){if(!vis||document.hidden||ab.offsetParent===null)return;var live=cards.filter(function(c){return c._tick});if(!live.length)return;var n=Math.max(1,Math.ceil(live.length/4));for(var i=0;i<n;i++){live[Math.floor(Math.random()*live.length)]._tick()}},1400)},0);
  if(loose.length){var c2=card("More images",loose);c2._n="More images";ab.appendChild(c2)}
  g.style.display="none"})();
 
@@ -376,13 +384,14 @@ if(set.protect!==false){
  window.ivAllWork=function(box){
   var all=(box._projs||[]).map(function(p){return {v:vidOf(p),img:imgOf(p)}}).filter(function(x){return x.v||x.img});
   box.className="allwork";
-  window.ivMosaic(box,all,{kicker:"Portfolio",title:"All Projects",sub:(box._projs||[]).length+" projects  ·  commercials, films & more",btn:"View all projects →",href:"work.html"});
+  window.ivMosaic(box,all,{kicker:"Portfolio",title:"AI Projects",sub:(box._projs||[]).length+" projects  ·  commercials, films & more",btn:"View all projects →",href:"work.html"});
  };
  var b=document.getElementById("allwork");if(b&&b._projs)window.ivAllWork(b);
  var sb=document.getElementById("stillsBox");if(sb&&sb._items){var aw2=document.getElementById("allwork");if(aw2){aw2.parentNode.insertBefore(sb,aw2.nextSibling);sb.classList.add("under-work");var gs=document.getElementById("gallery");if(gs)gs.style.display="none"}window.ivMosaic(sb,sb._items,sb._opt)}
  var fb=document.getElementById("fineBox");if(fb&&fb._items){var af=document.getElementById("stillsBox")||document.getElementById("allwork");if(af){af.parentNode.insertBefore(fb,af.nextSibling);fb.classList.add("under-work")}window.ivMosaic(fb,fb._items,fb._opt)}
  var VX=(window.SITE&&window.SITE.vfx||[]).filter(function(x){return x&&x.src});if(document.body.getAttribute("data-page")==="home"&&VX.length){var vb=document.createElement("div");vb.id="vfxBox";var af2=document.getElementById("fineBox")||document.getElementById("stillsBox")||document.getElementById("allwork");if(af2){af2.parentNode.insertBefore(vb,af2.nextSibling);vb.classList.add("under-work");window.ivMosaic(vb,VX.map(function(x){return {v:x.src,img:x.poster||""}}),{kicker:"Visual Effects",title:"VFX Work",sub:VX.length+(VX.length===1?" video":" videos")+"  ·  VFX shots, breakdowns & compositing",btn:"View VFX work →",href:"vfx.html"})}}
  var gxb=document.getElementById("grxBox");if(gxb&&gxb._items){var af3=document.getElementById("vfxBox")||document.getElementById("fineBox")||document.getElementById("stillsBox")||document.getElementById("allwork");if(af3){af3.parentNode.insertBefore(gxb,af3.nextSibling);gxb.classList.add("under-work")}window.ivMosaic(gxb,gxb._items,gxb._opt)}
+ var phb=document.getElementById("photoBox");if(phb&&phb._items){var af4=document.getElementById("grxBox")||document.getElementById("vfxBox")||document.getElementById("fineBox")||document.getElementById("stillsBox")||document.getElementById("allwork");if(af4){af4.parentNode.insertBefore(phb,af4.nextSibling);phb.classList.add("under-work")}window.ivMosaic(phb,phb._items,phb._opt)}
 })();
 
 /* ---------- Contact: message box -> Isuru VFX Studio inbox (+ email) ---------- */
@@ -428,3 +437,11 @@ if(set.protect!==false){
   v.onloadedmetadata=function(){if(v.videoHeight>v.videoWidth)c.classList.add("tall")};c.appendChild(v);c.appendChild(Object.assign(document.createElement("span"),{className:"vpb",textContent:"▶"}));if(x.title){var t=document.createElement("div");t.className="vt";t.textContent=x.title;c.appendChild(t)}
   c.onclick=function(){pv.src=x.src;pt.textContent=x.title||"";pl.classList.add("on");document.body.style.overflow="hidden";var r=pv.play();if(r&&r.catch)r.catch(function(){})};
   g.appendChild(c);if(io)io.observe(v)})})();
+
+/* ---------- gallery pages: cover image behind the page title ---------- */
+(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx"}[pg],src=k&&(S.pageCovers||{})[k],h=document.querySelector(".phead");if(!src||!h)return;
+ h.classList.add("hascover");var b=document.createElement("div");b.className="phcover";b.style.backgroundImage="url('"+String(src).replace(/'/g,"%27")+"')";h.insertBefore(b,h.firstChild)})();
+
+/* ---------- gallery pages: small note under the title ---------- */
+(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx"}[pg],t=k&&(S.pageNotes||{})[k],h=document.querySelector(".phead");if(!t||!h)return;
+ var n=document.createElement("div");n.className="phnote";n.textContent=t;h.appendChild(n)})();

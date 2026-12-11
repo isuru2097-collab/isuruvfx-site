@@ -1,5 +1,4 @@
 window.SITE = {
- "updated": "2026-12-12",
  "brand": {
   "logo": "media/logo-a034033cdb.png",
   "tagline": "Create worlds that never existed",
@@ -2090,7 +2089,22 @@ window.SITE = {
   "fineart": [
    "Kindara"
   ],
-  "graphics": []
+  "graphics": [],
+  "photos": [
+   "Sandun and Kajal ❤️",
+   "Piyumi Love ❤️",
+   "Shanika ❤️ Namudu",
+   "Tiranya Weerasinghe ❤️",
+   "Ashika mathasinghe ❤️",
+   "Freedom Frames",
+   "Upeka t Ruberu ❤️",
+   "Sanjeewani ❤",
+   "Gayan ❤️ Sandesha",
+   "Gyan ❤️ Senani",
+   "Dinisha Nethmini Samaraweera ❤️",
+   "Asha Fernando ❤️",
+   "❤️"
+  ]
  },
  "vfx": [
   {
@@ -2227,5 +2241,554 @@ window.SITE = {
    "src": "media/grx-20261212-015756-tlja.webp",
    "title": ""
   }
- ]
+ ],
+ "photos": [
+  {
+   "src": "media/photo-20261212-021224-sd95.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021224-g0xh.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021224-jfsy.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021225-zff1.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021225-phcl.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021225-eaz1.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021225-sj04.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021225-ewlz.jpg",
+   "title": "",
+   "album": "Piyumi Love ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-4dmw.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-zfms.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-w18a.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-4e69.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-tii6.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-cl74.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-95vu.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-in2x.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-2vyj.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-4axx.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021241-orxu.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021242-l5wp.jpg",
+   "title": "",
+   "album": "Sandun and Kajal ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021438-oulm.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-ub8t.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-504k.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-851v.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-rylo.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-wu99.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-o5ba.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-5elq.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021438-05tn.jpg",
+   "title": "",
+   "album": "Shanika ❤️ Namudu"
+  },
+  {
+   "src": "media/photo-20261212-021708-587x.jpg",
+   "title": "",
+   "album": "Tiranya Weerasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021708-7f7t.jpg",
+   "title": "",
+   "album": "Tiranya Weerasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021708-ki15.jpg",
+   "title": "",
+   "album": "Tiranya Weerasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021708-l7vi.jpg",
+   "title": "",
+   "album": "Tiranya Weerasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021708-j9rb.jpg",
+   "title": "",
+   "album": "Tiranya Weerasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021708-uvwn.jpg",
+   "title": "",
+   "album": "Tiranya Weerasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021708-fn0m.jpg",
+   "title": "",
+   "album": "Tiranya Weerasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021901-jlhu.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021901-u8t9.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021901-yozu.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021901-jbye.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021901-q2wl.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021901-0qtr.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021901-t2oz.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021902-ieym.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021902-7muk.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021902-kpig.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021902-hbby.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021902-egh0.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-021902-sdo8.jpg",
+   "title": "",
+   "album": "Ashika mathasinghe ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022032-e1ir.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-5fno.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-4znp.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-bers.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-f5m7.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-ot3u.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-w6xj.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-kk38.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022032-elqy.jpg",
+   "title": "",
+   "album": "Freedom Frames"
+  },
+  {
+   "src": "media/photo-20261212-022210-ay42.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022210-1qxq.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022210-p61x.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022210-ifc5.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022210-3qna.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022210-yyqu.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022210-727i.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022210-dyln.jpg",
+   "title": "",
+   "album": "Upeka t Ruberu ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022342-7ymx.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022342-nuho.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022342-wa60.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022342-z5mh.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022342-23ww.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022342-ndun.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022342-kyc6.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022342-vbo1.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022343-dmlw.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022343-opn0.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022343-96ym.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022343-19t0.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022343-njmn.jpg",
+   "title": "",
+   "album": "Sanjeewani ❤"
+  },
+  {
+   "src": "media/photo-20261212-022504-773x.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022504-ugx9.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022504-dasl.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022504-h5vo.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022504-1zhm.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022505-8dba.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022505-7vod.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022505-zv63.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022505-qx7d.jpg",
+   "title": "",
+   "album": "Gayan ❤️ Sandesha"
+  },
+  {
+   "src": "media/photo-20261212-022626-gifh.jpg",
+   "title": "",
+   "album": "Gyan ❤️ Senani"
+  },
+  {
+   "src": "media/photo-20261212-022626-1j7j.jpg",
+   "title": "",
+   "album": "Gyan ❤️ Senani"
+  },
+  {
+   "src": "media/photo-20261212-022626-9sy2.jpg",
+   "title": "",
+   "album": "Gyan ❤️ Senani"
+  },
+  {
+   "src": "media/photo-20261212-022626-5jr4.jpg",
+   "title": "",
+   "album": "Gyan ❤️ Senani"
+  },
+  {
+   "src": "media/photo-20261212-022627-3xrj.jpg",
+   "title": "",
+   "album": "Gyan ❤️ Senani"
+  },
+  {
+   "src": "media/photo-20261212-022627-7gv3.jpg",
+   "title": "",
+   "album": "Gyan ❤️ Senani"
+  },
+  {
+   "src": "media/photo-20261212-022627-cjb5.jpg",
+   "title": "",
+   "album": "Gyan ❤️ Senani"
+  },
+  {
+   "src": "media/photo-20261212-022837-gst7.jpg",
+   "title": "",
+   "album": "Dinisha Nethmini Samaraweera ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022837-yxiq.jpg",
+   "title": "",
+   "album": "Dinisha Nethmini Samaraweera ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022837-nul2.jpg",
+   "title": "",
+   "album": "Dinisha Nethmini Samaraweera ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022837-krmy.jpg",
+   "title": "",
+   "album": "Dinisha Nethmini Samaraweera ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022837-f3n0.jpg",
+   "title": "",
+   "album": "Dinisha Nethmini Samaraweera ❤️"
+  },
+  {
+   "src": "media/photo-20261212-022837-5i2d.jpg",
+   "title": "",
+   "album": "Dinisha Nethmini Samaraweera ❤️"
+  },
+  {
+   "src": "media/photo-20261212-023101-pjuq.jpg",
+   "title": "",
+   "album": "Asha Fernando ❤️"
+  },
+  {
+   "src": "media/photo-20261212-023101-ttsd.jpg",
+   "title": "",
+   "album": "Asha Fernando ❤️"
+  },
+  {
+   "src": "media/photo-20261212-023102-g6m5.jpg",
+   "title": "",
+   "album": "Asha Fernando ❤️"
+  },
+  {
+   "src": "media/photo-20261212-023102-wqhi.jpg",
+   "title": "",
+   "album": "Asha Fernando ❤️"
+  },
+  {
+   "src": "media/photo-20261212-023102-jhu5.jpg",
+   "title": "",
+   "album": "Asha Fernando ❤️"
+  },
+  {
+   "src": "media/photo-20261212-023102-dlwr.jpg",
+   "title": "",
+   "album": "Asha Fernando ❤️"
+  },
+  {
+   "src": "media/photo-20261212-023102-ja6h.jpg",
+   "title": "",
+   "album": "Asha Fernando ❤️"
+  }
+ ],
+ "pageCovers": {
+  "photos": "media/cover-photography.webp"
+ },
+ "updated": "2026-12-12",
+ "pageNotes": {
+  "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
+ }
 };

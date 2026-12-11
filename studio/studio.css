@@ -265,3 +265,11 @@ body[data-pg=master] #live,body[data-pg=master] #lvShow{display:none!important}
 .acasw{flex:none;width:64px;height:34px;border-radius:20px;border:0;background:#555;position:relative;cursor:pointer;transition:background .25s}
 .acasw i{position:absolute;top:4px;left:4px;width:26px;height:26px;border-radius:50%;background:#fff;transition:left .25s}
 .acasw.on{background:#4caf50}.acasw.on i{left:34px}
+
+.pcov{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin:6px 0 14px;padding:12px;border:1px solid #3d3d40;border-radius:10px}.pcov>b{flex-basis:100%;color:#ddd}.pcov .drop{flex:1;min-width:260px;padding:14px}.pcovth{width:220px!important}
+
+.alfold{position:relative}
+.alford{display:flex;align-items:center;justify-content:center;gap:6px;padding:0 10px 10px}
+.alnum{width:52px;text-align:center;background:#1e1e1f;color:#eee;border:1px solid #444;border-radius:6px;padding:3px}
+.alford .ib:disabled{opacity:.3;cursor:default}
+.alfold.drag{opacity:.4}.alfold.over{border-color:#c9743f;box-shadow:0 0 0 2px #c9743f}
