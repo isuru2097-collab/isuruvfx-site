@@ -61,7 +61,7 @@ else $("#gateBtn").onclick=async function(){
 
 /* ================= data ================= */
 async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);UNDO.stack=[];UNDO.redo=[];UNDO.cur=null;setTimeout(undoBase,0);
-  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
+  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
   setState("ok","Saved")}
 function setState(c,t){var s=$("#saveState");s.className="pill "+c;s.textContent=t}
 function changed(){dirty=true;setState("busy","Saving…");clearTimeout(saveT);saveT=setTimeout(save,700)}
@@ -93,7 +93,7 @@ async function addMedia(file,prefix,max,opt){opt=opt||{};
   var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
   await writeFile("website/media/"+name,out);return "media/"+name}
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
-  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});
+  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});
   D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
 async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;try{if(!ONLINE){var f=await readFile("website/"+p);await writeFile("backups/trash/"+p.slice(6),f)}}catch(e){}await removeFile("website/"+p)}
 function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -193,6 +193,10 @@ R.chars=function(P){var p=panel("Character sheets","Web site එකේ row ද�
   var g=el("div","mg");if(!D.characters.length)g.appendChild(el("div","empty","Character sheets naha."));
   D.characters.forEach(function(src,i){var t=thumbEl(src);t.appendChild(el("span","num",(i%2?"Row 2":"Row 1")));t.appendChild(ctls(D.characters,i,function(){D.characters.splice(i,1);changed();render();cleanup(src)}));g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
 
+R.fineart=function(P){var p=panel("Fine Art Gallery","Fine art images. Home eke 'Fine Art Gallery' box eka saha fineart.html page eka. Image ekak hari damma gaman home eke box eka penawa.");
+  p.appendChild(dropZone("Fine art images",function(fs){runUploads(fs,async function(f){D.fineart.push({src:await addMedia(f,"fa",2400),title:""})},"Adding to fine art")},"image/*"));
+  var g=el("div","mg");if(!D.fineart.length)g.appendChild(el("div","empty","Fine art images naha. Uda box ekata drag karanna."));
+  D.fineart.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(D.fineart,i,function(){D.fineart.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
 R.gallery=function(P){var p=panel("Gallery (images grid)","Stills, concepts, AI art. Image එකට title එකක් දාන්නත් පුළුවන්.");
   p.appendChild(dropZone("Gallery images",function(fs){runUploads(fs,async function(f){D.gallery.push({src:await addMedia(f,"gal",2000),title:""})},"Adding to gallery")},"image/*"));
   var g=el("div","mg");if(!D.gallery.length)g.appendChild(el("div","empty","Gallery images naha."));
@@ -395,7 +399,7 @@ async function importOld(file){if(!file)return;modal('<h3>Importing old site…<
 
 /* ================= Live preview (right side) ================= */
 var LV={mode:LS.get("lvMode","desk"),hidden:LS.get("lvHidden",false),hash:"",ready:false};
-var PAGE_FILE={academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
+var PAGE_FILE={fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
 function lvFit(){var st=$("#lvStage"),f=$("#lvFrame");if(!st||LV.hidden)return;var W=st.clientWidth,H=st.clientHeight,fw,fh,s;if(!W||!H)return;st.classList.toggle("mob",LV.mode==="mob");
   if(LV.mode==="mob"){fw=390;fh=844;s=Math.min((W-50)/fw,(H-50)/fh,1);f.style.width=fw+"px";f.style.height=fh+"px";f.style.transform="scale("+s+")";f.style.left=Math.round((W-fw*s)/2)+"px";f.style.top=Math.round((H-fh*s)/2)+"px"}
   else{fw=1440;s=W/fw;f.style.width=fw+"px";f.style.height=Math.ceil(H/s)+"px";f.style.transform="scale("+s+")";f.style.left="0";f.style.top="0"}

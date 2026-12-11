@@ -730,3 +730,8 @@ body[data-page=home] #worked,body[data-page=work] #worked,body[data-page=stills]
   .hero>.hstrip{align-self:center;width:100vw;margin-left:0;margin-right:0}
   .hbox{padding:0!important}
 }
+
+/* ---------- Fine Art Gallery (home mosaic + fineart page) ---------- */
+#fineBox.under-work{margin-top:22px}
+body[data-page=fineart] #hero,body[data-page=fineart] #work,body[data-page=fineart] #services,body[data-page=fineart] #characters,body[data-page=fineart] #about,body[data-page=fineart] #experience,body[data-page=fineart] #education,body[data-page=fineart] .mqwrap,body[data-page=fineart] .hire,body[data-page=fineart] #worked{display:none!important}
+body[data-page=fineart] #gallery>h2,body[data-page=fineart] #gallery>.sub{display:none}

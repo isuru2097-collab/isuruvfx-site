@@ -224,7 +224,8 @@ function drawPV(){var p=cur,c=$("#pvc");c.innerHTML="";
   t.style.setProperty("--d",Math.max(30,base.length*8)+"s")})})();
 
 /* ---------- gallery grid ---------- */
-(function(){var gl=(S.gallery||[]).filter(function(x){return x&&x.src}),g=$("#gal");if(!gl.length){gl=(S.strip||[]).filter(function(x){return x&&!isVid(x)}).map(function(x){return {src:x,title:""}})}
+(function(){var FA=PAGE==="fineart",fa=(S.fineart||[]).filter(function(x){return x&&x.src}),gl=FA?fa:(S.gallery||[]).filter(function(x){return x&&x.src}),g=$("#gal");if(!gl.length&&!FA){gl=(S.strip||[]).filter(function(x){return x&&!isVid(x)}).map(function(x){return {src:x,title:""}})}
+ if(PAGE==="home"&&fa.length){var fb=el("div");fb.id="fineBox";fb._items=fa.map(function(x){return {img:x.src}});fb._opt={kicker:"Fine Art",title:"Fine Art Gallery",sub:fa.length+" artworks  ·  fine art & painterly AI pieces",btn:"View fine art →",href:"fineart.html"};g.parentNode.insertBefore(fb,g)}
  if(PAGE==="home"&&gl.length){var gb=el("div");gb.id="stillsBox";gb._items=gl.map(function(x){return {img:x.src}});gb._opt={kicker:"AI Gallery",title:"Work Stills",sub:gl.length+" stills  ·  key art, concepts & AI imagery",btn:"View all stills →",href:"stills.html"};g.parentNode.insertBefore(gb,g);g.style.display="none";if(window.ivMosaic)window.ivMosaic(gb,gb._items,gb._opt);return}
  if(!gl.length){$("#gallery").style.display="none";var a=document.querySelector('nav a[href="#gallery"]');if(a)a.style.display="none";return}
  var srcs=gl.map(function(x){return x.src});
@@ -342,6 +343,7 @@ if(set.protect!==false){
  };
  var b=document.getElementById("allwork");if(b&&b._projs)window.ivAllWork(b);
  var sb=document.getElementById("stillsBox");if(sb&&sb._items){var aw2=document.getElementById("allwork");if(aw2){aw2.parentNode.insertBefore(sb,aw2.nextSibling);sb.classList.add("under-work");var gs=document.getElementById("gallery");if(gs)gs.style.display="none"}window.ivMosaic(sb,sb._items,sb._opt)}
+ var fb=document.getElementById("fineBox");if(fb&&fb._items){var af=document.getElementById("stillsBox")||document.getElementById("allwork");if(af){af.parentNode.insertBefore(fb,af.nextSibling);fb.classList.add("under-work")}window.ivMosaic(fb,fb._items,fb._opt)}
 })();
 
 /* ---------- Contact: message box -> Isuru VFX Studio inbox (+ email) ---------- */
