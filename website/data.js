@@ -2074,17 +2074,17 @@ window.SITE = {
   "gallery": [
    "Ahinsa",
    "Rosi",
-   "Kukul hami",
    "Krishna",
    "Miss you",
    "Rawana",
    "Milk",
    "Black Prince",
    "Frock Dressing",
-   "Navy",
    "Thero",
    "Kids",
-   "Aurudu"
+   "Aurudu",
+   "Kukul hami",
+   "Navy"
   ],
   "fineart": [
    "Kindara"
@@ -2239,6 +2239,42 @@ window.SITE = {
   },
   {
    "src": "media/grx-20261212-015756-tlja.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030032-1uot.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030033-sszl.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030050-nhur.jpg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030050-vzet.jpg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030050-1h8g.jpg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030050-e46r.jpg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030050-oav6.jpg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030050-xb0k.jpg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-030050-ct0n.jpg",
    "title": ""
   }
  ],
