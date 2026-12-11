@@ -2170,6 +2170,62 @@ window.SITE = {
   {
    "src": "media/grx-20261212-015310-hp1t.webp",
    "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015449-tlmd.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015449-04i0.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015449-9ok2.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015607-8zi1.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015607-prvl.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015642-10hq.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015650-jrcl.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015723-l1d5.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015724-0v3s.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015724-zvkt.jpeg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015734-ep9c.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015756-zblb.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015756-8v7r.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015756-tlja.webp",
+   "title": ""
   }
  ]
 };
