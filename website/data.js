@@ -752,7 +752,302 @@ window.SITE = {
   "media/char-92079cc57a.webp",
   "media/char-2e5b68b967.webp"
  ],
- "gallery": [],
+ "gallery": [
+  {
+   "src": "media/gal-20261212-004648-hkrz.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004648-vtx6.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004648-cykc.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004649-2oww.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004649-92ii.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004649-1g0j.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004649-7ygb.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004650-obns.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004650-qm9n.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004650-ha72.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004650-r7ih.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004651-mkbl.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004651-yxs9.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-004651-n6mr.webp",
+   "title": "",
+   "album": "Ahinsa"
+  },
+  {
+   "src": "media/gal-20261212-005248-9hg6.webp",
+   "title": ""
+  },
+  {
+   "src": "media/gal-20261212-005248-z46c.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005248-41vm.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005248-bry8.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005248-xp8w.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005248-hlkb.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005249-v3og.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005249-dlww.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005249-byuf.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005249-alow.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005249-4c79.webp",
+   "title": "",
+   "album": "Rosi"
+  },
+  {
+   "src": "media/gal-20261212-005530-y0gw.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005530-buy6.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005531-djly.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005531-8zym.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005531-ctof.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005531-nl8w.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005531-29r4.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005532-ia4z.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005532-f0q3.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005532-7dhj.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005532-lzf3.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005533-e4so.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005533-qobx.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005533-oou5.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005533-dp2v.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005533-6nxs.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005534-qznb.webp",
+   "title": "",
+   "album": "Kukul hami"
+  },
+  {
+   "src": "media/gal-20261212-005912-pdod.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005913-3tgl.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005913-3hu3.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005913-8m10.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005914-gdde.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005914-kkqj.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005914-ohp5.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005915-zbo1.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005915-l0td.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005915-yef5.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005915-vuu2.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005916-9mep.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005916-s9xf.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005935-26y8.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005944-1z6m.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-005959-qker.webp",
+   "title": "",
+   "album": "Krishna"
+  },
+  {
+   "src": "media/gal-20261212-010008-taxo.webp",
+   "title": "",
+   "album": "Krishna"
+  }
+ ],
  "about": {
   "photo": "media/photo-c8a709e89a.webp",
   "paragraphs": [
@@ -1146,27 +1441,44 @@ window.SITE = {
  "fineart": [
   {
    "src": "media/fa-20261212-000843-82do.webp",
-   "title": ""
+   "title": "",
+   "album": "Kindara"
   },
   {
    "src": "media/fa-20261212-000844-wakc.webp",
-   "title": ""
+   "title": "",
+   "album": "Kindara"
   },
   {
    "src": "media/fa-20261212-000844-ivef.webp",
-   "title": ""
+   "title": "",
+   "album": "Kindara"
   },
   {
    "src": "media/fa-20261212-000845-82fl.webp",
-   "title": ""
+   "title": "",
+   "album": "Kindara"
   },
   {
    "src": "media/fa-20261212-000845-wmwb.webp",
-   "title": ""
+   "title": "",
+   "album": "Kindara"
   },
   {
    "src": "media/fa-20261212-000846-03fq.webp",
-   "title": ""
+   "title": "",
+   "album": "Kindara"
   }
- ]
+ ],
+ "albums": {
+  "gallery": [
+   "Ahinsa",
+   "Rosi",
+   "Kukul hami",
+   "Krishna"
+  ],
+  "fineart": [
+   "Kindara"
+  ]
+ }
 };

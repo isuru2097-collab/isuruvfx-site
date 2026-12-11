@@ -193,14 +193,43 @@ R.chars=function(P){var p=panel("Character sheets","Web site එකේ row ද�
   var g=el("div","mg");if(!D.characters.length)g.appendChild(el("div","empty","Character sheets naha."));
   D.characters.forEach(function(src,i){var t=thumbEl(src);t.appendChild(el("span","num",(i%2?"Row 2":"Row 1")));t.appendChild(ctls(D.characters,i,function(){D.characters.splice(i,1);changed();render();cleanup(src)}));g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
 
-R.fineart=function(P){var p=panel("Fine Art Gallery","Fine art images. Home eke 'Fine Art Gallery' box eka saha fineart.html page eka. Image ekak hari damma gaman home eke box eka penawa.");
-  p.appendChild(dropZone("Fine art images",function(fs){runUploads(fs,async function(f){D.fineart.push({src:await addMedia(f,"fa",2400),title:""})},"Adding to fine art")},"image/*"));
-  var g=el("div","mg");if(!D.fineart.length)g.appendChild(el("div","empty","Fine art images naha. Uda box ekata drag karanna."));
-  D.fineart.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(D.fineart,i,function(){D.fineart.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
-R.gallery=function(P){var p=panel("Gallery (images grid)","Stills, concepts, AI art. Image එකට title එකක් දාන්නත් පුළුවන්.");
-  p.appendChild(dropZone("Gallery images",function(fs){runUploads(fs,async function(f){D.gallery.push({src:await addMedia(f,"gal",2000),title:""})},"Adding to gallery")},"image/*"));
-  var g=el("div","mg");if(!D.gallery.length)g.appendChild(el("div","empty","Gallery images naha."));
-  D.gallery.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(D.gallery,i,function(){D.gallery.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.albums||{};var AL=D.albums[key]=D.albums[key]||[];
+  if(!AL.length)arr.forEach(function(x){if(x.album&&AL.indexOf(x.album)<0)AL.push(x.album)});
+  if(typeof ALBSEL==="undefined")window.ALBSEL={};var sel=ALBSEL[key]||"__all";
+  var p=panel(title,info);
+  /* albums bar */
+  var bar=el("div","albar");function chip(name,label,n){var b=el("button","alchip"+(sel===name?" on":""),label+(n!=null?" ("+n+")":""));b.onclick=function(){ALBSEL[key]=name;render()};bar.appendChild(b)}
+  chip("__all","All",arr.length);AL.forEach(function(a){chip(a,"📁 "+a,arr.filter(function(x){return x.album===a}).length)});
+  var nn=arr.filter(function(x){return !x.album}).length;if(AL.length&&nn)chip("__none","No album",nn);
+  var add=el("button","btn ghost","➕ New album");add.onclick=function(){var n=(prompt("Album name eka (eg: Bridal set, Kandy shoot):")||"").trim();if(!n)return;if(AL.indexOf(n)<0)AL.push(n);ALBSEL[key]=n;changed();render()};bar.appendChild(add);
+  p.appendChild(bar);
+  if(sel!=="__all"&&sel!=="__none"&&AL.indexOf(sel)>=0){var tools=el("div","altools");var rn=el("button","btn ghost","✏ Rename");rn.onclick=function(){var n=(prompt("Aluth nama:",sel)||"").trim();if(!n||n===sel)return;arr.forEach(function(x){if(x.album===sel)x.album=n});AL[AL.indexOf(sel)]=n;ALBSEL[key]=n;changed();render()};
+    var lf=el("button","btn ghost","← Move left");lf.onclick=function(){var i=AL.indexOf(sel);if(i>0){AL.splice(i,1);AL.splice(i-1,0,sel);changed();render()}};
+    var dl=el("button","btn ghost","🗑 Delete album");dl.onclick=function(){if(!confirm("'"+sel+"' album eka delete karanna da? Images delete wenne naha, 'No album' ekata yanawa."))return;arr.forEach(function(x){if(x.album===sel)delete x.album});AL.splice(AL.indexOf(sel),1);ALBSEL[key]="__all";changed();render()};
+    tools.appendChild(rn);tools.appendChild(lf);tools.appendChild(dl);p.appendChild(tools)}
+  var tgt=(sel!=="__all"&&sel!=="__none")?sel:"";
+  p.appendChild(dropZone(tgt?("'"+tgt+"' album ekata images"):"Images (album ekak select karala danna puluwan)",function(fs){runUploads(fs,async function(f){var o={src:await addMedia(f,prefix,maxW),title:""};if(tgt)o.album=tgt;arr.push(o)},"Adding images")},"image/*"));
+  if(key==="gallery"&&!arr.length&&(D.strip||[]).filter(function(x){return !isVid(x)}).length){var im=el("button","btn","⤵ Hero row images "+(D.strip||[]).filter(function(x){return !isVid(x)}).length+" gallery ekata copy karanna (albums hadanna)");im.onclick=function(){(D.strip||[]).filter(function(x){return !isVid(x)}).forEach(function(s){D.gallery.push({src:s,title:""})});changed();render()};p.appendChild(im)}
+  /* select many images -> make an album / move them */
+  window.ALBPICK=window.ALBPICK||{};var PK=ALBPICK[key]=ALBPICK[key]||[];PK.splice(0,PK.length,...PK.filter(function(s){return arr.some(function(x){return x.src===s})}));
+  var sb=el("div","alpick");
+  if(!PK.length){sb.appendChild(el("span","si","☑ Images click karala select karanna → passe album ekak hadanna / move karanna."))}
+  else{sb.classList.add("on");sb.appendChild(el("b",null,PK.length+" selected"));
+   var mk=el("button","btn","📁 New album with these");mk.onclick=function(){var n=(prompt("Aluth album eke nama:")||"").trim();if(!n)return;if(AL.indexOf(n)<0)AL.push(n);arr.forEach(function(x){if(PK.indexOf(x.src)>=0)x.album=n});PK.length=0;ALBSEL[key]=n;changed();render()};sb.appendChild(mk);
+   if(AL.length){var mv=el("select","alsel alsel2");var o0=el("option",null,"➜ Move to album…");o0.value="";mv.appendChild(o0);AL.forEach(function(a){var o=el("option",null,"📁 "+a);o.value=a;mv.appendChild(o)});mv.onchange=function(){if(!mv.value)return;var n=mv.value;arr.forEach(function(x){if(PK.indexOf(x.src)>=0)x.album=n});PK.length=0;changed();render()};sb.appendChild(mv)}
+   var ra=el("button","btn ghost","Remove from album");ra.onclick=function(){arr.forEach(function(x){if(PK.indexOf(x.src)>=0)delete x.album});PK.length=0;changed();render()};sb.appendChild(ra);
+   var cl=el("button","btn ghost","✕ Clear");cl.onclick=function(){PK.length=0;render()};sb.appendChild(cl)}
+  var sa=el("button","btn ghost","☑ Select all shown");sa.onclick=function(){arr.forEach(function(x){if(sel==="__none"&&x.album)return;if(sel!=="__all"&&sel!=="__none"&&x.album!==sel)return;if(PK.indexOf(x.src)<0)PK.push(x.src)});render()};sb.appendChild(sa);
+  p.appendChild(sb);
+  var g=el("div","mg"),shown=0;
+  arr.forEach(function(x,i){if(sel==="__none"&&x.album)return;if(sel!=="__all"&&sel!=="__none"&&x.album!==sel)return;shown++;
+    var t=thumbEl(x.src);var ck=el("button","alck"+(PK.indexOf(x.src)>=0?" on":""),PK.indexOf(x.src)>=0?"✓":"");ck.title="Select";ck.onclick=function(e){e.stopPropagation();var k=PK.indexOf(x.src);if(k<0)PK.push(x.src);else PK.splice(k,1);render()};t.appendChild(ck);if(PK.indexOf(x.src)>=0)t.classList.add("picked");if(x.album){t.appendChild(el("span","altag","📁 "+x.album))}t.appendChild(ctls(arr,i,function(){arr.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);
+    var s=el("select","alsel");[["","— No album —"]].concat(AL.map(function(a){return [a,"📁 "+a]})).forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if((x.album||"")===o[0])op.selected=true;s.appendChild(op)});s.onchange=function(){if(s.value)x.album=s.value;else delete x.album;changed();render()};u.appendChild(s);
+    t.appendChild(u);g.appendChild(t)});
+  if(!shown)g.appendChild(el("div","empty","Me album eke images naha. Uda box ekata drag karanna, nathnam 'All' eke image ekaka album eka select karanna."));
+  p.appendChild(g);P.appendChild(p)}
+R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
+R.gallery=function(P){albumEditor(P,"gallery","Work Stills Gallery","Stills, concepts, AI art. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","gal",2000)};
 
 function lines(s){return String(s||"").split(/\n|,/).map(function(x){return x.trim()}).filter(Boolean)}
 R.about=function(P){var B=D.brand,A=D.about;

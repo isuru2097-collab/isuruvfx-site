@@ -735,3 +735,34 @@ body[data-page=home] #worked,body[data-page=work] #worked,body[data-page=stills]
 #fineBox.under-work{margin-top:22px}
 body[data-page=fineart] #hero,body[data-page=fineart] #work,body[data-page=fineart] #services,body[data-page=fineart] #characters,body[data-page=fineart] #about,body[data-page=fineart] #experience,body[data-page=fineart] #education,body[data-page=fineart] .mqwrap,body[data-page=fineart] .hire,body[data-page=fineart] #worked{display:none!important}
 body[data-page=fineart] #gallery>h2,body[data-page=fineart] #gallery>.sub{display:none}
+
+/* ---------- Home showreel: two auto players, 16:9 + 9:16 (same height) ---------- */
+.reel.duo{aspect-ratio:auto;display:grid;grid-template-columns:256fr 81fr;gap:14px;background:none!important;box-shadow:none;outline:0;border-radius:0;overflow:visible;cursor:default}
+.reel.duo::before{display:none}
+.reel.duo .rslot{position:relative;overflow:hidden;border-radius:16px;background:#161514;cursor:pointer;box-shadow:0 24px 60px rgba(0,0,0,.5);outline:1px solid rgba(239,217,193,.06)}
+.reel.duo .rslot.wide{aspect-ratio:16/9}.reel.duo .rslot.tall{aspect-ratio:9/16}
+.reel.duo video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .9s}
+.reel.duo video.on{opacity:1}
+.reel.duo .tall .rov{padding:50px 14px 14px;gap:6px}
+.reel.duo .tall .rov b{min-width:0;font-size:clamp(.9rem,1.2vw,1.15rem);flex-basis:100%}
+.reel.duo .tall .rgo{display:none}
+@media(max-width:620px){.reel.duo{gap:8px}.reel.duo .rslot{border-radius:10px}.reel.duo .tall .rov{padding:30px 8px 8px}.reel.duo .tall .rlbl{display:none}}
+@media(max-width:620px){.reel.duo{grid-template-columns:1fr;gap:12px}.reel.duo .rslot.tall{width:72%;justify-self:center}.reel.duo .tall .rlbl{display:inline-block}.reel.duo .tall .rov{padding:40px 12px 12px}}
+
+/* ---------- Gallery albums (stills + fine art pages) ---------- */
+.albums{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:18px;margin:0 0 34px}
+.alcard{all:unset;cursor:pointer;display:block;border-radius:14px;overflow:hidden;background:#1c1b1a;box-shadow:0 14px 34px rgba(0,0,0,.45);outline:1px solid rgba(239,217,193,.07);transition:transform .3s,outline-color .3s}
+.alcard:hover,.alcard.on{transform:translateY(-4px);outline-color:var(--ac)}
+.alcv{position:relative;aspect-ratio:4/3;overflow:hidden}
+.alcv img{position:absolute;object-fit:cover;width:100%;height:100%;inset:0}
+.alcv img.a1{inset:auto 0 0 auto;width:42%;height:48%;border:3px solid #1c1b1a;border-radius:8px 0 0 0;z-index:2}
+.alcv img.a2{inset:auto auto 0 0;width:0;height:0}
+.alt{padding:12px 16px 14px;display:flex;flex-direction:column;gap:3px}
+.alt b{font:500 1.15rem 'Playfair Display',Georgia,serif;color:#F3E6D6}
+.alt span{font-size:12px;color:#a89c8e;letter-spacing:.05em}
+.alhead{display:flex;align-items:center;gap:16px;margin:0 0 16px;scroll-margin-top:90px}
+.alhead:empty{display:none}
+.alhead h3{margin:0;font:500 1.6rem 'Playfair Display',Georgia,serif}
+.alback{all:unset;cursor:pointer;border:1px solid rgba(239,217,193,.2);border-radius:20px;padding:6px 14px;font-size:13px}
+.alback:hover{border-color:var(--ac);color:var(--ac)}
+@media(max-width:620px){.albums{grid-template-columns:1fr 1fr;gap:10px}.alt b{font-size:.95rem}}
