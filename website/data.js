@@ -2089,6 +2089,87 @@ window.SITE = {
   ],
   "fineart": [
    "Kindara"
-  ]
- }
+  ],
+  "graphics": []
+ },
+ "vfx": [
+  {
+   "src": "media/vfx-20261212-013653-luaz.mov",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014043-xef3.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014043-vfy1.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014043-ytte.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014119-4j5a.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014125-g0zw.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014919-1qud.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014919-4kjv.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014920-awc9.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014920-th1n.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014920-t90b.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014920-ag0j.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-014920-ftec.mp4",
+   "title": ""
+  }
+ ],
+ "graphics": [
+  {
+   "src": "media/grx-20261212-015217-u6pz.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015309-wwsj.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015310-ukse.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015310-6oeb.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015310-cwmg.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015310-hp1t.webp",
+   "title": ""
+  }
+ ]
 };

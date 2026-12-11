@@ -777,3 +777,28 @@ body[data-page=fineart] #gallery>h2,body[data-page=fineart] #gallery>.sub{displa
 .navcall:hover{background:#3a3735;border-color:var(--ac);color:var(--ac);box-shadow:none}
 .navcall+.navmsg{margin-left:8px}
 nav:has(.navmsg){justify-content:flex-start}nav:has(.navmsg) .links{margin-left:auto;margin-right:4px}
+
+/* ---------- VFX Work (home mosaic + vfx page) ---------- */
+#vfxBox.under-work{margin-top:22px}
+body[data-page=vfx] #hero,body[data-page=vfx] #work,body[data-page=vfx] #services,body[data-page=vfx] #characters,body[data-page=vfx] #about,body[data-page=vfx] #experience,body[data-page=vfx] #education,body[data-page=vfx] .mqwrap,body[data-page=vfx] .hire,body[data-page=vfx] #worked{display:none!important}
+body[data-page=vfx] #gallery>h2,body[data-page=vfx] #gallery>.sub{display:none}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px;grid-auto-flow:dense}
+.vcard{position:relative;aspect-ratio:16/9;border-radius:12px;overflow:hidden;background:#161514;cursor:pointer;box-shadow:0 14px 34px rgba(0,0,0,.45);outline:1px solid rgba(239,217,193,.07);transition:transform .3s,outline-color .3s}
+.vcard.tall{aspect-ratio:9/16;grid-row:span 2}
+.vcard:hover{transform:translateY(-4px);outline-color:var(--ac)}
+.vcard video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.vpb{position:absolute;top:12px;right:12px;width:34px;height:34px;border-radius:50%;background:rgba(0,0,0,.55);color:#fff;display:flex;align-items:center;justify-content:center;font-size:12px}
+.vt{position:absolute;inset:auto 0 0 0;padding:40px 16px 12px;background:linear-gradient(transparent,rgba(12,11,10,.85));color:#F3E6D6;font:500 1.05rem 'Playfair Display',Georgia,serif}
+.vplay{position:fixed;inset:0;z-index:60;background:rgba(10,9,9,.94);display:none;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:4vh 4vw}
+.vplay.on{display:flex}
+.vplay video{max-width:100%;max-height:82vh;border-radius:10px;background:#000}
+.vplay b{color:#F3E6D6;font:500 1.2rem 'Playfair Display',Georgia,serif}
+.vplay .vx{position:absolute;top:18px;right:22px;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.25);background:rgba(0,0,0,.4);color:#fff;font-size:18px;cursor:pointer}
+@media(max-width:620px){.vgrid{grid-template-columns:1fr 1fr;gap:8px}.vcard{border-radius:8px}.vt{font-size:.85rem;padding:24px 8px 8px}}
+.vgrid{display:block;columns:3 320px;column-gap:16px}.vcard{break-inside:avoid;margin:0 0 16px;width:100%;display:block}.vcard.tall{grid-row:auto}
+@media(max-width:620px){.vgrid{columns:2;column-gap:8px}.vcard{margin-bottom:8px}}
+
+/* ---------- Graphics (home mosaic + graphics page) ---------- */
+#grxBox.under-work{margin-top:22px}
+body[data-page=graphics] #hero,body[data-page=graphics] #work,body[data-page=graphics] #services,body[data-page=graphics] #characters,body[data-page=graphics] #about,body[data-page=graphics] #experience,body[data-page=graphics] #education,body[data-page=graphics] .mqwrap,body[data-page=graphics] .hire,body[data-page=graphics] #worked{display:none!important}
+body[data-page=graphics] #gallery>h2,body[data-page=graphics] #gallery>.sub{display:none}

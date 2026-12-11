@@ -61,7 +61,7 @@ else $("#gateBtn").onclick=async function(){
 
 /* ================= data ================= */
 async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);UNDO.stack=[];UNDO.redo=[];UNDO.cur=null;setTimeout(undoBase,0);
-  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
+  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.vfx=D.vfx||[];D.graphics=D.graphics||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
   setState("ok","Saved")}
 function setState(c,t){var s=$("#saveState");s.className="pill "+c;s.textContent=t}
 function changed(){dirty=true;setState("busy","Saving…");clearTimeout(saveT);saveT=setTimeout(save,700)}
@@ -86,14 +86,14 @@ function shrink(f,max,q){q=q||.85;return new Promise(function(res){
 function extOf(f){var m=/\.([a-z0-9]+)$/i.exec(f.name||"");if(f.type==="image/webp")return "webp";return m?m[1].toLowerCase():(f.type.split("/")[1]||"bin")}
 async function addMedia(file,prefix,max,opt){opt=opt||{};
   var vid=/^video\//.test(file.type)||isVid(file.name);
-  if(vid){if(file.size>60*1048576)throw new Error(file.name+" 60MB wadi. Desktop eke \"Compress Video\" icon ekata video eka drag karala podi karanna, nathnam YouTube link ekak danna.");}
+  if(vid){if(file.size>25*1048576)throw new Error(file.name+" 25MB wadi (GitHub update eka fail wenawa). Desktop eke \"Compress Video\" icon ekata video eka drag karala podi karanna, nathnam YouTube link ekak danna.");}
   else if(!/^image\//.test(file.type)&&!/\.(jpe?g|png|webp|gif|bmp)$/i.test(file.name))throw new Error(file.name+" image/video ekak nemei.");
   var out=vid||opt.keep?file:await shrink(file,max);
   if(!vid){try{out=await copyMark(out)}catch(e){}}
   var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
   await writeFile("website/media/"+name,out);return "media/"+name}
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
-  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});
+  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});
   D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
 async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;try{if(!ONLINE){var f=await readFile("website/"+p);await writeFile("backups/trash/"+p.slice(6),f)}}catch(e){}await removeFile("website/"+p)}
 function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -138,6 +138,9 @@ var R={};
 R.dash=function(P){setTimeout(function(){if(page==="dash"&&VIS.data&&!VIS.data.error){/* seen when dashboard viewed for 4s */clearTimeout(window._visSeenT);window._visSeenT=setTimeout(function(){if(page==="dash"){LS.set("visLastTotal",VIS.data.total);visSignal()}},8000)}},0);var hr=new Date().getHours(),gr=hr<12?"Good morning":hr<17?"Good afternoon":"Good evening";
   var p=panel();p.innerHTML='<p class="hello">'+gr+', Isuru 👋</p><div class="bigclock" id="bigClock"></div><div class="hint" id="bigDate"></div>';P.appendChild(p);tick();
   var st=el("div","stats");[["Cover slides",D.covers.length,"covers"],["Hero row images",D.strip.length,"strip"],["Projects",D.projects.length,"projects"],["Character sheets",D.characters.length,"chars"],["Gallery images",D.gallery.length,"gallery"]].forEach(function(s){var d=el("div","stat");d.style.cursor="pointer";d.innerHTML="<b>"+s[1]+"</b><span>"+s[0]+"</span>";d.onclick=function(){go(s[2])};st.appendChild(d)});P.appendChild(st);visPanel(P);
+  (function(){D.academy=D.academy||{};var A=D.academy,on=!!A.visible,ap=el("div","panel acapanel"+(on?" on":""));
+   var tx=el("div","acatx2");tx.appendChild(el("b",null,"🎓 Academy — "+(on?"ON (website eke penawa)":"OFF (hide karala)")));tx.appendChild(el("span","si",on?"Off kalama menu link eka, home button eka saha academy page eka hide wenawa.":"On kalama academy eka aye website eke penawa."));ap.appendChild(tx);
+   var sw=el("button","acasw"+(on?" on":""));sw.setAttribute("aria-label","Academy on / off");sw.appendChild(el("i"));sw.onclick=function(){A.visible=!A.visible;changed();render();toast(A.visible?"Academy ON ✅ — 🛠 Tools → 🌐 Update website":"Academy OFF ⛔ — 🛠 Tools → 🌐 Update website")};ap.appendChild(sw);P.appendChild(ap)})();
   var q=panel("Quick actions","ඉක්මනින් කරන්න ඕන දේවල්");var r=el("div","row");
   [["👁 Preview website",function(){$("#previewBtn").click()}],["＋ New project",function(){go("projects");newProject()}],["🎭 Add character sheets",function(){go("chars")}],["✨ Ask Claude / ChatGPT",function(){go("ai")}],["🚀 Publish website",function(){go("publish")}]].concat(ONLINE?[]:[["🌐 Update website",function(){runTask("github",this)}],["🛠 Tools",function(){go("tools")}]]).concat([["💬 Inbox",function(){go("inbox")}]]).forEach(function(a,i){var b=el("button","b"+(i?" ghost":""),a[0]);b.onclick=a[1];r.appendChild(b)});q.appendChild(r);P.appendChild(q);
   var info=panel("Website info");info.innerHTML+='<p class="hint">Last updated: <b>'+esc(D.updated||"—")+'</b><br>Website folder: <code>Claude web\\website</code> — me folder eka thamai domain ekata upload karanne.</p>';P.appendChild(info)};
@@ -230,6 +233,11 @@ function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.alb
     t.appendChild(u);g.appendChild(t)});
   if(!shown&&vw===sel)g.appendChild(el("div","empty","Me album eke images naha. Uda box ekata drag karanna, nathnam 'All' eke image ekaka album eka select karanna."));
   p.appendChild(g);P.appendChild(p)}
+R.vfx=function(P){var p=panel("💥 VFX Work","VFX videos (MP4). Home eke 'VFX Work' box eka saha vfx.html page eka. Video ekak damma gaman home eke box eka penawa. 16:9 saha 9:16 dekama hari.");
+  p.appendChild(dropZone("VFX videos (MP4)",function(fs){runUploads(fs,async function(f){D.vfx.push({src:await addMedia(f,"vfx",1920),title:""})},"Adding VFX videos")},"video/*"));
+  var g=el("div","mg");if(!D.vfx.length)g.appendChild(el("div","empty","VFX videos naha. Uda box ekata drag karanna."));
+  D.vfx.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(D.vfx,i,function(){D.vfx.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (eg: Fire VFX breakdown)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+R.graphics=function(P){albumEditor(P,"graphics","🖌 Graphics","Posters, cut-outs, key visuals. PNG cut-outs transparent widiyatama thiyenawa. Album hadala set eken set ekata danna puluwan.","grx",2400)};
 R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
 R.gallery=function(P){albumEditor(P,"gallery","Work Stills Gallery","Stills, concepts, AI art. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","gal",2000)};
 
@@ -430,7 +438,7 @@ async function importOld(file){if(!file)return;modal('<h3>Importing old site…<
 
 /* ================= Live preview (right side) ================= */
 var LV={mode:LS.get("lvMode","desk"),hidden:LS.get("lvHidden",false),hash:"",ready:false};
-var PAGE_FILE={fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
+var PAGE_FILE={graphics:"graphics.html",vfx:"vfx.html",fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
 function lvFit(){var st=$("#lvStage"),f=$("#lvFrame");if(!st||LV.hidden)return;var W=st.clientWidth,H=st.clientHeight,fw,fh,s;if(!W||!H)return;st.classList.toggle("mob",LV.mode==="mob");
   if(LV.mode==="mob"){fw=390;fh=844;s=Math.min((W-50)/fw,(H-50)/fh,1);f.style.width=fw+"px";f.style.height=fh+"px";f.style.transform="scale("+s+")";f.style.left=Math.round((W-fw*s)/2)+"px";f.style.top=Math.round((H-fh*s)/2)+"px"}
   else{fw=1440;s=W/fw;f.style.width=fw+"px";f.style.height=Math.ceil(H/s)+"px";f.style.transform="scale("+s+")";f.style.left="0";f.style.top="0"}
