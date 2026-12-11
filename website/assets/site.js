@@ -22,6 +22,17 @@ var lg=$("#logo");
 if(LOGO){var li=el("img");li.src=LOGO;li.alt="Isuru Sampath";lg.appendChild(li)}else{lg.innerHTML="ISURU<b style='color:var(--ac)'>VFX</b>"}
 
 if(S.academy&&S.academy.visible){var aca=el("a",null,"Academy");aca.href="academy.html";aca.style.color="var(--ac)";$("nav .links").appendChild(aca)}
+/* nav: message icon -> contact message box */
+(function(){var n=document.querySelector("nav");if(!n||document.getElementById("navMsg"))return;var a=document.createElement("a");a.id="navMsg";a.className="navmsg";a.setAttribute("aria-label","Send a message");a.title="Send a message";
+ a.innerHTML='<svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.4 7.6L4 21l1.4-4.4A8.5 8.5 0 1 1 21 12z"/><path d="M8.5 10.5h7M8.5 13.8h4.5"/></svg>';
+ var home=(document.body.getAttribute("data-page")||"home")==="home";a.href=home?"#contact":"index.html#contact";
+ a.onclick=function(e){var t=document.getElementById("msgbox")||document.getElementById("contact");if(home&&t){e.preventDefault();t.scrollIntoView({behavior:"smooth",block:"start"});setTimeout(function(){var i=t.querySelector("input:not([name=hp]),textarea");if(i)try{i.focus({preventScroll:true})}catch(x){}},900)}};
+ n.appendChild(a)})();
+/* nav: call icon (first phone in Contact) */
+(function(){var n=document.querySelector("nav"),S=window.SITE||{},ph=((S.contact||{}).phones||[])[0];if(!n||!ph||document.getElementById("navCall"))return;var num=String(ph).replace(/[^\d+]/g,"");if(!num)return;
+ var a=document.createElement("a");a.id="navCall";a.className="navmsg navcall";a.href="tel:"+num;a.setAttribute("aria-label","Call "+ph);a.title="Call "+ph;
+ a.innerHTML='<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.5c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>';
+ var m=document.getElementById("navMsg");if(m)n.insertBefore(a,m);else n.appendChild(a)})();
 if(S.academy&&S.academy.visible){(function(){var hb=document.querySelector(".hbox");if(!hb)return;var w=el("div","acawrap"),b=el("a","acabtn");b.href="academy.html";
  b.appendChild(el("span","acaic","🎓"));var tx=el("span","acatx");tx.appendChild(el("b",null,"Join "+(S.academy.title||"the Academy")));tx.appendChild(el("small",null,(S.academy.siHead||"සම්පූර්ණයෙන්ම සිංහලෙන්")+" · AI classes"));b.appendChild(tx);b.appendChild(el("span","acaarr","→"));w.appendChild(b);hb.appendChild(w)})()}
 /* ---------- hero ---------- */

@@ -766,3 +766,14 @@ body[data-page=fineart] #gallery>h2,body[data-page=fineart] #gallery>.sub{displa
 .alback{all:unset;cursor:pointer;border:1px solid rgba(239,217,193,.2);border-radius:20px;padding:6px 14px;font-size:13px}
 .alback:hover{border-color:var(--ac);color:var(--ac)}
 @media(max-width:620px){.albums{grid-template-columns:1fr 1fr;gap:10px}.alt b{font-size:.95rem}}
+
+/* nav message icon */
+.navmsg{flex:none;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;margin-left:6px;border-radius:50%;color:#fff;background:linear-gradient(135deg,var(--ac),#b3361f);box-shadow:0 6px 18px rgba(235,109,11,.35);transition:transform .2s,box-shadow .2s;animation:navmsgp 3.2s ease-in-out infinite}
+.navmsg:hover{transform:scale(1.1);box-shadow:0 8px 24px rgba(235,109,11,.55)}
+@keyframes navmsgp{0%,100%{box-shadow:0 6px 18px rgba(235,109,11,.35)}50%{box-shadow:0 0 0 6px rgba(235,109,11,.12),0 6px 18px rgba(235,109,11,.35)}}
+@media(max-width:620px){.navmsg{width:32px;height:32px}.navmsg svg{width:16px;height:16px}}
+@media(prefers-reduced-motion:reduce){.navmsg{animation:none}}
+.navcall{background:#2f2d2b;border:1px solid rgba(239,217,193,.2);box-shadow:none;animation:none;margin-left:10px}
+.navcall:hover{background:#3a3735;border-color:var(--ac);color:var(--ac);box-shadow:none}
+.navcall+.navmsg{margin-left:8px}
+nav:has(.navmsg){justify-content:flex-start}nav:has(.navmsg) .links{margin-left:auto;margin-right:4px}

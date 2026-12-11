@@ -165,7 +165,7 @@ window.ACADEMY_DEFAULTS = {
  "toolLogos": {},
  "school": {
   "show": true,
-  "title": "About weirdo School",
+  "title": "About Weirdo School",
   "desc": "Weirdo is a creative training academy specializing in 3D animation, visual effects, motion design, and graphic design.",
   "facebook": "https://www.facebook.com/profile.php?id=61580790440333",
   "fbLabel": "weirdo_School",

@@ -47,7 +47,7 @@ if(B.location)$("#hloc").textContent=B.location;
 
 /* ---- academy: ticket-style course cards ---- */
 (function(){if(!AC.visible)return;var sec=$("#acad");sec.hidden=false;
- $("#acTitle").textContent=AC.title||"Isuru Ai Academy";$("#acSub").textContent=(AC.siHead?AC.siHead+" · ":"")+"Physical AI classes"+(AC.location?" in "+AC.location:"")+".";
+ $("#acTitle").textContent=AC.title||"Isuru AI Academy";$("#acSub").textContent=(AC.siHead?AC.siHead+" · ":"")+"Physical AI classes"+(AC.location?" in "+AC.location:"")+".";
  var w=$("#tix");(AC.courses||[]).forEach(function(c,i){var t=el("a","tik"+(c.separate?" pro":""));t.href="academy.html#register";
   t.appendChild(el("small",null,c.level||c.type||("Course "+(i+1))));t.appendChild(el("h3",null,c.name||""));if(c.fee)t.appendChild(el("b","tfee",c.fee));
   var ul=el("ul");[c.duration,c.schedule,c.seats,(c.lessons||[]).length?(c.lessons.length+" lessons"):""].filter(Boolean).forEach(function(x){ul.appendChild(el("li",null,x))});t.appendChild(ul);

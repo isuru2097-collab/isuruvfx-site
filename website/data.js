@@ -4,7 +4,7 @@ window.SITE = {
   "logo": "media/logo-a034033cdb.png",
   "tagline": "Create worlds that never existed",
   "heroTitle": "Create *overthinking* ideas.",
-  "heroText": "Animator & VFX artist with over ten years in advertising, television and film. Building mythological and cultural stories with VFX, 3D and AI."
+  "heroText": "Animator & VFX artist with over 12 years in advertising, television and film. Building mythological and cultural stories with VFX, 3D and AI."
  },
  "covers": [
   {
@@ -1256,107 +1256,107 @@ window.SITE = {
   {
    "src": "media/gal-20261212-010835-qmvk.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010835-upfp.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010835-h43n.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010835-uxvx.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010836-8x60.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010836-4bka.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010836-88pl.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010836-6lm6.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010836-sh5b.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010836-anl8.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010836-7g5a.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010837-cm3j.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010837-3007.webp",
    "title": "",
-   "album": "Blak prince"
+   "album": "Black Prince"
   },
   {
    "src": "media/gal-20261212-010927-xn6g.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-010927-lpxe.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-010928-3jrq.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-010928-lovt.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-010928-vlf4.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-010928-wocq.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-010928-kdwq.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-010929-0g3q.webp",
    "title": "",
-   "album": "Froke dissing"
+   "album": "Frock Dressing"
   },
   {
    "src": "media/gal-20261212-011053-x02l.webp",
@@ -1652,7 +1652,7 @@ window.SITE = {
  "about": {
   "photo": "media/photo-c8a709e89a.webp",
   "paragraphs": [
-   "I’m Isuru Sampath, a media professional from Sri Lanka with over 10 years of experience in animation, VFX, video editing and graphic design. Since 2014 I’ve worked as an animation artist, photographer, assistant producer, cameraman and 3D artist, and I hold a diploma in television production technology alongside 3D animation and VFX training.",
+   "I’m Isuru Sampath, a media professional from Sri Lanka with over 12 years of experience in animation, VFX, video editing and graphic design. Since 2014 I’ve worked as an animation artist, photographer, assistant producer, cameraman and 3D artist, and I hold a diploma in television production technology alongside 3D animation and VFX training.",
    "My independent work focuses on visual storytelling, especially Sri Lankan and Hindu mythology, in both fantasy and realistic styles, using VFX, 3D and AI."
   ],
   "skills": [
@@ -1697,7 +1697,7 @@ window.SITE = {
    "company": "OdloVFX",
    "link": "https://odlovfx.com",
    "period": "Full-time · Oct 2025–Present · Colombo",
-   "desc": "Senior VFX artist. Particle effects, After Effects and more."
+   "desc": "Senior VFX artist — particle effects and compositing in After Effects, and more."
   },
   {
    "title": "Head of Production & Senior VFX Artist",
@@ -1757,7 +1757,7 @@ window.SITE = {
    "place": "Lalith Athulathmudali Vocational Training Center, Rathmalana"
   },
   {
-   "title": "Certificate Course in Computer Application",
+   "title": "Certificate Course in Computer Applications",
    "place": "Zonal ICT Center, Homagama Central College"
   }
  ],
@@ -1824,7 +1824,7 @@ window.SITE = {
  "contactRight": "media/side-20261206-153628-h8df-trim.webp",
  "academy": {
   "visible": true,
-  "title": "Isuru Ai Academy",
+  "title": "Isuru AI Academy",
   "tagline": "Learn to create worlds that never existed",
   "intro": "Hands-on physical classes in AI filmmaking — AI images, AI video, character design and cinematic storytelling — taught by Isuru Sampath, a VFX, 3D and AI artist with over 12 years in Sri Lankan advertising, television and film.",
   "location": "Kottawa, Sri Lanka",
@@ -1984,8 +1984,8 @@ window.SITE = {
   "toolLogos": {},
   "school": {
    "show": true,
-   "title": "About weirdo School",
-   "desc": "Weirdo is a creative training academy specializing in 3D animation, visual effects, motion design, and graphic design.",
+   "title": "About Weirdo School",
+   "desc": "Weirdo is a creative training academy specialising in 3D animation, visual effects, motion design, and graphic design.",
    "facebook": "https://www.facebook.com/profile.php?id=61580790440333",
    "fbLabel": "weirdo_School",
    "location": "Kottawa",
@@ -2080,8 +2080,8 @@ window.SITE = {
    "Miss you",
    "Rawana",
    "Milk",
-   "Blak prince",
-   "Froke dissing",
+   "Black Prince",
+   "Frock Dressing",
    "Navy",
    "Thero",
    "Kids",
