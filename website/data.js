@@ -1822,7 +1822,7 @@ window.SITE = {
  "contactLeft": "media/side-20261206-153510-txd7.webp",
  "contactRight": "media/side-20261206-153628-h8df-trim.webp",
  "academy": {
-  "visible": true,
+  "visible": false,
   "title": "Isuru AI Academy",
   "tagline": "Learn to create worlds that never existed",
   "intro": "Hands-on physical classes in AI filmmaking — AI images, AI video, character design and cinematic storytelling — taught by Isuru Sampath, a VFX, 3D and AI artist with over 12 years in Sri Lankan advertising, television and film.",
