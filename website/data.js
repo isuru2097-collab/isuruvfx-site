@@ -2883,7 +2883,7 @@ window.SITE = {
  },
  "tharuka": [],
  "tharukaInfo": {
-  "enabled": true,
+  "enabled": false,
   "name": "Tharuka Premasiri",
   "title": "Web & UI/UX Designer",
   "bio": "",
