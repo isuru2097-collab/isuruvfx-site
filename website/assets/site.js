@@ -448,9 +448,24 @@ if(set.protect!==false){
   g.appendChild(c);if(io)io.observe(v)})})();
 
 /* ---------- gallery pages: cover image behind the page title ---------- */
-(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx"}[pg],src=k&&(S.pageCovers||{})[k],h=document.querySelector(".phead");if(!src||!h)return;
+(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx",tharuka:"tharuka"}[pg],src=k&&(S.pageCovers||{})[k],h=document.querySelector(".phead");if(!src||!h)return;
  h.classList.add("hascover");var b=document.createElement("div");b.className="phcover";b.style.backgroundImage="url('"+String(src).replace(/'/g,"%27")+"')";h.insertBefore(b,h.firstChild)})();
 
 /* ---------- gallery pages: small note under the title ---------- */
-(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx"}[pg],t=k&&(S.pageNotes||{})[k],h=document.querySelector(".phead");if(!t||!h)return;
+(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx",tharuka:"tharuka"}[pg],t=k&&(S.pageNotes||{})[k],h=document.querySelector(".phead");if(!t||!h)return;
  var n=document.createElement("div");n.className="phnote";n.textContent=t;h.appendChild(n)})();
+/* ---------- Tharuka (Web & UI/UX) nav link + home services card ---------- */
+(function(){var S=window.SITE||{},T=S.tharukaInfo||{};if(!T.enabled)return;
+ var n=document.querySelector("nav .links");if(n&&!document.getElementById("navTharuka")){var a=document.createElement("a");a.id="navTharuka";a.href="tharuka.html";a.textContent="Web Design";a.style.color="#4FA8FF";n.appendChild(a)}
+ if((document.body.getAttribute("data-page")||"home")==="home"){
+  var svc=document.getElementById("svc");
+  if(svc&&!document.getElementById("thrSvc")){
+   var d=document.createElement("a");d.id="thrSvc";d.className="sv";d.style.borderColor="rgba(159,216,255,.4)";d.href="tharuka.html";
+   var sp=document.createElement("span");sp.className="svn";sp.textContent="✦";d.appendChild(sp);
+   var h3=document.createElement("h3");h3.textContent="Web & UI/UX Design";d.appendChild(h3);
+   var p=document.createElement("p");p.textContent="ඔයාගේ brand එකටත් අපෙන් web එකක් හදාගන්න — දැන්ම අපිත් එක්ක සම්බන්ධ වෙන්න.";d.appendChild(p);
+   var l=document.createElement("span");l.className="svl";l.textContent="Learn more →";d.appendChild(l);
+   svc.appendChild(d)
+  }
+ }
+})();

@@ -30,7 +30,7 @@ function setLang(l){LANG=l;try{localStorage.setItem("ivs_lang",JSON.stringify(l)
 function langSwitch(){var w=mk("div","lang");w.title="Language / භාෂාව";[["si","Singlish"],["en","English"]].forEach(function(o){var b=mk("button");b.type="button";b.dataset.l=o[0];b.textContent=o[1];b.onclick=function(){setLang(o[0])};w.appendChild(b)});return w}
 
 /* ---------- 2. grouped, compact menu ---------- */
-var GROUPS=[["Home",["dash","covers","strip","about","services"]],["My work",["projects","chars","gallery","fineart","vfx","graphics","photos"]],["Profile",["exp","contact","layout"]],["Academy",["academy","master","reg","inbox","homework"]],["Website",["ai","publish","host","tools","settings"]]];
+var GROUPS=[["Home",["dash","covers","strip","about","services"]],["My work",["projects","chars","gallery","fineart","vfx","graphics","photos","tharuka"]],["Profile",["exp","contact","layout"]],["Academy",["academy","master","reg","inbox","homework"]],["Website",["ai","publish","host","tools","settings"]]];
 var GROUP_OF={};
 function groupMenu(){var m=q("#menu");if(!m||m.dataset.grouped)return;var by={};[].forEach.call(m.querySelectorAll("button[data-p]"),function(b){by[b.dataset.p]=b});
   var frag=document.createDocumentFragment(),used={};

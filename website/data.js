@@ -2124,7 +2124,8 @@ window.SITE = {
    "Dinisha Nethmini Samaraweera ❤️",
    "Asha Fernando ❤️",
    "❤️"
-  ]
+  ],
+  "tharuka": []
  },
  "vfx": [
   {
@@ -2873,10 +2874,42 @@ window.SITE = {
   }
  ],
  "pageCovers": {
-  "photos": "media/cover-photography.webp"
+  "photos": "media/cover-photography.webp",
+  "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
  "updated": "2026-12-12",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
- }
+ },
+ "tharuka": [],
+ "tharukaInfo": {
+  "enabled": true,
+  "name": "Tharuka Premasiri",
+  "title": "Web & UI/UX Designer",
+  "bio": "",
+  "gmail": "",
+  "contact": "",
+  "behance": "",
+  "packages": [
+   {
+    "name": "Olu",
+    "price": "",
+    "desc": "",
+    "icon": "media/pkg-20261212-204257-9cyl.webp"
+   },
+   {
+    "name": "Manel",
+    "price": "",
+    "desc": "",
+    "icon": "media/pkg-20261212-204301-kpdd.webp"
+   },
+   {
+    "name": "Lotus",
+    "price": "",
+    "desc": "",
+    "icon": "media/pkg-20261212-204305-cwit.webp"
+   }
+  ]
+ },
+ "tharukaMascot": "media/side-20261212-204610-gwzp.jpeg"
 };

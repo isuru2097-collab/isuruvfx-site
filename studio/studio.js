@@ -61,7 +61,7 @@ else $("#gateBtn").onclick=async function(){
 
 /* ================= data ================= */
 async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);UNDO.stack=[];UNDO.redo=[];UNDO.cur=null;setTimeout(undoBase,0);
-  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.vfx=D.vfx||[];D.graphics=D.graphics||[];D.photos=D.photos||[];D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
+  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.vfx=D.vfx||[];D.graphics=D.graphics||[];D.photos=D.photos||[];D.tharuka=D.tharuka||[];D.tharukaInfo=D.tharukaInfo||{enabled:false,name:"Tharuka Premasiri",title:"Web & UI/UX Designer",bio:"",gmail:"",contact:"",behance:"",packages:[{name:"Olu",price:"",desc:"",icon:""},{name:"Manel",price:"",desc:"",icon:""},{name:"Lotus",price:"",desc:"",icon:""}]};D.tharukaMascot=D.tharukaMascot||"";D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
   setState("ok","Saved")}
 function setState(c,t){var s=$("#saveState");s.className="pill "+c;s.textContent=t}
 function changed(){dirty=true;setState("busy","Saving…");clearTimeout(saveT);saveT=setTimeout(save,700)}
@@ -93,7 +93,7 @@ async function addMedia(file,prefix,max,opt){opt=opt||{};
   var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
   await writeFile("website/media/"+name,out);return "media/"+name}
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
-  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});(D.photos||[]).forEach(function(g){a(g.src)});var PCV=D.pageCovers||{};Object.keys(PCV).forEach(function(k){a(PCV[k])});
+  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});(D.photos||[]).forEach(function(g){a(g.src)});(D.tharuka||[]).forEach(function(g){a(g.src)});a(D.tharukaMascot);if(D.tharukaInfo)(D.tharukaInfo.packages||[]).forEach(function(pk){a(pk.icon)});var PCV=D.pageCovers||{};Object.keys(PCV).forEach(function(k){a(PCV[k])});
   D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
 async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;try{if(!ONLINE){var f=await readFile("website/"+p);await writeFile("backups/trash/"+p.slice(6),f)}}catch(e){}await removeFile("website/"+p)}
 function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -266,6 +266,41 @@ R.photos=function(P){albumEditor(P,"photos","📷 Photography","Oyage photograph
 R.graphics=function(P){albumEditor(P,"graphics","🖌 Graphics","Posters, cut-outs, key visuals. PNG cut-outs transparent widiyatama thiyenawa. Album hadala set eken set ekata danna puluwan.","grx",2400)};
 R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
 R.gallery=function(P){albumEditor(P,"gallery","Work Stills Gallery","Stills, concepts, AI art. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","gal",2000)};
+R.tharuka=function(P){D.tharukaInfo=D.tharukaInfo||{};var T=D.tharukaInfo;T.packages=T.packages&&T.packages.length?T.packages:[{name:"Olu"},{name:"Manel"},{name:"Lotus"}];
+  var on=!!T.enabled,ap=el("div","panel acapanel"+(on?" on":""));
+  var tx=el("div","acatx2");tx.appendChild(el("b",null,"💻 Tharuka — Web Design — "+(on?"ON (website eke penawa)":"OFF (hide karala)")));
+  tx.appendChild(el("span","si",on?"Off kalama nav link eka, home button eka saha me page eka hide wenawa.":"On kalama website eke penawa."));ap.appendChild(tx);
+  var sw=el("button","acasw"+(on?" on":""));sw.setAttribute("aria-label","Tharuka page on / off");sw.appendChild(el("i"));
+  sw.onclick=function(){T.enabled=!T.enabled;changed();render();toast(T.enabled?"Page ON ✅ — 🛠 Tools → 🌐 Update website":"Page OFF ⛔ — 🛠 Tools → 🌐 Update website")};
+  ap.appendChild(sw);P.appendChild(ap);
+
+  var p=panel("Profile","Tharuka ge nama, title eka, bio eka.");
+  var c1=el("div","cols");c1.appendChild(field("Name",T.name,function(v){T.name=v},{ph:"Tharuka Premasiri"}));c1.appendChild(field("Title",T.title,function(v){T.title=v},{ph:"Web & UI/UX Designer"}));p.appendChild(c1);
+  p.appendChild(field("Bio",T.bio,function(v){T.bio=v},{area:true,rows:5,ph:"Short professional bio — skills, experience, what she builds…"}));
+  P.appendChild(p);
+
+  P.appendChild(sideUploader("Mascot / avatar PNG","Page eke pennana mascot/illustration — background nathi PNG ekak honda.","tharukaMascot"));
+
+  var c=panel("Contact","Gmail, contact number saha Behance link eka.");var cc=el("div","cols");
+  cc.appendChild(field("Gmail",T.gmail,function(v){T.gmail=v.trim()},{type:"email",ph:"name@gmail.com"}));
+  cc.appendChild(field("Contact number",T.contact,function(v){T.contact=v.trim()},{ph:"+94 7X XXX XXXX"}));c.appendChild(cc);
+  c.appendChild(field("Behance link",T.behance,function(v){T.behance=v.trim()},{type:"url",ph:"https://www.behance.net/…"}));P.appendChild(c);
+
+  var pk=panel("Packages — Olu · Manel · Lotus","Package 3ka — price eka, short description eka, icon PNG ekak (ewata denna prompt eken generate karala danna).");
+  T.packages.forEach(function(x){
+   var row=el("div","panel");row.style.cssText="background:var(--p2);margin:0 0 14px";row.appendChild(el("h4",null,"🌸 "+x.name));
+   var r2=el("div","row");
+   if(x.icon){var im=el("img");im.src=mediaUrl(x.icon);im.style.cssText="height:64px;width:64px;object-fit:contain;background:repeating-conic-gradient(#3a3c55 0 25%,#2a2c40 0 50%) 0 0/14px 14px;border-radius:8px;padding:4px";r2.appendChild(im)}
+   var ib=el("button","b ghost sm",x.icon?"Change icon PNG":"Add icon PNG");ib.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=x.icon;x.icon=await addMedia(f[0],"pkg",800);changed();render();if(old)cleanup(old)}catch(e){toast(e.message)}};r2.appendChild(ib);
+   if(x.icon){var rb=el("button","b ghost sm","Remove icon");rb.onclick=function(){var o=x.icon;x.icon="";changed();render();cleanup(o)};r2.appendChild(rb)}
+   row.appendChild(r2);
+   var r3=el("div","cols");r3.appendChild(field("Price",x.price,function(v){x.price=v},{ph:"Rs. 25,000"}));row.appendChild(r3);
+   row.appendChild(field("Description",x.desc,function(v){x.desc=v},{area:true,rows:3,ph:"What's included in this package…"}));
+   pk.appendChild(row)});
+  P.appendChild(pk);
+
+  albumEditor(P,"tharuka","🖼 Portfolio Gallery","Eyage web/UI design work samples. Album hadala set eken set ekata danna puluwan.","thr",2400)};
+
 
 function lines(s){return String(s||"").split(/\n|,/).map(function(x){return x.trim()}).filter(Boolean)}
 R.about=function(P){var B=D.brand,A=D.about;
