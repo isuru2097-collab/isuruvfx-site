@@ -273,3 +273,4 @@ body[data-pg=master] #live,body[data-pg=master] #lvShow{display:none!important}
 .alnum{width:52px;text-align:center;background:#1e1e1f;color:#eee;border:1px solid #444;border-radius:6px;padding:3px}
 .alford .ib:disabled{opacity:.3;cursor:default}
 .alfold.drag{opacity:.4}.alfold.over{border-color:#c9743f;box-shadow:0 0 0 2px #c9743f}
+.mi.drag{opacity:.4}.mi.over{outline:2px solid #c9743f;outline-offset:-2px}.mi{cursor:grab}

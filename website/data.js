@@ -2128,7 +2128,7 @@ window.SITE = {
  },
  "vfx": [
   {
-   "src": "media/vfx-20261212-013653-luaz.mov",
+   "src": "media/vfx-20261212-013653-luaz.mp4",
    "title": ""
   },
   {
@@ -2178,6 +2178,26 @@ window.SITE = {
   {
    "src": "media/vfx-20261212-014920-ftec.mp4",
    "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-105957-sawe.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-105957-1xop.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-105957-krzu.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-105957-l1tb.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261212-105957-zwiw.mp4",
+   "title": ""
   }
  ],
  "graphics": [
@@ -2186,7 +2206,11 @@ window.SITE = {
    "title": ""
   },
   {
-   "src": "media/grx-20261212-015309-wwsj.webp",
+   "src": "media/grx-20261212-015449-9ok2.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-015607-8zi1.webp",
    "title": ""
   },
   {
@@ -2194,7 +2218,7 @@ window.SITE = {
    "title": ""
   },
   {
-   "src": "media/grx-20261212-015310-6oeb.webp",
+   "src": "media/grx-20261212-015309-wwsj.webp",
    "title": ""
   },
   {
@@ -2214,11 +2238,7 @@ window.SITE = {
    "title": ""
   },
   {
-   "src": "media/grx-20261212-015449-9ok2.webp",
-   "title": ""
-  },
-  {
-   "src": "media/grx-20261212-015607-8zi1.webp",
+   "src": "media/grx-20261212-015310-6oeb.webp",
    "title": ""
   },
   {
@@ -2295,6 +2315,18 @@ window.SITE = {
   },
   {
    "src": "media/grx-20261212-030050-ct0n.jpg",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-120402-ehsv.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-120403-ruf7.webp",
+   "title": ""
+  },
+  {
+   "src": "media/grx-20261212-120403-nlzh.webp",
    "title": ""
   }
  ],

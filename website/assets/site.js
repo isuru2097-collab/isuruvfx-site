@@ -390,8 +390,14 @@ if(set.protect!==false){
  var sb=document.getElementById("stillsBox");if(sb&&sb._items){var aw2=document.getElementById("allwork");if(aw2){aw2.parentNode.insertBefore(sb,aw2.nextSibling);sb.classList.add("under-work");var gs=document.getElementById("gallery");if(gs)gs.style.display="none"}window.ivMosaic(sb,sb._items,sb._opt)}
  var fb=document.getElementById("fineBox");if(fb&&fb._items){var af=document.getElementById("stillsBox")||document.getElementById("allwork");if(af){af.parentNode.insertBefore(fb,af.nextSibling);fb.classList.add("under-work")}window.ivMosaic(fb,fb._items,fb._opt)}
  var VX=(window.SITE&&window.SITE.vfx||[]).filter(function(x){return x&&x.src});if(document.body.getAttribute("data-page")==="home"&&VX.length){var vb=document.createElement("div");vb.id="vfxBox";var af2=document.getElementById("fineBox")||document.getElementById("stillsBox")||document.getElementById("allwork");if(af2){af2.parentNode.insertBefore(vb,af2.nextSibling);vb.classList.add("under-work");window.ivMosaic(vb,VX.map(function(x){return {v:x.src,img:x.poster||""}}),{kicker:"Visual Effects",title:"VFX Work",sub:VX.length+(VX.length===1?" video":" videos")+"  ·  VFX shots, breakdowns & compositing",btn:"View VFX work →",href:"vfx.html"})}}
- var gxb=document.getElementById("grxBox");if(gxb&&gxb._items){var af3=document.getElementById("vfxBox")||document.getElementById("fineBox")||document.getElementById("stillsBox")||document.getElementById("allwork");if(af3){af3.parentNode.insertBefore(gxb,af3.nextSibling);gxb.classList.add("under-work")}window.ivMosaic(gxb,gxb._items,gxb._opt)}
- var phb=document.getElementById("photoBox");if(phb&&phb._items){var af4=document.getElementById("grxBox")||document.getElementById("vfxBox")||document.getElementById("fineBox")||document.getElementById("stillsBox")||document.getElementById("allwork");if(af4){af4.parentNode.insertBefore(phb,af4.nextSibling);phb.classList.add("under-work")}window.ivMosaic(phb,phb._items,phb._opt)}
+ var gxb=document.getElementById("grxBox"),phb=document.getElementById("photoBox");
+ if((gxb&&gxb._items)||(phb&&phb._items)){
+  var duo=document.createElement("div");duo.className="awm-duo";
+  var afD=document.getElementById("vfxBox")||document.getElementById("fineBox")||document.getElementById("stillsBox")||document.getElementById("allwork");
+  if(afD)afD.parentNode.insertBefore(duo,afD.nextSibling);
+  if(gxb&&gxb._items){duo.appendChild(gxb);window.ivMosaic(gxb,gxb._items,gxb._opt)}
+  if(phb&&phb._items){duo.appendChild(phb);window.ivMosaic(phb,phb._items,phb._opt)}
+ }
 })();
 
 /* ---------- Contact: message box -> Isuru VFX Studio inbox (+ email) ---------- */

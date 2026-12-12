@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://isuru2097-collab.github.io/isuruvfx-site/sitemap.xml

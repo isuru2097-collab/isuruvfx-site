@@ -799,12 +799,20 @@ body[data-page=vfx] #gallery>h2,body[data-page=vfx] #gallery>.sub{display:none}
 @media(max-width:620px){.vgrid{columns:2;column-gap:8px}.vcard{margin-bottom:8px}}
 
 /* ---------- Graphics (home mosaic + graphics page) ---------- */
-#grxBox.under-work{margin-top:22px}
+#grxBox.under-work{margin-top:0}
+.awm-duo{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:22px}
+.awm-duo .awm-grid{grid-template-columns:repeat(2,1fr);aspect-ratio:4/3}
+h3.awm-duo .awm-t,.awm-duo h3.awm-t{font-size:clamp(22px,3.6vw,38px)}
+.awm-duo .awm-ov{padding:16px;gap:5px}
+.awm-duo .awm-k{font-size:10px}
+.awm-duo .awm-c{font-size:12px}
+.awm-duo .awm-b{margin-top:8px}
+@media(max-width:820px){.awm-duo{grid-template-columns:1fr;gap:18px}}
 body[data-page=graphics] #hero,body[data-page=graphics] #work,body[data-page=graphics] #services,body[data-page=graphics] #characters,body[data-page=graphics] #about,body[data-page=graphics] #experience,body[data-page=graphics] #education,body[data-page=graphics] .mqwrap,body[data-page=graphics] .hire,body[data-page=graphics] #worked{display:none!important}
 body[data-page=graphics] #gallery>h2,body[data-page=graphics] #gallery>.sub{display:none}
 
 /* ---------- Photography (home mosaic + photography page) ---------- */
-#photoBox.under-work{margin-top:22px}
+#photoBox.under-work{margin-top:0}
 body[data-page=photography] #hero,body[data-page=photography] #work,body[data-page=photography] #services,body[data-page=photography] #characters,body[data-page=photography] #about,body[data-page=photography] #experience,body[data-page=photography] #education,body[data-page=photography] .mqwrap,body[data-page=photography] .hire,body[data-page=photography] #worked{display:none!important}
 body[data-page=photography] #gallery>h2,body[data-page=photography] #gallery>.sub{display:none}
 
@@ -824,5 +832,5 @@ body[data-page=photography] #gallery>h2,body[data-page=photography] #gallery>.su
 
 .phnote{display:inline-block;align-self:center;max-width:640px;margin:18px auto 0;padding:9px 18px;border-radius:30px;background:rgba(20,19,18,.55);border:1px solid rgba(239,217,193,.16);color:#d9cbb9;font-size:.92rem;font-style:italic;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-shadow:none!important}
 
-.awm-t .awm-ai{font-family:Inter,sans-serif;font-weight:700;letter-spacing:.02em}
-.phead h1 .ai-sans{font-family:Inter,sans-serif;font-weight:700;letter-spacing:.02em}
+.awm-t .awm-ai{letter-spacing:.09em;font-style:normal}
+.phead h1 .ai-sans{letter-spacing:.09em;font-style:normal}

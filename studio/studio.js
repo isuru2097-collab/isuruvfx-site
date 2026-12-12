@@ -132,6 +132,14 @@ function parseVideoLink(u){u=String(u||"").trim();var m=/(?:youtu\.be\/|youtube\
 function itemThumb(x){if(!x.embed)return thumbEl(x.src);var m=el("div","mi");if(x.thumb){var im=el("img");im.src=x.thumb;m.appendChild(im)}else{m.style.cssText="display:flex;align-items:center;justify-content:center;background:#1ab7ea22";m.appendChild(el("b",null,"Vimeo"))}m.appendChild(el("span","vt","▶ "+(x.embed.split(":")[0]==="youtube"?"YouTube":"Vimeo")));return m}
 function thumbEl(src,cls){var m=el("div","mi"+(cls?" "+cls:""));if(isVid(src)){var v=el("video");v.src=mediaUrl(src);v.muted=true;v.preload="metadata";v.onmouseenter=function(){v.play().catch(function(){})};v.onmouseleave=function(){v.pause()};m.appendChild(v);m.appendChild(el("span","vt","▶ video"))}else{var im=el("img");im.src=mediaUrl(src);im.loading="lazy";m.appendChild(im)}return m}
 function ctls(arr,i,onDel){var c=el("div","ctl");[["←",function(){move(arr,i,-1)}],["→",function(){move(arr,i,1)}],["✕",null]].forEach(function(o){var b=el("button","ib",o[0]);b.onclick=function(e){e.stopPropagation();if(o[1])return o[1]();confirmBtn(b,onDel)};c.appendChild(b)});return c}
+function ctlsIn(arr,i,vis,onDel){var c=el("div","ctl");var vi=vis.indexOf(i);function swapVis(d){var tv=vi+d;if(tv<0||tv>=vis.length)return;var j=vis[tv];var t=arr[i];arr[i]=arr[j];arr[j]=t;changed();render()}[["←",function(){swapVis(-1)}],["→",function(){swapVis(1)}],["✕",null]].forEach(function(o){var b=el("button","ib",o[0]);b.onclick=function(e){e.stopPropagation();if(o[1])return o[1]();confirmBtn(b,onDel)};c.appendChild(b)});return c}
+if(typeof DRAGMI==="undefined")window.DRAGMI={item:null,arr:null};
+function dragMI(t,x,i,arr){t.draggable=true;
+ t.ondragstart=function(e){DRAGMI.item=x;DRAGMI.arr=arr;t.classList.add("drag");try{e.dataTransfer.setData("text/plain","mi")}catch(_){}};
+ t.ondragend=function(){t.classList.remove("drag")};
+ t.ondragover=function(e){if(DRAGMI.arr===arr&&DRAGMI.item!==x){e.preventDefault();t.classList.add("over")}};
+ t.ondragleave=function(){t.classList.remove("over")};
+ t.ondrop=function(e){e.preventDefault();t.classList.remove("over");var d=DRAGMI.item;DRAGMI.item=null;if(!d||d===x||DRAGMI.arr!==arr)return;var fi=arr.indexOf(d);if(fi<0)return;arr.splice(fi,1);var ni=arr.indexOf(x);arr.splice(ni+(fi<i?1:0),0,d);changed();render()}}
 
 /* ================= pages ================= */
 var R={};
@@ -243,8 +251,9 @@ function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.alb
    p.appendChild(el("div","si","↔ Album piliwela: card eka drag karala thawa card ekak udata danna, nathnam ← → / number eka wenas karanna. Website eketh me piliwelama penawa."));p.appendChild(fg);
    p.appendChild(el("h4","alnone",arr.filter(function(x){return !x.album}).length?"Album naththa images":""))}
   var g=el("div","mg"),shown=0;
-  arr.forEach(function(x,i){if(vw==="__none"&&x.album)return;if(vw!=="__all"&&vw!=="__none"&&x.album!==vw)return;shown++;
-    var t=thumbEl(x.src);var ck=el("button","alck"+(PK.indexOf(x.src)>=0?" on":""),PK.indexOf(x.src)>=0?"✓":"");ck.title="Select";ck.onclick=function(e){e.stopPropagation();var k=PK.indexOf(x.src);if(k<0)PK.push(x.src);else PK.splice(k,1);render()};t.appendChild(ck);if(PK.indexOf(x.src)>=0)t.classList.add("picked");if(x.album){t.appendChild(el("span","altag","📁 "+x.album))}t.appendChild(ctls(arr,i,function(){arr.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);
+  var vis=[];arr.forEach(function(x,i){if(vw==="__none"&&x.album)return;if(vw!=="__all"&&vw!=="__none"&&x.album!==vw)return;vis.push(i)});
+  arr.forEach(function(x,i){if(vis.indexOf(i)<0)return;shown++;
+    var t=thumbEl(x.src);var ck=el("button","alck"+(PK.indexOf(x.src)>=0?" on":""),PK.indexOf(x.src)>=0?"✓":"");ck.title="Select";ck.onclick=function(e){e.stopPropagation();var k=PK.indexOf(x.src);if(k<0)PK.push(x.src);else PK.splice(k,1);render()};t.appendChild(ck);if(PK.indexOf(x.src)>=0)t.classList.add("picked");if(x.album){t.appendChild(el("span","altag","📁 "+x.album))}dragMI(t,x,i,arr);t.appendChild(ctlsIn(arr,i,vis,function(){arr.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (optional)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);
     var s=el("select","alsel");[["","— No album —"]].concat(AL.map(function(a){return [a,"📁 "+a]})).forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];if((x.album||"")===o[0])op.selected=true;s.appendChild(op)});s.onchange=function(){if(s.value)x.album=s.value;else delete x.album;changed();render()};u.appendChild(s);
     t.appendChild(u);g.appendChild(t)});
   if(!shown&&vw===sel)g.appendChild(el("div","empty","Me album eke images naha. Uda box ekata drag karanna, nathnam 'All' eke image ekaka album eka select karanna."));
@@ -252,7 +261,7 @@ function albumEditor(P,key,title,info,prefix,maxW){var arr=D[key];D.albums=D.alb
 R.vfx=function(P){var p=panel("💥 VFX Work","VFX videos (MP4). Home eke 'VFX Work' box eka saha vfx.html page eka. Video ekak damma gaman home eke box eka penawa. 16:9 saha 9:16 dekama hari.");
   p.appendChild(dropZone("VFX videos (MP4)",function(fs){runUploads(fs,async function(f){D.vfx.push({src:await addMedia(f,"vfx",1920),title:""})},"Adding VFX videos")},"video/*"));
   var g=el("div","mg");if(!D.vfx.length)g.appendChild(el("div","empty","VFX videos naha. Uda box ekata drag karanna."));
-  D.vfx.forEach(function(x,i){var t=thumbEl(x.src);t.appendChild(ctls(D.vfx,i,function(){D.vfx.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (eg: Fire VFX breakdown)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+  D.vfx.forEach(function(x,i){var t=thumbEl(x.src);dragMI(t,x,i,D.vfx);t.appendChild(ctls(D.vfx,i,function(){D.vfx.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (eg: Fire VFX breakdown)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
 R.photos=function(P){albumEditor(P,"photos","📷 Photography","Oyage photography. Album hadala shoot eken shoot ekata danna puluwan (eg: Wedding, Portraits, Events).","photo",2400)};
 R.graphics=function(P){albumEditor(P,"graphics","🖌 Graphics","Posters, cut-outs, key visuals. PNG cut-outs transparent widiyatama thiyenawa. Album hadala set eken set ekata danna puluwan.","grx",2400)};
 R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
