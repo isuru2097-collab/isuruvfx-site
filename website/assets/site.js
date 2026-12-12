@@ -361,7 +361,7 @@ if(set.protect!==false){
   var a=document.createElement("a");a.className="awm";a.href=o.href;a.setAttribute("aria-label",o.btn);
   var grid=document.createElement("div");grid.className="awm-grid n"+N;a.appendChild(grid);
   var ov=document.createElement("div");ov.className="awm-ov";
-  ov.innerHTML='<span class="awm-k">'+esc(o.kicker)+'</span><h3 class="awm-t">'+esc(o.title)+'</h3><span class="awm-c">'+esc(o.sub)+'</span><span class="btn awm-b">'+esc(o.btn)+'</span>';
+  ov.innerHTML='<span class="awm-k">'+esc(o.kicker)+'</span><h3 class="awm-t">'+esc(o.title).replace(/^AI /,'<span class="awm-ai">AI</span> ')+'</h3><span class="awm-c">'+esc(o.sub)+'</span><span class="btn awm-b">'+esc(o.btn)+'</span>';
   a.appendChild(ov);box.appendChild(a);
   var tiles=[],shown=[],next=0,vis=false;
   function layer(p){var e;

@@ -1646,6 +1646,26 @@ window.SITE = {
    "src": "media/gal-20261212-011607-k54g.jpg",
    "title": "",
    "album": "Aurudu"
+  },
+  {
+   "src": "media/gal-20261212-101741-mjp2.webp",
+   "title": "",
+   "album": "Kids"
+  },
+  {
+   "src": "media/gal-20261212-101742-l1bw.webp",
+   "title": "",
+   "album": "Kids"
+  },
+  {
+   "src": "media/gal-20261212-101742-ieqc.webp",
+   "title": "",
+   "album": "Kids"
+  },
+  {
+   "src": "media/gal-20261212-101742-n45v.webp",
+   "title": "",
+   "album": "Kids"
   }
  ],
  "about": {

@@ -823,3 +823,6 @@ body[data-page=photography] #gallery>h2,body[data-page=photography] #gallery>.su
 .alcv .alsl img.on{opacity:1;transform:scale(1)}
 
 .phnote{display:inline-block;align-self:center;max-width:640px;margin:18px auto 0;padding:9px 18px;border-radius:30px;background:rgba(20,19,18,.55);border:1px solid rgba(239,217,193,.16);color:#d9cbb9;font-size:.92rem;font-style:italic;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);text-shadow:none!important}
+
+.awm-t .awm-ai{font-family:Inter,sans-serif;font-weight:700;letter-spacing:.02em}
+.phead h1 .ai-sans{font-family:Inter,sans-serif;font-weight:700;letter-spacing:.02em}
