@@ -65,6 +65,40 @@ window.SITE = {
  ],
  "projects": [
   {
+   "id": "p1797162471951",
+   "name": "Softness Heavy Flow",
+   "date": "2026-12-13",
+   "desc": "🌧️ A storm outside. Softness within. ✨\n\n\"Softness Heavy Flow\" – a cinematic TV commercial concept, brought to life with AI + VFX.\n\nFrom the first flash of lightning to the last note on the piano, every frame was crafted to feel soft, calm and confident. 🤍\n\n🎬 AI Video | VFX | Sound Design\n👤 Created by Isuru Sampath – Isuru VFX\n\"Create worlds that never existed\"",
+   "thumb": "media/thumb-20261213-171845-6l9e.webp",
+   "items": [
+    {
+     "src": "media/proj-20261213-171958-poa4.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261213-171958-p4b2.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261213-171958-jyve.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261213-171958-ui9t.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261213-171958-rc2z.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261213-171959-fxwk.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials"
+  },
+  {
    "id": "p1796567030883",
    "name": "Choco Heart — Taste the Love",
    "date": "2026-12-10",
@@ -2877,7 +2911,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-12",
+ "updated": "2026-12-13",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
