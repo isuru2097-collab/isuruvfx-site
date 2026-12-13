@@ -3003,7 +3003,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-13",
+ "updated": "2026-12-14",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
@@ -3011,33 +3011,33 @@ window.SITE = {
  "tharukaInfo": {
   "enabled": true,
   "name": "Tharuka Premasiri",
-  "title": "Web & UI/UX Designer",
-  "bio": "",
-  "gmail": "",
-  "contact": "",
+  "title": "Web Developer & UI/UX Designer",
+  "bio": "I'm a web developer and UI designer from Colombo with a BSc (Hons) in Software Engineering and over 2.5 years of professional experience, including my internship, building websites and web applications.\n\nI work with React, Node.js, PHP and WordPress, from clean responsive interfaces to online payments, booking flows and AI-powered features. I received the McLarens Group Best Value Generation Award in 2025.",
+  "gmail": "tharukaapremasiri@gmail.com",
+  "contact": "+94 71 182 4075",
   "behance": "",
   "packages": [
    {
     "name": "Olu",
     "price": "",
-    "desc": "",
+    "desc": "A simple, mobile-friendly website to get your business online: your story, services and contact details in one clean design.",
     "icon": "media/pkg-20261212-204257-9cyl.webp"
    },
    {
     "name": "Manel",
     "price": "",
-    "desc": "",
+    "desc": "A multi-page business website with enquiry or booking forms, built on WordPress so your content is easy to update.",
     "icon": "media/pkg-20261212-204301-kpdd.webp"
    },
    {
     "name": "Lotus",
     "price": "",
-    "desc": "",
+    "desc": "An online store or booking system with secure card payments (Stripe or PayHere) and an admin dashboard.",
     "icon": "media/pkg-20261212-204305-cwit.webp"
    }
   ]
  },
- "tharukaMascot": "media/side-20261212-204610-gwzp.jpeg",
+ "tharukaMascot": "media/side-20261214-002014-cb0x.webp",
  "showreel": {},
  "services": [
   {

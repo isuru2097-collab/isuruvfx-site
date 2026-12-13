@@ -156,20 +156,20 @@ function pCard(p,big){var c=el("article","pcard"+(big?" big":""));c.tabIndex=0;v
  c.onclick=function(){openPV(p)};c.onkeydown=function(e){if(e.key==="Enter")openPV(p)};return c}
 (function(){var g=$("#projGrid"),tabs=$("#ptabs"),feat=$("#feat"),more=$("#morew");if(!projs.length){g.appendChild(el("div","empty","Projects coming soon."));tabs.style.display=more.style.display="none";return}
  var used=CATS.filter(function(c){return projs.some(function(p){return p.category===c})});if(projs.some(function(p){return !p.category||CATS.indexOf(p.category)<0}))used.push("Other");
- var featured=PAGE==="home"?projs.slice().sort(function(){return Math.random()-.5}).slice(0,3):[];
+ var NF=matchMedia("(max-width:620px)").matches&&projs.length>=4?4:3,featured=PAGE==="home"?projs.slice().sort(function(){return Math.random()-.5}).slice(0,NF):[];
  var cur="All";
  function inCat(p,c){return c==="All"||(c==="Other"?(!p.category||CATS.indexOf(p.category)<0):p.category===c)}
  function draw(){g.innerHTML="";feat.innerHTML="";var all=cur==="All",list=projs.filter(function(p){return inCat(p,cur)});
-  if(all&&featured.length>=2){feat.className="feat n"+featured.length;featured.forEach(function(p,n){feat.appendChild(pCard(p,n===0))});list=list.filter(function(p){return featured.indexOf(p)<0});more.style.display=list.length?"":"none"}else more.style.display="none";
+  if(all&&featured.length>=2){feat.className="feat n"+featured.length;featured.forEach(function(p,n){feat.appendChild(pCard(p,n===0&&NF===3))});list=list.filter(function(p){return featured.indexOf(p)<0});more.style.display=list.length?"":"none"}else more.style.display="none";
   if(PAGE==="home"){list=[];more.style.display="none";g.style.display="none"}
   list.forEach(function(p){g.appendChild(pCard(p))});
   var oldA=document.getElementById("allwork");if(oldA)oldA.remove();if(PAGE==="home"){var aw=el("div","allwork");aw.id="allwork";aw._projs=projs;var a=el("a","btn","View all "+projs.length+" projects →");a.href="work.html";aw.appendChild(a);g.parentNode.insertBefore(aw,g.nextSibling);if(window.ivAllWork)window.ivAllWork(aw)}[].forEach.call(tabs.children,function(b){b.classList.toggle("on",b.dataset.c===cur);b.setAttribute("aria-selected",b.dataset.c===cur)})}
  if(used.length>1&&PAGE!=="home"){["All"].concat(used).forEach(function(c){var b=el("button","ptab");b.type="button";b.dataset.c=c;b.setAttribute("role","tab");b.appendChild(document.createTextNode(c));b.appendChild(el("small",null,String(projs.filter(function(p){return inCat(p,c)}).length)));b.onclick=function(){cur=c;g.classList.add("fade");setTimeout(function(){draw();g.classList.remove("fade")},160)};tabs.appendChild(b)})}else tabs.style.display="none";
  draw();
  /* home: featured cards swap to random projects one by one */
- if(PAGE==="home"&&projs.length>3&&featured.length===3){var fSlot=0;setInterval(function(){if(document.hidden)return;var r=feat.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
-  var pool=projs.filter(function(p){return featured.indexOf(p)<0});if(!pool.length)return;var np=pool[Math.floor(Math.random()*pool.length)],i=fSlot;fSlot=(fSlot+1)%3;
-  var old=feat.children[i];if(!old)return;old.classList.add("fswap-out");setTimeout(function(){var nc=pCard(np,i===0);nc.classList.add("fswap-in");feat.replaceChild(nc,old);featured[i]=np;requestAnimationFrame(function(){requestAnimationFrame(function(){nc.classList.remove("fswap-in")})})},650)},6000)}
+ if(PAGE==="home"&&projs.length>NF&&featured.length===NF){var fSlot=0;setInterval(function(){if(document.hidden)return;var r=feat.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;
+  var pool=projs.filter(function(p){return featured.indexOf(p)<0});if(!pool.length)return;var np=pool[Math.floor(Math.random()*pool.length)],i=fSlot;fSlot=(fSlot+1)%NF;
+  var old=feat.children[i];if(!old)return;old.classList.add("fswap-out");setTimeout(function(){var nc=pCard(np,i===0&&NF===3);nc.classList.add("fswap-in");feat.replaceChild(nc,old);featured[i]=np;requestAnimationFrame(function(){requestAnimationFrame(function(){nc.classList.remove("fswap-in")})})},650)},6000)}
  /* showreel: own reel (video / YouTube) or auto reel from featured project videos */
  var R=$("#reel"),SR=S.showreel||{};if(PAGE!=="home"){SR={};featured=[]}
  if(PAGE==="home")
