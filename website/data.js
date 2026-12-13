@@ -293,6 +293,105 @@ window.SITE = {
    "tools": "Veo 3"
   },
   {
+   "id": "p1796553044659",
+   "name": "AI-Generated Milk Commercial",
+   "date": "2026-07-20",
+   "desc": "What can we create with AI? This fully AI-generated milk commercial is a creative experiment made with the free version of Google Veo 3, without relying on premium AI platforms.\n\nMy experience: for small creative projects and visual experiments, Veo 3 is a useful tool. For professional commercial work, however, consistency, visual quality and fine control can be challenging, so I wouldn't rely on the free version alone for every professional project.\n\nFor me, AI is not just about generating visuals — it's about combining storytelling, creativity and imagination to bring an idea to life.\n\nStory, Visualisation, VFX & AI: Isuru Sampath\n\nExploring the possibilities of AI in advertising, one experiment at a time.",
+   "thumb": "media/thumb-20261206-160928-1s2l.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-160420-js8h.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-160600-jz9p.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-tpmx.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-272r.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-wxn5.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-7248.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-thm2.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-ofrc.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-j24w.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160602-lyzd.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160630-zk7e.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160630-skk0.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160720-bxc3.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "role": "Story, Visualisation, VFX & AI",
+   "tools": "Veo 3"
+  },
+  {
+   "id": "p1796567259524",
+   "name": "Iris Luxury Body Wash — AI Commercial",
+   "date": "2026-07-03",
+   "desc": "Experience the beauty of luxury with Iris Luxury Body Wash.\n\nInspired by the elegance of the iris flower, this cinematic concept brings together silky-smooth skin, a relaxing spa ritual and a long-lasting fragrance in a world of lavender and gold.\n\n• Deep hydration\n• Inspired by iris extract\n• Silky-smooth skin\n• Long-lasting fragrance\n\nA creative AI commercial experiment built with AI-powered visual storytelling, cinematic lighting and premium product-advertising aesthetics.",
+   "thumb": "media/thumb-20261206-195744-ir7g.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-195747-l313.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-195816-1idt.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-195816-jrvz.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-2a8z.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-uxyr.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-nsio.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "role": "AI & VFX Artist"
+  },
+  {
    "id": "p1796554420063",
    "name": "Little Ganesha",
    "date": "2026-09-12",
@@ -514,105 +613,6 @@ window.SITE = {
    ],
    "category": "Mythology & Devotional",
    "role": "AI Creator & VFX Artist"
-  },
-  {
-   "id": "p1796553044659",
-   "name": "AI-Generated Milk Commercial",
-   "date": "2026-07-20",
-   "desc": "What can we create with AI? This fully AI-generated milk commercial is a creative experiment made with the free version of Google Veo 3, without relying on premium AI platforms.\n\nMy experience: for small creative projects and visual experiments, Veo 3 is a useful tool. For professional commercial work, however, consistency, visual quality and fine control can be challenging, so I wouldn't rely on the free version alone for every professional project.\n\nFor me, AI is not just about generating visuals — it's about combining storytelling, creativity and imagination to bring an idea to life.\n\nStory, Visualisation, VFX & AI: Isuru Sampath\n\nExploring the possibilities of AI in advertising, one experiment at a time.",
-   "thumb": "media/thumb-20261206-160928-1s2l.jpg",
-   "items": [
-    {
-     "src": "media/proj-20261206-160420-js8h.mp4",
-     "kind": "Video"
-    },
-    {
-     "src": "media/proj-20261206-160600-jz9p.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-tpmx.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-272r.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-wxn5.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-7248.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-thm2.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-ofrc.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-j24w.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160602-lyzd.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160630-zk7e.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160630-skk0.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160720-bxc3.webp",
-     "kind": ""
-    }
-   ],
-   "category": "Commercials",
-   "role": "Story, Visualisation, VFX & AI",
-   "tools": "Veo 3"
-  },
-  {
-   "id": "p1796567259524",
-   "name": "Iris Luxury Body Wash — AI Commercial",
-   "date": "2026-07-03",
-   "desc": "Experience the beauty of luxury with Iris Luxury Body Wash.\n\nInspired by the elegance of the iris flower, this cinematic concept brings together silky-smooth skin, a relaxing spa ritual and a long-lasting fragrance in a world of lavender and gold.\n\n• Deep hydration\n• Inspired by iris extract\n• Silky-smooth skin\n• Long-lasting fragrance\n\nA creative AI commercial experiment built with AI-powered visual storytelling, cinematic lighting and premium product-advertising aesthetics.",
-   "thumb": "media/thumb-20261206-195744-ir7g.jpg",
-   "items": [
-    {
-     "src": "media/proj-20261206-195747-l313.mp4",
-     "kind": "Video"
-    },
-    {
-     "src": "media/proj-20261206-195816-1idt.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-195816-jrvz.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-200238-2a8z.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-200238-uxyr.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-200238-nsio.webp",
-     "kind": ""
-    }
-   ],
-   "category": "Commercials",
-   "role": "AI & VFX Artist"
   },
   {
    "id": "p1796568332869",
@@ -1928,7 +1928,8 @@ window.SITE = {
   "snowUntil": "2027-01-10",
   "watermark": false,
   "protect": true,
-  "fireworks": true
+  "fireworks": true,
+  "projectOrder": "manual"
  },
  "expSideImage": "media/side-20261206-144011-jjl8-trim.webp",
  "eduSideImage": "media/side-20261206-144728-trkr-trim.webp",
