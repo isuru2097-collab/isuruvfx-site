@@ -7,7 +7,27 @@ window.SITE = {
  },
  "covers": [
   {
+   "src": "media/cover-20261213-174723-yej1.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-174415-f4ne.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-174900-nhau.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-174448-tkic.webp",
+   "type": "image"
+  },
+  {
    "src": "media/cover-20261213-174334-7qj2.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-175317-25nh.webp",
    "type": "image"
   },
   {
@@ -15,11 +35,11 @@ window.SITE = {
    "type": "image"
   },
   {
-   "src": "media/cover-20261213-174351-xjhr.webp",
+   "src": "media/cover-20261213-175016-iyji.webp",
    "type": "image"
   },
   {
-   "src": "media/cover-20261213-174415-f4ne.webp",
+   "src": "media/cover-20261213-174351-xjhr.webp",
    "type": "image"
   },
   {
@@ -35,7 +55,7 @@ window.SITE = {
    "type": "image"
   },
   {
-   "src": "media/cover-20261213-174448-tkic.webp",
+   "src": "media/cover-20261213-180124-njnc.webp",
    "type": "image"
   },
   {
@@ -48,14 +68,6 @@ window.SITE = {
   },
   {
    "src": "media/cover-20261213-174710-o2mr.webp",
-   "type": "image"
-  },
-  {
-   "src": "media/cover-20261213-174723-yej1.webp",
-   "type": "image"
-  },
-  {
-   "src": "media/cover-20261213-174900-nhau.webp",
    "type": "image"
   },
   {
@@ -79,10 +91,6 @@ window.SITE = {
    "type": "image"
   },
   {
-   "src": "media/cover-20261213-175016-iyji.webp",
-   "type": "image"
-  },
-  {
    "src": "media/cover-20261213-175021-dot8.webp",
    "type": "image"
   },
@@ -103,15 +111,7 @@ window.SITE = {
    "type": "image"
   },
   {
-   "src": "media/cover-20261213-175317-25nh.webp",
-   "type": "image"
-  },
-  {
    "src": "media/cover-20261213-175323-llmz.webp",
-   "type": "image"
-  },
-  {
-   "src": "media/cover-20261213-175331-e7ec.gif",
    "type": "image"
   },
   {
@@ -119,7 +119,39 @@ window.SITE = {
    "type": "image"
   },
   {
+   "src": "media/cover-20261213-180120-db2o.webp",
+   "type": "image"
+  },
+  {
    "src": "media/cover-20261213-175416-nj2r.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-180155-jvyt.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-180200-wvwd.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-180217-kece.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-180238-gdkm.jpg",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-180253-gf4z.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-180312-e96d.jpg",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-180523-ptzv.webp",
    "type": "image"
   }
  ],
@@ -2205,17 +2237,17 @@ window.SITE = {
   ],
   "graphics": [],
   "photos": [
+   "Ashika mathasinghe ❤️",
    "Sandun and Kajal ❤️",
    "Piyumi Love ❤️",
    "Shanika ❤️ Namudu",
+   "Gayan ❤️ Sandesha",
    "Tiranya Weerasinghe ❤️",
-   "Ashika mathasinghe ❤️",
-   "Freedom Frames",
+   "Dinisha Nethmini Samaraweera ❤️",
    "Upeka t Ruberu ❤️",
    "Sanjeewani ❤",
-   "Gayan ❤️ Sandesha",
    "Gyan ❤️ Senani",
-   "Dinisha Nethmini Samaraweera ❤️",
+   "Freedom Frames",
    "Asha Fernando ❤️",
    "❤️"
   ],
@@ -2977,7 +3009,7 @@ window.SITE = {
  },
  "tharuka": [],
  "tharukaInfo": {
-  "enabled": false,
+  "enabled": true,
   "name": "Tharuka Premasiri",
   "title": "Web & UI/UX Designer",
   "bio": "",
@@ -3005,5 +3037,122 @@ window.SITE = {
    }
   ]
  },
- "tharukaMascot": "media/side-20261212-204610-gwzp.jpeg"
+ "tharukaMascot": "media/side-20261212-204610-gwzp.jpeg",
+ "showreel": {},
+ "services": [
+  {
+   "title": "AI Commercials & TVC",
+   "text": "Product films and TV commercials made with AI and VFX, from storyboard to final edit."
+  },
+  {
+   "title": "VFX & Compositing",
+   "text": "Seamless visual effects, compositing and clean-up for advertising, television and film."
+  },
+  {
+   "title": "Character Design",
+   "text": "Consistent AI characters with full turnaround sheets for series, brands and films."
+  },
+  {
+   "title": "Cinematic & Devotional Films",
+   "text": "Mythological and cultural stories brought to life with cinematic AI."
+  },
+  {
+   "title": "AI Training",
+   "text": "Hands-on AI filmmaking classes, taught fully in Sinhala.",
+   "link": "academy"
+  }
+ ],
+ "coverPos": {
+  "media/cover-20261213-174351-7grp.webp": {
+   "d": {
+    "x": 50,
+    "y": 11,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174448-tkic.webp": {
+   "m": {
+    "x": 74.6,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-175317-25nh.webp": {
+   "m": {
+    "x": 21.5,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174710-o2mr.webp": {
+   "m": {
+    "x": 40.1,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174351-xjhr.webp": {
+   "m": {
+    "x": 68.7,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-175016-iyji.webp": {
+   "m": {
+    "x": 47.9,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174415-keog.webp": {
+   "m": {
+    "x": 74.4,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-175314-eopw.webp": {
+   "m": {
+    "x": 0,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-175126-xd7o.webp": {
+   "m": {
+    "x": 53.3,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174447-14gx.webp": {
+   "m": {
+    "x": 83.3,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174448-xjjz.webp": {
+   "m": {
+    "x": 61.3,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174334-7qj2.webp": {
+   "m": {
+    "x": 34.5,
+    "y": 50,
+    "z": 1
+   }
+  },
+  "media/cover-20261213-174723-yej1.webp": {
+   "m": {
+    "x": 37.3,
+    "y": 50,
+    "z": 1
+   }
+  }
+ }
 };

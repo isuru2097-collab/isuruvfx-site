@@ -101,7 +101,7 @@ async function runUploads(files,fn,label){if(!files.length)return;var m=modal('<
   for(var i=0;i<files.length;i++){$("#upm").textContent=(i+1)+" / "+files.length+" — "+files[i].name+(files[i].size>15*1048576&&/^video/.test(files[i].type)?"  (video eka loku nisa tikak welawa yai)":"");$("#upp").style.width=(i/files.length*100)+"%";
     try{await fn(files[i])}catch(e){errs.push(e.message)}}
   closeModal();changed();render();toast(errs.length?("⚠ "+errs.join(" | ")):("✓ "+files.length+" file(s) added"),errs.length?7000:2600)}
-function modal(html){$("#mbox").innerHTML=html;$("#modal").classList.add("on");return $("#mbox")}
+function modal(html){$("#mbox").classList.remove("alignbox");$("#mbox").innerHTML=html;$("#modal").classList.add("on");return $("#mbox")}
 function closeModal(){$("#modal").classList.remove("on")}
 $("#modal").onclick=function(e){if(e.target.id==="modal"&&!$("#upm"))closeModal()};
 function move(arr,i,d){var j=i+d;if(j<0||j>=arr.length)return;var t=arr[i];arr[i]=arr[j];arr[j]=t;changed();render()}
@@ -156,7 +156,10 @@ R.dash=function(P){setTimeout(function(){if(page==="dash"&&VIS.data&&!VIS.data.e
 R.covers=function(P){var p=panel("Cover slideshow (Hero)","Images සහ කෙටි videos දෙකම දාන්න පුළුවන්. Video එක ඉවර වුනාම ඊළඟ එකට යනවා. Video 15MB ට අඩු නම් හොඳයි (MP4).");
   p.appendChild(dropZone("Cover images / short videos (MP4)",function(fs){runUploads(fs,async function(f){var src=await addMedia(f,"cover",2400);D.covers.push({src:src,type:isVid(src)?"video":"image"})},"Adding covers")},"image/*,video/mp4,video/webm"));
   var g=el("div","mg");if(!D.covers.length)g.appendChild(el("div","empty","Cover ekak naha. Images hari videos add karanna."));
-  D.covers.forEach(function(c,i){var t=thumbEl(c.src);t.appendChild(el("span","num",String(i+1)));t.appendChild(ctls(D.covers,i,function(){D.covers.splice(i,1);changed();render();cleanup(c.src)}));g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
+  p.appendChild(el("div","si","↔ පිළිවෙල: image එකක් අල්ලලා ඇදලා ඕන තැනට දාන්න. ✥ Align: image එකක් උඩ click කරලා Computer / Phone දෙකට පේන තැන හදන්න."));
+  D.covers.forEach(function(c,i){var t=thumbEl(c.src);t.appendChild(el("span","num",String(i+1)));
+   var pos=(D.coverPos||{})[c.src];if(pos&&pos.d)t.firstChild.style.objectPosition=pos.d.x+"% "+pos.d.y+"%";
+   var al=el("button","alignb"+(pos?" on":""),pos?"✥ Aligned ✓":"✥ Align");al.onclick=function(e){e.stopPropagation();coverAlign(i)};t.appendChild(al);dragMI(t,c,i,D.covers);t.onclick=function(){coverAlign(i)};t.appendChild(ctls(D.covers,i,function(){D.covers.splice(i,1);changed();render();cleanup(c.src)}));g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
 
 R.strip=function(P){var p=panel("Hero image row (yata kotu row eka)","Hero එක යට digatama move වෙන කොටු row එකට ඔයා generate කරපු images. මෙතන දාන images විතරයි ඒ row එකේ පේන්නේ. 16:9 images හොඳයි.");
   p.appendChild(dropZone("Hero row images",function(fs){runUploads(fs,async function(f){D.strip.push(await addMedia(f,"strip",1600))},"Adding to hero row")},"image/*"));
@@ -985,6 +988,42 @@ addEventListener("message",function(ev){var m=ev.data||{};if(!m.type||String(m.t
  if(m.type==="ivLayoutMissing"){var s2=$("#layMsg");if(s2)s2.textContent="⚠ Me image eka thama site eke naha (upload karala naha)."}
  if(m.type==="ivLayoutSet"&&m.slot){D.layout=D.layout||{};D.layout[m.slot]={x:+m.v.x||0,y:+m.v.y||0,s:+m.v.s||1};changed();laySync()}});
 function laySync(){var v=(D.layout||{})[LAY.slot]||{x:0,y:0,s:1};[["x",v.x],["y",v.y],["s",Math.round((v.s||1)*100)]].forEach(function(o){var r=$("#lay_"+o[0]),n=$("#layv_"+o[0]);if(r)r.value=o[1];if(n)n.textContent=o[0]==="s"?o[1]+"%":o[1]+"%"})}
+/* drag a cover image/video to choose what shows in the hero slideshow. Saved as D.coverPos[src]={d:{x,y,z},m:{x,y,z}} */
+var ALIGN_DEV="d",ALIGN_PREV=null;
+function coverAlign(i){var c=D.covers[i];if(!c)return;var dev=ALIGN_DEV,vid=c.type==="video"||isVid(c.src);
+  var ratio=dev==="m"?0.52:Math.max(1.4,Math.min(2.4,(screen.width||1920)/((screen.height||1080)*0.84)));
+  var box=modal('<div class="alhead"><b>✥ Cover '+(i+1)+' / '+D.covers.length+'</b><span class="alsp"></span></div><div class="alframe'+(dev==="m"?" mob":"")+'"></div><div class="alzoom"><span>🔍 Zoom</span><input type="range" min="100" max="250" step="1"><b></b></div><p class="si alhint">Mouse එකෙන් image එක අල්ලලා ඇදලා තියන්න. Scroll කළාම zoom වෙනවා. පැත්තට හෝ උඩ පහළ යන්නේ නැත්නම් ටිකක් zoom කරන්න.</p><div class="row alfoot"></div>');
+  box.classList.add("alignbox");
+  var fr=box.querySelector(".alframe");fr.style.aspectRatio=String(ratio);fr.style.width="min(100%, calc(62vh * "+ratio+"))";
+  var m=document.createElement(vid?"video":"img");if(vid){m.muted=true;m.loop=true;m.autoplay=true;m.playsInline=true}m.draggable=false;m.src=mediaUrl(c.src);fr.appendChild(m);
+  var guide=el("div","alguide","Website text / buttons");fr.appendChild(guide);
+  var z=box.querySelector("input"),zl=box.querySelector(".alzoom b");
+  function get(){var a=(D.coverPos||{})[c.src];var p=(a&&a[dev])||{};return {x:p.x==null?50:p.x,y:p.y==null?50:p.y,z:p.z||1}}
+  var v=get();
+  function paint(){var at=v.x+"% "+v.y+"%";m.style.objectPosition=at;m.style.transformOrigin=at;m.style.transform="scale("+v.z+")";z.value=Math.round(v.z*100);zl.textContent=z.value+"%"}
+  function keep(){D.coverPos=D.coverPos||{};var a=D.coverPos[c.src]=D.coverPos[c.src]||{};if(v.x===50&&v.y===50&&v.z===1)delete a[dev];else a[dev]={x:v.x,y:v.y,z:v.z};if(!a.d&&!a.m)delete D.coverPos[c.src];changed()}
+  function clamp(n){return Math.round(Math.max(0,Math.min(100,n))*10)/10}
+  function zoom(n){v.z=Math.round(Math.max(1,Math.min(2.5,n))*100)/100;paint()}
+  paint();
+  var drag=null;
+  fr.onpointerdown=function(e){e.preventDefault();fr.setPointerCapture(e.pointerId);drag={px:e.clientX,py:e.clientY,x:v.x,y:v.y}};
+  fr.onpointermove=function(e){if(!drag)return;var W=fr.clientWidth,H=fr.clientHeight,iw=m.naturalWidth||m.videoWidth,ih=m.naturalHeight||m.videoHeight;if(!iw||!ih)return;
+    var s=Math.max(W/iw,H/ih),ox=iw*s*v.z-W,oy=ih*s*v.z-H;
+    if(ox>1)v.x=clamp(drag.x-(e.clientX-drag.px)/ox*100);if(oy>1)v.y=clamp(drag.y-(e.clientY-drag.py)/oy*100);paint()};
+  fr.onpointerup=fr.onpointercancel=function(){if(drag&&(v.x!==drag.x||v.y!==drag.y))keep();drag=null};
+  fr.onwheel=function(e){e.preventDefault();zoom(v.z+(e.deltaY<0?0.05:-0.05));keep()};
+  z.oninput=function(){zoom(z.value/100)};z.onchange=keep;
+  function done(){$("#modal").onclick=ALIGN_PREV;ALIGN_PREV=null;closeModal();box.classList.remove("alignbox");render()}
+  function btn(label,cls,fn,where){var b=el("button","b sm "+cls,label);b.onclick=fn;where.appendChild(b);return b}
+  var sp=box.querySelector(".alsp");
+  [["d","🖥 Computer"],["m","📱 Phone"]].forEach(function(o){btn(o[1],dev===o[0]?"":"ghost",function(){ALIGN_DEV=o[0];coverAlign(i)},sp)});
+  var ft=box.querySelector(".alfoot");
+  btn("← Previous","ghost",function(){coverAlign((i-1+D.covers.length)%D.covers.length)},ft);
+  btn("Next →","ghost",function(){coverAlign((i+1)%D.covers.length)},ft);
+  btn("↺ Reset","ghost",function(){v={x:50,y:50,z:1};paint();keep()},ft);
+  btn("✓ Done","",done,ft);
+  ALIGN_PREV=ALIGN_PREV||$("#modal").onclick;$("#modal").onclick=function(e){if(e.target.id==="modal"&&!$("#upm"))done()}}
+
 R.layout=function(P){if(!D.layout)D.layout={};
  var p=panel("🎯 Position & Scale","Characters / PNG images dan thiyena thanin move karanna, loku podi karanna. Computer view eke witharai (phone view eka auto hadenawa).");
  p.appendChild(el("p","hint","1) Yata image ekak thoranna  2) Dakunu paththe live preview eke ehi image eka ⟶ drag karala thiyanna ona thanata gena yanna, mouse wheel eken loku / podi karanna  3) Save auto wenawa, ita passe 🌐 Update website."));

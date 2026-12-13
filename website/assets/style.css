@@ -852,3 +852,6 @@ body[data-page=photography] #gallery>h2,body[data-page=photography] #gallery>.su
 .tpkc .price{color:#9FD8FF;font-weight:700;font-size:1.1rem;margin-bottom:10px}
 .tpkc p{color:var(--mu);font-size:14px;line-height:1.6}
 @media(max-width:760px){.tpro{grid-template-columns:1fr;text-align:center}.tpro-img{margin:0 auto}.tpro-links{justify-content:center}}
+/* cover slideshow alignment */
+.sl{overflow:hidden}
+.slm{position:absolute;inset:0;background-size:cover;background-position:center}

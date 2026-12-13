@@ -274,3 +274,17 @@ body[data-pg=master] #live,body[data-pg=master] #lvShow{display:none!important}
 .alford .ib:disabled{opacity:.3;cursor:default}
 .alfold.drag{opacity:.4}.alfold.over{border-color:#c9743f;box-shadow:0 0 0 2px #c9743f}
 .mi.drag{opacity:.4}.mi.over{outline:2px solid #c9743f;outline-offset:-2px}.mi{cursor:grab}
+/* cover slideshow alignment */
+.mi .alignb{position:absolute;left:6px;bottom:6px;border:0;border-radius:99px;background:rgba(0,0,0,.72);color:#fff;font:inherit;font-size:11px;padding:3px 10px;cursor:pointer}
+.mi .alignb.on{background:#c9743f}
+.mi:has(.vt) .alignb{left:auto;right:6px}
+#mbox.alignbox{width:min(1100px,94vw);max-width:94vw;max-height:94vh;overflow:auto}
+.alhead,.alzoom{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.alsp{margin-left:auto;display:flex;gap:6px}
+.alframe{position:relative;margin:0 auto 10px;overflow:hidden;border-radius:10px;background:#000;cursor:grab;touch-action:none;user-select:none}
+.alframe:active{cursor:grabbing}
+.alframe img,.alframe video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none}
+.alguide{position:absolute;left:3%;bottom:4%;width:36%;height:44%;border:1px dashed rgba(255,255,255,.55);border-radius:8px;color:rgba(255,255,255,.75);font-size:11px;padding:6px;pointer-events:none}
+.alframe.mob .alguide{width:94%;height:38%}
+.alzoom input{flex:1}
+.alfoot{justify-content:flex-end;flex-wrap:wrap;gap:8px}
