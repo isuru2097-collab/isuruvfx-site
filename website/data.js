@@ -3,7 +3,7 @@ window.SITE = {
   "logo": "media/logo-a034033cdb.png",
   "tagline": "Create worlds that never existed",
   "heroTitle": "Create *overthinking* ideas.",
-  "heroText": "Animator & VFX artist with over 12 years in advertising, television and film. Building mythological and cultural stories with VFX, 3D and AI."
+  "heroText": "Animator & VFX artist with over 12 years of experience in advertising, television and film. Building mythological and cultural stories with VFX, 3D and AI."
  },
  "covers": [
   {
@@ -194,7 +194,7 @@ window.SITE = {
    "id": "p1796567030883",
    "name": "Choco Heart — Taste the Love",
    "date": "2026-12-10",
-   "desc": "An AI-realistic TV commercial for Choco Heart chocolate, blending the creative power of artificial intelligence with visual effects to bring a rich, indulgent product story to the screen.\n\nCreative Direction, AI Art, VFX & Editing: Isuru Sampath\n\nThis video was created as a sample project for creative and demonstration purposes.",
+   "desc": "A realistic AI TV commercial for Choco Heart chocolate, blending the creative power of artificial intelligence with visual effects to bring a rich, indulgent product story to the screen.\n\nCreative Direction, AI Art, VFX & Editing: Isuru Sampath\n\nThis video was created as a sample project for creative and demonstration purposes.",
    "thumb": "media/thumb-20261206-195520-49i6.webp",
    "items": [
     {
@@ -1924,10 +1924,11 @@ window.SITE = {
   }
  },
  "settings": {
-  "snow": true,
+  "snow": false,
   "snowUntil": "2027-01-10",
   "watermark": false,
-  "protect": true
+  "protect": true,
+  "fireworks": true
  },
  "expSideImage": "media/side-20261206-144011-jjl8-trim.webp",
  "eduSideImage": "media/side-20261206-144728-trkr-trim.webp",
@@ -3041,7 +3042,7 @@ window.SITE = {
  "showreel": {},
  "services": [
   {
-   "title": "AI Commercials & TVC",
+   "title": "AI Commercials & TVCs",
    "text": "Product films and TV commercials made with AI and VFX, from storyboard to final edit."
   },
   {

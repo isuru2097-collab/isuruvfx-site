@@ -288,3 +288,6 @@ body[data-pg=master] #live,body[data-pg=master] #lvShow{display:none!important}
 .alframe.mob .alguide{width:94%;height:38%}
 .alzoom input{flex:1}
 .alfoot{justify-content:flex-end;flex-wrap:wrap;gap:8px}
+
+/* project order: number badge + drag */
+.pc{position:relative;cursor:grab}.pc .pnum{position:absolute;top:8px;left:8px;min-width:30px;height:30px;padding:0 8px;box-sizing:border-box;border-radius:99px;background:rgba(0,0,0,.75);color:#fff;border:1px solid rgba(255,255,255,.3);font:600 14px/28px system-ui;text-align:center}.pc.drag{opacity:.4}.pc.over{border-color:#c9743f;box-shadow:0 0 0 2px #c9743f}

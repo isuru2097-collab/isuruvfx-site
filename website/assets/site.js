@@ -142,7 +142,8 @@ document.addEventListener("keydown",function(e){if(!$("#lb").classList.contains(
 /* ---------- projects ---------- */
 function fmtDate(d){if(!d)return"";var m=/^(\d{4})-(\d{2})(?:-(\d{2}))?$/.exec(d);if(!m)return d;var M=["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1];return (m[3]?(+m[3])+" ":"")+M+" "+m[1]}
 function dateKey(d){var m=/^(\d{4})(?:-(\d{2}))?(?:-(\d{2}))?/.exec(d||"");return m?(m[1]+(m[2]||"00")+(m[3]||"00")):""}
-var projs=(S.projects||[]).filter(function(p){return !p.hidden}).map(function(p,i){return {p:p,i:i,k:dateKey(p.date)}}).sort(function(a,b){if(a.k!==b.k){if(!a.k)return 1;if(!b.k)return -1;return a.k<b.k?1:-1}return a.i-b.i}).map(function(x){return x.p});
+var manualOrder=(S.settings||{}).projectOrder==="manual";
+var projs=(S.projects||[]).filter(function(p){return !p.hidden}).map(function(p,i){return {p:p,i:i,k:dateKey(p.date)}}).sort(function(a,b){if(!manualOrder&&a.k!==b.k){if(!a.k)return 1;if(!b.k)return -1;return a.k<b.k?1:-1}return a.i-b.i}).map(function(x){return x.p});
 /* ---------- work: categories, showreel, featured, clean cards ---------- */
 var PAGE=(document.body.getAttribute("data-page")||"home");
 var CATS=(S.categories&&S.categories.length?S.categories:["Commercials","Mythology & Devotional","Beauty & Fashion","Short Films"]).slice();
@@ -340,6 +341,19 @@ if(set.protect!==false){
  if(!ss){hit("views");try{sessionStorage.setItem("ivs_s","1")}catch(e){}}
 }catch(e){}})();
 
+/* ---------- New Year fireworks (a few small bursts) + on/off button ---------- */
+(function(){var test=/[?&]fireworks/.test(location.search);
+ if(!test){if(set.fireworks===false)return;var now=new Date();if(now<new Date((set.fireworksFrom||"2026-12-31")+"T00:00:00")||now>new Date((set.fireworksUntil||"2027-01-07")+"T23:59:59"))return}
+ var c=el("canvas");c.className="fwcv";c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41";document.body.appendChild(c);
+ var x=c.getContext("2d"),W,H,P=[],on=!matchMedia("(prefers-reduced-motion:reduce)").matches,last=0,raf=0,COL=["#F69F20","#EB6D0B","#EFD9C1","#ff5a5a","#6FBAFF","#7ee0b0"];
+ function rs(){W=c.width=innerWidth;H=c.height=innerHeight}rs();addEventListener("resize",rs);
+ function burst(){var cx=W*(.12+Math.random()*.76),cy=H*(.1+Math.random()*.35),col=COL[Math.random()*COL.length|0],n=W<600?28:44;for(var i=0;i<n;i++){var a=i/n*6.283,v=(.6+Math.random()*.5)*(W<600?2.2:3.2);P.push({x:cx,y:cy,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:1,c:col})}}
+ function t(ts){raf=0;x.clearRect(0,0,W,H);if(!on){P=[];return}if(ts-last>1500){burst();last=ts}
+  for(var i=P.length-1;i>=0;i--){var p=P[i];p.x+=p.vx;p.y+=p.vy;p.vx*=.97;p.vy=p.vy*.97+.035;p.l-=.014;if(p.l<=0){P.splice(i,1);continue}x.globalAlpha=p.l;x.strokeStyle=p.c;x.lineWidth=2;x.beginPath();x.moveTo(p.x,p.y);x.lineTo(p.x-p.vx*3,p.y-p.vy*3);x.stroke()}
+  x.globalAlpha=1;raf=requestAnimationFrame(t)}
+ function go(){if(!raf)raf=requestAnimationFrame(t)}go();
+ var b=el("button","snowbtn fwbtn","🎆");b.title="Fireworks on/off";b.setAttribute("aria-label","Fireworks on or off");b.style.opacity=on?1:.5;b.onclick=function(){on=!on;b.style.opacity=on?1:.5;go()};document.body.appendChild(b)})();
+
 /* ---------- Christmas snow ---------- */
 (function(){if(set.snow===false)return;if(set.snowUntil&&new Date()>new Date(set.snowUntil+"T23:59:59"))return;
  var c=el("canvas");c.style.cssText="position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:41";document.body.appendChild(c);
@@ -452,12 +466,23 @@ if(set.protect!==false){
   c.onclick=function(){pv.src=x.src;pt.textContent=x.title||"";pl.classList.add("on");document.body.style.overflow="hidden";var r=pv.play();if(r&&r.catch)r.catch(function(){})};
   g.appendChild(c);if(io)io.observe(v)})})();
 
+/* ---------- VFX page: random VFX videos play as the cover ---------- */
+(function(){var S=window.SITE||{},h=document.querySelector(".phead");if(!h||document.body.getAttribute("data-page")!=="vfx")return;
+ var L=(S.vfx||[]).filter(function(x){return x&&x.src&&/\.(mp4|webm|m4v|mov)$/i.test(x.src)}).map(function(x){return x.src});if(!L.length)return;
+ h.classList.add("hascover","vcov");var b=document.createElement("div");b.className="phcover";var v=document.createElement("video");v.muted=true;v.defaultMuted=true;v.playsInline=true;v.autoplay=true;v.setAttribute("muted","");v.setAttribute("playsinline","");v.setAttribute("aria-hidden","true");b.appendChild(v);h.insertBefore(b,h.firstChild);
+ var q=[],cur="",tm=0,fails=0;
+ function next(){clearTimeout(tm);if(!q.length)q=L.slice().sort(function(){return Math.random()-.5});var n=q.shift();if(n===cur&&q.length){q.push(n);n=q.shift()}cur=n;v.classList.remove("on");v.src=n;var r=v.play();if(r&&r.catch)r.catch(function(){})}
+ v.addEventListener("playing",function(){fails=0;v.classList.add("on");clearTimeout(tm);tm=setTimeout(next,9000)});
+ v.addEventListener("ended",next);v.addEventListener("error",function(){if(++fails<L.length)next()});
+ if("IntersectionObserver" in window)new IntersectionObserver(function(es){if(es[0].isIntersecting){var r=v.play();if(r&&r.catch)r.catch(function(){})}else{clearTimeout(tm);v.pause()}}).observe(h);
+ next()})();
+
 /* ---------- gallery pages: cover image behind the page title ---------- */
-(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx",tharuka:"tharuka"}[pg],src=k&&(S.pageCovers||{})[k],h=document.querySelector(".phead");if(!src||!h)return;
+(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",tharuka:"tharuka"}[pg],src=k&&(S.pageCovers||{})[k],h=document.querySelector(".phead");if(!src||!h)return;
  h.classList.add("hascover");var b=document.createElement("div");b.className="phcover";b.style.backgroundImage="url('"+String(src).replace(/'/g,"%27")+"')";h.insertBefore(b,h.firstChild)})();
 
 /* ---------- gallery pages: small note under the title ---------- */
-(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",vfx:"vfx",tharuka:"tharuka"}[pg],t=k&&(S.pageNotes||{})[k],h=document.querySelector(".phead");if(!t||!h)return;
+(function(){var S=window.SITE||{},pg=document.body.getAttribute("data-page"),k={stills:"gallery",fineart:"fineart",graphics:"graphics",photography:"photos",tharuka:"tharuka"}[pg],t=k&&(S.pageNotes||{})[k],h=document.querySelector(".phead");if(!t||!h)return;
  var n=document.createElement("div");n.className="phnote";n.textContent=t;h.appendChild(n)})();
 /* ---------- Tharuka (Web & UI/UX) nav link + home services card ---------- */
 (function(){var S=window.SITE||{},T=S.tharukaInfo||{};if(!T.enabled)return;

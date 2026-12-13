@@ -916,3 +916,19 @@ nav.scrolled:has(.links a:first-child[href$="#hero"]) .links a:not(:first-child)
 nav:has(.links a:first-child[href$="#hero"]) .links a:first-child{font-size:0;display:inline-flex;align-items:center;justify-content:center;flex:none;width:32px;height:32px;margin-right:0;border-radius:50%;background:#2f2d2b;border:1px solid rgba(239,217,193,.2);color:#efd9c1}
 nav:has(.links a:first-child[href$="#hero"]) .links a:first-child::before{content:"";width:16px;height:16px;background:currentColor;-webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5'/%3E%3C/svg%3E") center/contain no-repeat;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M3 11l9-8 9 8M5 9.5V21h5v-6h4v6h5V9.5'/%3E%3C/svg%3E") center/contain no-repeat}
 }
+
+/* Sinhala text: a clean Sinhala font (OFL) wherever Sinhala letters appear */
+@font-face{font-family:'Inter';src:url(fonts/yaldevi-si.woff2) format('woff2');font-weight:400;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Life Sugar';src:url(fonts/yaldevi-si.woff2) format('woff2');font-weight:400;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Playfair Display';src:url(fonts/yaldevi-si.woff2) format('woff2');font-weight:400;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Noto Sans Sinhala';src:url(fonts/yaldevi-si.woff2) format('woff2');font-weight:400;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC;font-display:swap}
+@font-face{font-family:'Abhaya Libre';src:url(fonts/yaldevi-si.woff2) format('woff2');font-weight:400;unicode-range:U+0D80-0DFF,U+200C-200D,U+25CC;font-display:swap}
+/* phone and tablet: contact characters stand still on the line, so their cut edge never shows */
+@media(max-width:900px){#contact.has-side .cside{animation:none!important;bottom:-2px!important;transform:none!important}}
+/* fireworks button sits next to the snow button */
+.snowbtn.fwbtn{left:62px}
+/* VFX page video cover */
+.phead .phcover video{width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .8s}.phead .phcover video.on{opacity:1}
+.phead.vcov .phcover{animation:none}
+/* English line under the Sinhala one */
+.phead.thead .ten{max-width:680px;margin:-16px auto 30px;font-size:clamp(.98rem,1.6vw,1.15rem);line-height:1.7;color:var(--tx2)}
