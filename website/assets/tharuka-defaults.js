@@ -1,6 +1,6 @@
 /* "What I do" cards and numbers on the Tharuka page. The Studio can override these (data.js -> tharukaInfo.skills). */
 window.THARUKA_SKILLS={
- show:false,
+ show:true,
  title:"Two lanes, one engineer.",
  intro:"I sit where AI meets solid backend engineering — so the models I wire up don't just demo well, they run reliably inside real products.",
  c1Title:"AI / ML Engineering",

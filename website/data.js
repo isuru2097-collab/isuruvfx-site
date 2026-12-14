@@ -186,6 +186,10 @@ window.SITE = {
     {
      "src": "media/proj-20261213-171959-fxwk.webp",
      "kind": ""
+    },
+    {
+     "src": "media/proj-20261214-212337-jer2.mp4",
+     "kind": "Video"
     }
    ],
    "category": "Commercials"
@@ -3037,7 +3041,10 @@ window.SITE = {
     "desc": "An online store or booking system with secure card payments (Stripe or PayHere) and an admin dashboard.",
     "icon": "media/pkg-20261212-204305-cwit.webp"
    }
-  ]
+  ],
+  "skills": {
+   "show": true
+  }
  },
  "tharukaMascot": "media/side-20261214-133000-grad.webp",
  "showreel": {},
