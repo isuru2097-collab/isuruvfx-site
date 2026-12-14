@@ -295,6 +295,7 @@ R.tharuka=function(P){D.tharukaInfo=D.tharukaInfo||{};var T=D.tharukaInfo;T.pack
   var c=panel("Contact","Gmail, contact number saha Behance link eka.");var cc=el("div","cols");
   cc.appendChild(field("Gmail",T.gmail,function(v){T.gmail=v.trim()},{type:"email",ph:"name@gmail.com"}));
   cc.appendChild(field("Contact number",T.contact,function(v){T.contact=v.trim()},{ph:"+94 7X XXX XXXX"}));c.appendChild(cc);
+  c.appendChild(field("Website link",T.website===undefined?"https://tharukapremasiri.com":T.website,function(v){T.website=v.trim()},{type:"url",ph:"https://…"}));
   c.appendChild(field("Behance link",T.behance,function(v){T.behance=v.trim()},{type:"url",ph:"https://www.behance.net/…"}));P.appendChild(c);
 
   var pk=panel("Packages — Olu · Manel · Lotus","Package 3ka — price eka, short description eka, icon PNG ekak (ewata denna prompt eken generate karala danna).");

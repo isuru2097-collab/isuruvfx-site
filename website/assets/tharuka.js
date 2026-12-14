@@ -16,6 +16,8 @@ if(bw){(T.bio||"Web & UI/UX designer, building clean, modern websites and interf
 
 var lw=document.getElementById("thrLinks");
 if(lw){
+ var site=T.website===undefined?"https://tharukapremasiri.com":T.website;
+ if(/^https?:\/\//i.test(site)){var w=document.createElement("a");w.href=site;w.target="_blank";w.rel="noopener";w.textContent="🌐 Visit my website ↗";lw.appendChild(w)}
  if(T.gmail){var a=document.createElement("a");a.href="mailto:"+T.gmail;a.textContent="✉ "+T.gmail;lw.appendChild(a)}
  if(T.contact){var b=document.createElement("a");b.href="tel:"+String(T.contact).replace(/[^\d+]/g,"");b.textContent="📞 "+T.contact;lw.appendChild(b)}
  if(T.behance){var c=document.createElement("a");c.href=T.behance;c.target="_blank";c.rel="noopener";c.textContent="🎨 Behance";lw.appendChild(c)}
