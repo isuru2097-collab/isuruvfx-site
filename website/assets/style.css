@@ -969,3 +969,6 @@ nav:has(.links a:first-child[href$="#hero"]) .links a:first-child::before{conten
 
 /* About link in the top menu: red */
 nav .links a[href="about.html"],nav .links a[href="about.html"]:hover{color:#FF4D4D!important}
+
+/* no sideways scroll from the decorative side images */
+html{overflow-x:clip}
