@@ -962,3 +962,7 @@ nav:has(.links a:first-child[href$="#hero"]) .links a:first-child::before{conten
 #thrAbout .tpro-txt p{margin-left:auto;margin-right:auto}
 #thrAbout .tpro-txt h2::after{margin-left:auto!important;margin-right:auto!important}
 #thrAbout .tpro-links{justify-content:center}
+
+/* Tharuka About: fixed side padding so the text is not squeezed on wide screens; name on one line */
+#thrAbout.tpro{padding-left:20px;padding-right:20px}
+@media(min-width:621px){#thrAbout .tpro-txt .tname{white-space:nowrap}}
