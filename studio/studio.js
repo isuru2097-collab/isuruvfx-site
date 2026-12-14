@@ -93,7 +93,7 @@ async function addMedia(file,prefix,max,opt){opt=opt||{};
   var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
   await writeFile("website/media/"+name,out);return "media/"+name}
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
-  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});(D.photos||[]).forEach(function(g){a(g.src)});(D.tharuka||[]).forEach(function(g){a(g.src)});a(D.tharukaMascot);if(D.tharukaInfo)(D.tharukaInfo.packages||[]).forEach(function(pk){a(pk.icon)});var PCV=D.pageCovers||{};Object.keys(PCV).forEach(function(k){a(PCV[k])});
+  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var FD=D.academy.founder;if(FD){a(FD.cover);a(FD.video);a(FD.videoPoster);(FD.posters||[]).forEach(a)}var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});(D.photos||[]).forEach(function(g){a(g.src)});(D.tharuka||[]).forEach(function(g){a(g.src)});a(D.tharukaMascot);if(D.tharukaInfo)(D.tharukaInfo.packages||[]).forEach(function(pk){a(pk.icon)});var PCV=D.pageCovers||{};Object.keys(PCV).forEach(function(k){a(PCV[k])});
   D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
 async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;try{if(!ONLINE){var f=await readFile("website/"+p);await writeFile("backups/trash/"+p.slice(6),f)}}catch(e){}await removeFile("website/"+p)}
 function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
@@ -385,6 +385,7 @@ R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Aca
   var sr=el("div","row");if(SC.photo){var sim=el("img");sim.src=window.SITE_REL+SC.photo;sim.style.cssText="height:110px;width:88px;object-fit:cover;border-radius:10px";sr.appendChild(sim)}var spb=el("button","b ghost sm",SC.photo?"Change photo":"Add photo");spb.onclick=async function(){var f=await pickFiles("image/*");if(!f.length)return;try{SC.photo=await addMedia(f[0],"school",1000);changed();render()}catch(e){toast(e.message)}};sr.appendChild(spb);sp.appendChild(sr);
   var sc3=el("div","cols");[["title","Section title"],["personName","Name"],["personRole","Role (e.g. Principal & Instructor)"],["phone","Phone"],["facebook","Facebook link"],["fbLabel","Facebook label"],["location","Location"]].forEach(function(f){sc3.appendChild(field(f[1],SC[f[0]],function(v){SC[f[0]]=v}))});sp.appendChild(sc3);
   sp.appendChild(field("About the school",SC.desc,function(v){SC.desc=v},{area:true,rows:3}));P.appendChild(sp);
+  founderPanel(P,A);
   var hp=panel("Page top (hero)");var c=el("div","cols");
   c.appendChild(field("Title",A.title,function(v){A.title=v},{hint:"'Academy' wachanaya rathu paatin penawa"}));c.appendChild(field("Big Sinhala headline (සිංහල)",A.siHead!=null?A.siHead:(window.ACADEMY_DEFAULTS||{}).siHead,function(v){A.siHead=v},{hint:"Loku akurin, gold-red paatin penawa. His thibboth penne naha."}));c.appendChild(field("Sinhala sub line (headline eka yatin)",A.siSub!=null?A.siSub:(window.ACADEMY_DEFAULTS||{}).siSub,function(v){A.siSub=v},{hint:"Podi akurin, Sinhala + English. 'Premium' saha 'අදම' wachana orange paatin penawa."}));c.appendChild(field("Tagline",A.tagline,function(v){A.tagline=v}));hp.appendChild(c);
   hp.appendChild(field("Intro text",A.intro,function(v){A.intro=v},{area:true,rows:3}));
@@ -411,6 +412,28 @@ R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Aca
     if(lg){var rb2=el("button","b ghost sm","✕");rb2.onclick=function(){delete A.toolLogos[n];changed();render()};bs.appendChild(rb2)}nb.appendChild(bs);cell.appendChild(nb);tg.appendChild(cell)});
   if(!names.length)tg.appendChild(el("div","empty","Courses walata tools danna."));tl.appendChild(tg);P.appendChild(tl);
   var rs=panel("Reset");var rb=el("button","b ghost sm","↺ Reset Academy to default text");rb.onclick=function(){confirmBtn(rb,function(){var vis=A.visible;D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.academy.visible=vis;changed();render()})};rs.appendChild(rb);P.appendChild(rs)};
+
+/* ---------- Master Legend page (founder.html): cover, video, 4 posters ---------- */
+var FND_DEF={cover:"assets/founder-cover.webp",video:"media/founder-weirdo.mp4",videoPoster:"media/founder-weirdo.jpg",posters:["media/founder-poster1.webp","media/founder-poster2.webp","media/founder-poster3.webp","media/founder-poster4.webp"]};
+function founderPanel(P,A){var F=A.founder||{};
+  function val(k){return F[k]!=null?F[k]:FND_DEF[k]}
+  function posters(){return FND_DEF.posters.map(function(d,i){return F.posters&&F.posters[i]!=null?F.posters[i]:d})}
+  function dropOld(old){if(old&&old!==FND_DEF.video&&old!==FND_DEF.videoPoster&&FND_DEF.posters.indexOf(old)<0)cleanup(old)}
+  function set(k,v){var old=val(k);A.founder=F;F[k]=v;if(k==="video"){var op=val("videoPoster");F.videoPoster="";dropOld(op)}changed();render();dropOld(old)}
+  function setPoster(i,v){var a=posters(),old=a[i];a[i]=v;A.founder=F;F.posters=a;changed();render();dropOld(old)}
+  function swap(i,j){var a=posters(),t=a[i];a[i]=a[j];a[j]=t;A.founder=F;F.posters=a;changed();render()}
+  function card(title,src,accept,max,prefix,done,extra){var c=el("div","le");c.style.cssText="margin:0;display:flex;flex-direction:column;gap:8px";c.appendChild(el("b",null,title));
+    if(src){var m=el(isVid(src)?"video":"img");m.src=window.SITE_REL+src+(isVid(src)?"#t=0.5":"");if(isVid(src)){m.muted=true;m.controls=true;m.preload="metadata"}m.style.cssText="width:100%;height:170px;object-fit:contain;background:#1c1c1e;border-radius:8px";c.appendChild(m)}
+    else c.appendChild(el("div","empty","Nathi (page eke penne naha)"));
+    var r=el("div","row");r.style.gap="6px";var u=el("button","b ghost sm",src?"Change":"Add");u.onclick=async function(){var f=await pickFiles(accept);if(!f.length)return;u.disabled=true;u.textContent="Uploading…";try{done(await addMedia(f[0],prefix,max))}catch(e){toast(e.message,6000);render()}};r.appendChild(u);
+    if(src){var x=el("button","b ghost sm","Remove");x.onclick=function(){confirmBtn(x,function(){done("")})};r.appendChild(x)}
+    (extra||[]).forEach(function(o){var bt=el("button","ib",o[0]);bt.onclick=o[1];r.appendChild(bt)});c.appendChild(r);return c}
+  var p=panel("⭐ Master Legend page — cover, video, posters","founder.html page එකේ cover image, video සහ posters 4 මෙතනින් මාරු කරන්න. නම, photo, contact වෙනස් කරන්නේ උඩ School section එකෙන්.");
+  var g=el("div","mg");
+  g.appendChild(card("Cover image",val("cover"),"image/*",2000,"founder-cover",function(v){set("cover",v)}));
+  g.appendChild(card("Video (MP4)",val("video"),"video/mp4,video/webm",0,"founder-video",function(v){set("video",v)}));
+  posters().forEach(function(src,i){var mv=[];if(i>0)mv.push(["←",function(){swap(i,i-1)}]);if(i<3)mv.push(["→",function(){swap(i,i+1)}]);g.appendChild(card("Poster "+(i+1),src,"image/*",1200,"founder-poster",function(v){setPoster(i,v)},mv))});
+  p.appendChild(g);p.appendChild(el("p","hint","Video එක 25MB ට අඩු වෙන්න ඕන. Poster 1,2 වම් පැත්තේ, 3,4 දකුණු පැත්තේ පේනවා."));P.appendChild(p)}
 
 /* ================= AI Studio ================= */
 function claudePrompt(task){return "Mage \"Isuru VFX\" portfolio website eka mage computer eke \"E:\\Claude web\\website\" folder eke thiyenawa (index.html, assets/style.css, assets/site.js, data.js — content okkoma data.js eke). Website eka manage karanna \"E:\\Claude web\\studio\" eke Isuru VFX Studio software eka thiyenawa.\n\nMata karanna one wenasa:\n"+task+"\n\nPrashna thiyenawa nam Sinhala akuren ahanna. Mama Singlish walin uththara dennam.";}

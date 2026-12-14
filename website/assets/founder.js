@@ -15,5 +15,12 @@ function link(t,h,ext){var a=document.createElement("a");a.href=h;a.textContent=
 if(SC.phone){var n=String(SC.phone).replace(/\D/g,"");if(n.indexOf("0")===0)n="94"+n.slice(1);
  link("📞 "+SC.phone,"tel:"+String(SC.phone).replace(/[^\d+]/g,""));link("💬 WhatsApp","https://wa.me/"+n,true)}
 if(/^https:\/\//.test(SC.facebook||""))link("Facebook",SC.facebook,true);
+/* cover, video and posters chosen in the Studio (empty = hidden) */
+var F=A.founder||{};
+if(F.cover!=null){if(F.cover)$("fCover").querySelector("img").src=F.cover;else{$("fCover").style.display="none";document.querySelector(".fhead").style.paddingTop="100px"}}
+var v=document.querySelector("#fMedia video");
+if(F.video!=null){if(F.video){v.removeAttribute("poster");v.src=F.video+"#t=0.5"}else v.parentNode.style.display="none"}
+if(F.videoPoster)v.poster=F.videoPoster;
+if(F.posters)[].forEach.call(document.querySelectorAll("#fMedia .fcol a"),function(a,i){var src=F.posters[i];if(src==null)return;if(!src){a.style.display="none";return}var im=a.querySelector("img");a.href=src;im.removeAttribute("width");im.removeAttribute("height");im.src=src;im.alt="Poster "+(i+1)});
 $("yr").textContent=new Date().getFullYear();
 })();
