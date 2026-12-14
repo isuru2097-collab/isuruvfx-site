@@ -1,0 +1,2 @@
+/* Peeking characters on the Home page. Studio changes are saved in data.js (SITE.peek). */
+window.PEEK_DEFAULTS={on:true,gap:20,items:[{"id": "yaka", "name": "කහ යකා", "w": 336, "h": 580, "off": 0}, {"id": "raja", "name": "රජ වෙස්", "w": 412, "h": 586, "off": 114}, {"id": "devi", "name": "කාන්තා වෙස්", "w": 254, "h": 606, "off": 0}, {"id": "naga", "name": "නාග වෙස්", "w": 318, "h": 696, "off": 0}]};

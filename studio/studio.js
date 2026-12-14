@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["founder","⭐","Master Legend"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["founder","⭐","Master Legend"],["peek","👹","එබෙන Characters"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -422,6 +422,23 @@ R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Aca
   var rs=panel("Reset");var rb=el("button","b ghost sm","↺ Reset Academy to default text");rb.onclick=function(){confirmBtn(rb,function(){var vis=A.visible;D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.academy.visible=vis;changed();render()})};rs.appendChild(rb);P.appendChild(rs)};
 
 /* ---------- Master Legend page (founder.html): cover, video, 4 posters ---------- */
+R.peek=function(P){
+  var DF=window.PEEK_DEFAULTS;if(!DF){P.appendChild(el("div","empty","Data load karanna bari una."));return}
+  D.peek=D.peek||{};var K=D.peek;K.off=K.off||{};K.gone=K.gone||{};
+  function sw(title,sub,on,fn){var p=el("div","panel acapanel"+(on?" on":"")),t=el("div","acatx2");t.appendChild(el("b",null,title));t.appendChild(el("span","si",sub));p.appendChild(t);
+    var b=el("button","acasw"+(on?" on":""));b.setAttribute("aria-label",title);b.appendChild(el("i"));b.onclick=function(){fn(!on);changed();render()};p.appendChild(b);return p}
+  var all=K.on!=null?!!K.on:!!DF.on;
+  P.appendChild(sw("👹 එබෙන Characters — "+(all?"ON":"OFF"),"Home page එක scroll කරද්දී දෙපැත්තෙන් එබිලා බලනවා (එක පාරකට එක්කෙනයි).",all,function(v){K.on=v}));
+  var gone=[];
+  DF.items.forEach(function(c){
+    if(K.gone[c.id]){gone.push(c);return}
+    var on=!K.off[c.id],row=sw(c.name+" — "+(on?"ON":"OFF"),"",on,function(v){if(v)delete K.off[c.id];else K.off[c.id]=true});
+    var im=el("img");im.src=window.SITE_REL+"assets/peek/"+c.id+".jpg";im.alt=c.name;im.style.cssText="width:64px;height:auto;max-height:100px;object-fit:contain;border-radius:8px;flex:none";row.insertBefore(im,row.firstChild);
+    var del=el("button","b","🗑 Delete");del.style.flex="none";del.onclick=function(){confirmBtn(del,function(){K.gone[c.id]=true;changed();render()})};row.appendChild(del);P.appendChild(row)});
+  if(gone.length){var g=panel("🗑 Delete කරපු ඒවා","Site එකේ පේන්නේ නෑ. ආයෙ ඕනේ නම් ආපහු ගන්න.");
+    gone.forEach(function(c){var b=el("button","b","↩ "+c.name+" ආපහු ගන්න");b.style.margin="6px 8px 0 0";b.onclick=function(){delete K.gone[c.id];changed();render()};g.appendChild(b)});P.appendChild(g)}
+};
+
 R.founder=function(P){if(!D.academy){P.appendChild(el("div","empty","Data load karanna bari una."));return}founderPanel(P,D.academy)};
 var FND_DEF={cover:"assets/founder-cover.webp",video:"media/founder-weirdo.mp4",videoPoster:"media/founder-weirdo.jpg",posters:["media/founder-poster1.webp","media/founder-poster2.webp","media/founder-poster3.webp","media/founder-poster4.webp"]};
 function founderPanel(P,A){var F=A.founder||{};
