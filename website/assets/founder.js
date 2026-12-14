@@ -20,5 +20,7 @@ var v=document.querySelector("#fMedia video");
 if(F.video!=null){if(F.video){v.removeAttribute("poster");v.src=F.video+"#t=0.5"}else v.parentNode.style.display="none"}
 if(F.videoPoster)v.poster=F.videoPoster;
 if(F.posters)[].forEach.call(document.querySelectorAll("#fMedia .fcol a"),function(a,i){var src=F.posters[i];if(src==null)return;if(!src){a.style.display="none";return}var im=a.querySelector("img");a.href=src;im.removeAttribute("width");im.removeAttribute("height");im.src=src;im.alt="Poster "+(i+1)});
+/* big school logo at the bottom (the Academy "venue logo" in the Studio) */
+if(A.venueLogo!=null){if(A.venueLogo)$("fBig").querySelector("img").src=A.venueLogo;else $("fBig").style.display="none"}
 $("yr").textContent=new Date().getFullYear();
 })();
