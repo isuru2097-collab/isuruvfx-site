@@ -949,3 +949,16 @@ nav:has(.links a:first-child[href$="#hero"]) .links a:first-child::before{conten
 /* Tharuka photo: soft fade at the bottom so the cut edge does not show */
 .tpro-img img{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
 /* republish */
+
+/* Tharuka page: text closer to the website button */
+.phead.thead{padding-bottom:10px}
+.phead.thead .ten{margin-bottom:0}
+#thrSite{padding:18px 20px 10px}
+@media(max-width:620px){.phead.thead{padding-top:205px;padding-bottom:6px}#thrSite{padding:16px 18px 6px}.tsite{width:100%;max-width:440px;justify-content:space-between}.tsite-tx{margin-right:auto}}
+/* Tharuka page: photo on top, About centred under it */
+#thrAbout.tpro{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:6px;max-width:860px;padding-bottom:0}
+#thrAbout .tpro-img{order:0;width:100%;max-width:430px;margin:0 auto;align-self:auto}
+#thrAbout .tpro-txt{order:1;width:100%;max-width:720px;margin:0 auto;padding-bottom:44px;text-align:center}
+#thrAbout .tpro-txt p{margin-left:auto;margin-right:auto}
+#thrAbout .tpro-txt h2::after{margin-left:auto!important;margin-right:auto!important}
+#thrAbout .tpro-links{justify-content:center}
