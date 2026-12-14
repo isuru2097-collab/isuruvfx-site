@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["founder","⭐","Master Legend"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -385,7 +385,6 @@ R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Aca
   var sr=el("div","row");if(SC.photo){var sim=el("img");sim.src=window.SITE_REL+SC.photo;sim.style.cssText="height:110px;width:88px;object-fit:cover;border-radius:10px";sr.appendChild(sim)}var spb=el("button","b ghost sm",SC.photo?"Change photo":"Add photo");spb.onclick=async function(){var f=await pickFiles("image/*");if(!f.length)return;try{SC.photo=await addMedia(f[0],"school",1000);changed();render()}catch(e){toast(e.message)}};sr.appendChild(spb);sp.appendChild(sr);
   var sc3=el("div","cols");[["title","Section title"],["personName","Name"],["personRole","Role (e.g. Principal & Instructor)"],["phone","Phone"],["facebook","Facebook link"],["fbLabel","Facebook label"],["location","Location"]].forEach(function(f){sc3.appendChild(field(f[1],SC[f[0]],function(v){SC[f[0]]=v}))});sp.appendChild(sc3);
   sp.appendChild(field("About the school",SC.desc,function(v){SC.desc=v},{area:true,rows:3}));P.appendChild(sp);
-  founderPanel(P,A);
   var hp=panel("Page top (hero)");var c=el("div","cols");
   c.appendChild(field("Title",A.title,function(v){A.title=v},{hint:"'Academy' wachanaya rathu paatin penawa"}));c.appendChild(field("Big Sinhala headline (සිංහල)",A.siHead!=null?A.siHead:(window.ACADEMY_DEFAULTS||{}).siHead,function(v){A.siHead=v},{hint:"Loku akurin, gold-red paatin penawa. His thibboth penne naha."}));c.appendChild(field("Sinhala sub line (headline eka yatin)",A.siSub!=null?A.siSub:(window.ACADEMY_DEFAULTS||{}).siSub,function(v){A.siSub=v},{hint:"Podi akurin, Sinhala + English. 'Premium' saha 'අදම' wachana orange paatin penawa."}));c.appendChild(field("Tagline",A.tagline,function(v){A.tagline=v}));hp.appendChild(c);
   hp.appendChild(field("Intro text",A.intro,function(v){A.intro=v},{area:true,rows:3}));
@@ -414,6 +413,7 @@ R.academy=function(P){var A=D.academy;if(!A){P.appendChild(el("div","empty","Aca
   var rs=panel("Reset");var rb=el("button","b ghost sm","↺ Reset Academy to default text");rb.onclick=function(){confirmBtn(rb,function(){var vis=A.visible;D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.academy.visible=vis;changed();render()})};rs.appendChild(rb);P.appendChild(rs)};
 
 /* ---------- Master Legend page (founder.html): cover, video, 4 posters ---------- */
+R.founder=function(P){if(!D.academy){P.appendChild(el("div","empty","Data load karanna bari una."));return}founderPanel(P,D.academy)};
 var FND_DEF={cover:"assets/founder-cover.webp",video:"media/founder-weirdo.mp4",videoPoster:"media/founder-weirdo.jpg",posters:["media/founder-poster1.webp","media/founder-poster2.webp","media/founder-poster3.webp","media/founder-poster4.webp"]};
 function founderPanel(P,A){var F=A.founder||{};
   function val(k){return F[k]!=null?F[k]:FND_DEF[k]}
@@ -428,7 +428,7 @@ function founderPanel(P,A){var F=A.founder||{};
     var r=el("div","row");r.style.gap="6px";var u=el("button","b ghost sm",src?"Change":"Add");u.onclick=async function(){var f=await pickFiles(accept);if(!f.length)return;u.disabled=true;u.textContent="Uploading…";try{done(await addMedia(f[0],prefix,max))}catch(e){toast(e.message,6000);render()}};r.appendChild(u);
     if(src){var x=el("button","b ghost sm","Remove");x.onclick=function(){confirmBtn(x,function(){done("")})};r.appendChild(x)}
     (extra||[]).forEach(function(o){var bt=el("button","ib",o[0]);bt.onclick=o[1];r.appendChild(bt)});c.appendChild(r);return c}
-  var p=panel("⭐ Master Legend page — cover, video, posters","founder.html page එකේ cover image, video සහ posters 4 මෙතනින් මාරු කරන්න. නම, photo, contact වෙනස් කරන්නේ උඩ School section එකෙන්.");
+  var p=panel("⭐ Master Legend page — cover, video, posters","founder.html page එකේ cover image, video සහ posters 4 මෙතනින් මාරු කරන්න. නම, photo, contact වෙනස් කරන්නේ 🎓 Academy page එකේ School section එකෙන්.");
   var g=el("div","mg");
   g.appendChild(card("Cover image",val("cover"),"image/*",2000,"founder-cover",function(v){set("cover",v)}));
   g.appendChild(card("Video (MP4)",val("video"),"video/mp4,video/webm",0,"founder-video",function(v){set("video",v)}));
@@ -534,7 +534,7 @@ async function importOld(file){if(!file)return;modal('<h3>Importing old site…<
 
 /* ================= Live preview (right side) ================= */
 var LV={mode:LS.get("lvMode","desk"),hidden:LS.get("lvHidden",false),hash:"",ready:false};
-var PAGE_FILE={photos:"photography.html",graphics:"graphics.html",vfx:"vfx.html",fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
+var PAGE_FILE={founder:"founder.html",photos:"photography.html",graphics:"graphics.html",vfx:"vfx.html",fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
 function lvFit(){var st=$("#lvStage"),f=$("#lvFrame");if(!st||LV.hidden)return;var W=st.clientWidth,H=st.clientHeight,fw,fh,s;if(!W||!H)return;st.classList.toggle("mob",LV.mode==="mob");
   if(LV.mode==="mob"){fw=390;fh=844;s=Math.min((W-50)/fw,(H-50)/fh,1);f.style.width=fw+"px";f.style.height=fh+"px";f.style.transform="scale("+s+")";f.style.left=Math.round((W-fw*s)/2)+"px";f.style.top=Math.round((H-fh*s)/2)+"px"}
   else{fw=1440;s=W/fw;f.style.width=fw+"px";f.style.height=Math.ceil(H/s)+"px";f.style.transform="scale("+s+")";f.style.left="0";f.style.top="0"}

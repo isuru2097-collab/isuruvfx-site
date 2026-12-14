@@ -3,8 +3,6 @@
 "use strict";
 var S=window.SITE||{},A=S.academy||window.ACADEMY_DEFAULTS||{},SC=A.school||(window.ACADEMY_DEFAULTS||{}).school||{};
 function $(i){return document.getElementById(i)}
-/* hidden together with the academy */
-if(!A.visible&&!/[?&]preview=1/.test(location.search)){location.replace("academy.html");return}
 var LOGO=(S.brand&&S.brand.logo)||"",lg=$("logo");
 if(LOGO){var li=document.createElement("img");li.src=LOGO;li.alt="Isuru Sampath";lg.appendChild(li)}else lg.innerHTML="ISURU<b style='color:var(--ac)'>VFX</b>";
 var name=SC.personName||"Chameera Madushanka";
