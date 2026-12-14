@@ -231,3 +231,27 @@ a.slink:hover{border-color:var(--ac);background:rgba(235,109,11,.15)}
 .navmaster{opacity:.8}
 .sisub{font-family:'Noto Sans Sinhala','Iskoola Pota','Inter',sans-serif;font-weight:500;font-size:clamp(1.05rem,2vw,1.5rem);line-height:1.5;color:#EFD9C1;margin:-.1em 0 .9em;letter-spacing:.01em;text-shadow:0 2px 16px rgba(0,0,0,.6)}
 .sisub b{color:#F69F20;font-weight:700}.sisub:empty{display:none}
+
+/* Tharuka-style layout: photo on top with a soft fade, everything centred */
+body.academy .school .sgrid,body.academy #teacher .tgrid{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;gap:14px;max-width:860px;margin:0 auto}
+body.academy .school .sphoto,body.academy #teacher .tphoto{width:100%;max-width:400px;margin:0 auto}
+body.academy .school .sphoto img,body.academy #teacher .tphoto img{border:0;box-shadow:none;border-radius:20px 20px 0 0;-webkit-mask-image:linear-gradient(to bottom,#000 78%,transparent 100%);mask-image:linear-gradient(to bottom,#000 78%,transparent 100%)}
+body.academy .school .sinfo{display:flex;flex-direction:column;align-items:center;width:100%;max-width:720px}
+body.academy .school .slogo{margin:0 auto 16px}
+body.academy .school .scard{background:none;border:0;padding:6px 0 0}
+body.academy .school .slinks,body.academy #teacher .skills{justify-content:center}
+body.academy .fmeet{margin-top:22px}
+body.founder .tpro-txt p{color:var(--mu)}
+body.founder .fcover{padding-top:53px;line-height:0}
+body.founder .fcover img{display:block;width:100%;height:auto}
+body.founder .phead.fhead{padding-top:36px;min-height:0}
+@media(min-width:761px){body.founder .fcover{padding-top:59px}}
+/* founder page: two posters | video | two posters */
+body.founder .fmedia{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.14fr) minmax(0,1fr);gap:16px;max-width:1100px;margin:0 auto;padding:10px 20px 60px;align-items:stretch}
+body.founder .fcol{display:flex;flex-direction:column;justify-content:space-between;gap:16px}
+body.founder .fcol a{display:block;border-radius:14px;overflow:hidden;line-height:0;transition:transform .25s}
+body.founder .fcol a:hover{transform:translateY(-3px)}
+body.founder .fcol img{display:block;width:100%;height:auto}
+body.founder .fvid{position:relative;border-radius:16px;overflow:hidden;background:#000}
+body.founder .fvid video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+@media(max-width:700px){body.founder .fmedia{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;padding:6px 14px 40px}body.founder .fmedia .fvid{grid-column:1/-1;order:-1;aspect-ratio:9/16;margin-bottom:4px}body.founder .fcol{gap:10px;justify-content:flex-start}}
