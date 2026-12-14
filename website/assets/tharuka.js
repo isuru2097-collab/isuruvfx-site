@@ -16,11 +16,19 @@ if(bw){(T.bio||"Web & UI/UX designer, building clean, modern websites and interf
 
 var lw=document.getElementById("thrLinks");
 if(lw){
- var site=T.website===undefined?"https://tharukapremasiri.com":T.website;
- if(/^https?:\/\//i.test(site)){var w=document.createElement("a");w.href=site;w.target="_blank";w.rel="noopener";w.textContent="🌐 Visit my website ↗";lw.appendChild(w)}
  if(T.gmail){var a=document.createElement("a");a.href="mailto:"+T.gmail;a.textContent="✉ "+T.gmail;lw.appendChild(a)}
  if(T.contact){var b=document.createElement("a");b.href="tel:"+String(T.contact).replace(/[^\d+]/g,"");b.textContent="📞 "+T.contact;lw.appendChild(b)}
  if(T.behance){var c=document.createElement("a");c.href=T.behance;c.target="_blank";c.rel="noopener";c.textContent="🎨 Behance";lw.appendChild(c)}
+}
+
+var sw=document.getElementById("thrSite");
+if(sw){
+ var site=T.website===undefined?"https://tharukapremasiri.com":T.website;
+ if(/^https?:\/\//i.test(site)){
+  var w=document.createElement("a");w.className="tsite";w.href=site;w.target="_blank";w.rel="noopener";
+  w.innerHTML='<span class="tsite-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.500 18.400 12 21c-2.5-2.600-3.800-5.600-3.800-9S9.500 5.600 12 3z"/></svg></span><span class="tsite-tx"><b>Visit my website</b><small></small></span><span class="tsite-go" aria-hidden="true">↗</span>';
+  w.querySelector("small").textContent=site.replace(/^https?:\/\/(www\.)?/i,"").replace(/\/$/,"");
+  sw.appendChild(w)}
 }
 
 var G=(S.tharuka||[]).filter(function(x){return x&&x.src});

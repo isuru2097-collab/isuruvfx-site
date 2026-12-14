@@ -932,3 +932,16 @@ nav:has(.links a:first-child[href$="#hero"]) .links a:first-child::before{conten
 .phead.vcov .phcover{animation:none}
 /* English line under the Sinhala one */
 .phead.thead .ten{max-width:680px;margin:-16px auto 30px;font-size:clamp(.98rem,1.6vw,1.15rem);line-height:1.7;color:var(--tx2)}
+
+/* Tharuka: her own website button, above Packages */
+#thrSite{display:flex;justify-content:center;padding:34px 20px 6px}
+#thrSite:empty{display:none}
+.tsite{display:inline-flex;align-items:center;gap:18px;padding:14px 30px 14px 16px;border-radius:99px;text-decoration:none;color:var(--tx);border:1.5px solid rgba(159,216,255,.55);background:linear-gradient(135deg,rgba(79,168,255,.2),rgba(79,168,255,.05));box-shadow:0 10px 30px rgba(0,0,0,.35);transition:transform .25s,border-color .25s,box-shadow .25s}
+.tsite:hover{transform:translateY(-3px);border-color:#4FA8FF;box-shadow:0 14px 36px rgba(79,168,255,.28)}
+.tsite-ic{flex:none;width:58px;height:58px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:linear-gradient(135deg,#4FA8FF,#2B6CD4);color:#fff}
+.tsite-ic svg{width:34px;height:34px}
+.tsite-tx{display:flex;flex-direction:column;text-align:left;line-height:1.35}
+.tsite-tx b{font:600 1.2rem Inter,sans-serif}
+.tsite-tx small{font-size:13.5px;color:#9FD8FF}
+.tsite-go{font-size:22px;color:#9FD8FF}
+@media(max-width:620px){.tsite{gap:13px;padding:11px 20px 11px 12px}.tsite-ic{width:48px;height:48px}.tsite-ic svg{width:28px;height:28px}.tsite-tx b{font-size:1.05rem}}
