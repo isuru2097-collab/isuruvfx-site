@@ -3039,7 +3039,7 @@ window.SITE = {
    }
   ]
  },
- "tharukaMascot": "media/side-20261214-002014-cb0x.webp",
+ "tharukaMascot": "media/side-20261214-133000-grad.webp",
  "showreel": {},
  "services": [
   {

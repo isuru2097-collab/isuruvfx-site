@@ -945,3 +945,6 @@ nav:has(.links a:first-child[href$="#hero"]) .links a:first-child::before{conten
 .tsite-tx small{font-size:13.5px;color:#9FD8FF}
 .tsite-go{font-size:22px;color:#9FD8FF}
 @media(max-width:620px){.tsite{gap:13px;padding:11px 20px 11px 12px}.tsite-ic{width:48px;height:48px}.tsite-ic svg{width:28px;height:28px}.tsite-tx b{font-size:1.05rem}}
+
+/* Tharuka photo: soft fade at the bottom so the cut edge does not show */
+.tpro-img img{-webkit-mask-image:linear-gradient(to bottom,#000 80%,transparent 100%);mask-image:linear-gradient(to bottom,#000 80%,transparent 100%)}
