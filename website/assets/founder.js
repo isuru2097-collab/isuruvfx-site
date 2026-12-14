@@ -27,5 +27,8 @@ var PH=F.phones!=null?F.phones:"+94 77 9888 113, +94 74 0302 202",AD=F.address!=
 var C=$("fContact"),row=document.createElement("div");row.className="fph";
 String(PH).split(",").map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){var a=document.createElement("a");a.href="tel:"+x.replace(/[^\d+]/g,"");a.textContent="📞 "+x;row.appendChild(a)});C.appendChild(row);
 if(AD){var ad=document.createElement("a");ad.className="fadr";ad.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(AD);ad.target="_blank";ad.rel="noopener";ad.textContent="📍 "+AD;C.appendChild(ad)}
+/* big Sinhala line at the very top */
+if(F.slogan!=null){if(F.slogan)$("fSlogan").textContent=F.slogan;else{$("fSlogan").style.display="none";$("fCover").style.paddingTop=""}}
+if($("fSlogan").style.display!=="none")$("fCover").style.paddingTop="0";
 $("yr").textContent=new Date().getFullYear();
 })();

@@ -435,6 +435,7 @@ function founderPanel(P,A){var F=A.founder||{};
   posters().forEach(function(src,i){var mv=[];if(i>0)mv.push(["←",function(){swap(i,i-1)}]);if(i<3)mv.push(["→",function(){swap(i,i+1)}]);g.appendChild(card("Poster "+(i+1),src,"image/*",1200,"founder-poster",function(v){setPoster(i,v)},mv))});
   p.appendChild(g);
   function txt(k,label,def){p.appendChild(field(label,F[k]!=null?F[k]:def,function(v){A.founder=F;F[k]=v}))}
+  txt("slogan","උඩින්ම පේන සිංහල වැකිය (හිස් කළොත් පේන්නේ නෑ)","VFX ලොව හඬකාරයෙක් නොව වැඩකාරයෙක් වෙන්න, ඔබත් අදම Weirdo Academy එකට එන්න");
   txt("phones","Phone numbers (logo එක යටින්, comma වලින් වෙන් කරන්න)","+94 77 9888 113, +94 74 0302 202");txt("address","Address","274C, Highlevel Road, Kottawa.");
   p.appendChild(el("p","hint","Video එක 25MB ට අඩු වෙන්න ඕන. Poster 1,2 වම් පැත්තේ, 3,4 දකුණු පැත්තේ පේනවා."));P.appendChild(p)}
 
