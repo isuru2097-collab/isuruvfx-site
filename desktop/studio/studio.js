@@ -311,6 +311,14 @@ R.tharuka=function(P){D.tharukaInfo=D.tharukaInfo||{};var T=D.tharukaInfo;T.pack
    pk.appendChild(row)});
   P.appendChild(pk);
 
+  var SD=window.THARUKA_SKILLS||{},sk=panel("🧠 What I do — cards සහ ඉලක්කම්","Tharuka page එකේ cards 2 සහ ඉලක්කම් 4. List එකේ line එකකට එක point එකක් (නම — විස්තරය). ඉලක්කම්: line එකකට 'ගණන | විස්තරය'.");
+  function kv(k){return T.skills&&T.skills[k]!=null?T.skills[k]:SD[k]}
+  function kf(k,label,opt){sk.appendChild(field(label,kv(k),function(v){T.skills=T.skills||{};T.skills[k]=v},opt))}
+  var kl=el("label","f");kl.style.cssText="display:flex;gap:10px;align-items:center";var kc=el("input");kc.type="checkbox";kc.checked=kv("show")!==false;kc.onchange=function(){T.skills=T.skills||{};T.skills.show=kc.checked;changed()};kl.appendChild(kc);kl.appendChild(document.createTextNode("Show this section"));sk.appendChild(kl);
+  kf("title","Heading");kf("intro","Intro",{area:true,rows:2});
+  ["c1","c2"].forEach(function(n,i){kf(n+"Title","Card "+(i+1)+" — title");kf(n+"Desc","Card "+(i+1)+" — description",{area:true,rows:2});kf(n+"List","Card "+(i+1)+" — points",{area:true,rows:5});kf(n+"Tags","Card "+(i+1)+" — tags (comma)")});
+  kf("stats","ඉලක්කම්",{area:true,rows:5});P.appendChild(sk);
+
   albumEditor(P,"tharuka","🖼 Portfolio Gallery","Eyage web/UI design work samples. Album hadala set eken set ekata danna puluwan.","thr",2400)};
 
 

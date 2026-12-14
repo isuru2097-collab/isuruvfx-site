@@ -31,6 +31,20 @@ if(sw){
   sw.appendChild(w)}
 }
 
+/* "What I do" cards + numbers */
+(function(){var box=document.getElementById("thrSkills");if(!box)return;
+ var D=window.THARUKA_SKILLS||{},O=T.skills||{},K={};Object.keys(D).forEach(function(k){K[k]=O[k]!=null?O[k]:D[k]});
+ if(K.show===false){box.style.display="none";return}
+ function add(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e}
+ function lines(s){return String(s||"").split("\n").map(function(x){return x.trim()}).filter(Boolean)}
+ add(box,"small","","WHAT I DO");add(box,"h2","",K.title);if(K.intro)add(box,"p","sub",K.intro);
+ var cards=add(box,"div","tsk-cards");
+ ["c1","c2"].forEach(function(n,i){if(!K[n+"Title"])return;var c=add(cards,"div","tsk-card");add(c,"span","no","0"+(i+1));add(c,"h3","",K[n+"Title"]);if(K[n+"Desc"])add(c,"p","",K[n+"Desc"]);
+  var ul=add(c,"ul");lines(K[n+"List"]).forEach(function(l){var li=add(ul,"li"),j=l.indexOf("\u2014");if(j>0){add(li,"b","",l.slice(0,j).trim());li.appendChild(document.createTextNode(" \u2014 "+l.slice(j+1).trim()))}else li.textContent=l});
+  var tg=add(c,"div","tsk-tags");String(K[n+"Tags"]||"").split(",").map(function(x){return x.trim()}).filter(Boolean).forEach(function(x){add(tg,"span","",x)})});
+ var st=lines(K.stats);if(st.length){var g=add(box,"div","tsk-stats");st.forEach(function(l){var q=l.split("|"),d=add(g,"div");add(d,"b","",q[0].trim());add(d,"span","",(q[1]||"").trim())})}
+})();
+
 var G=(S.tharuka||[]).filter(function(x){return x&&x.src});
 var gsec=document.getElementById("thrGallery"),gw=document.getElementById("thrGal");
 if(gw){
