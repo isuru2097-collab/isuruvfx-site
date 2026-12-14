@@ -500,7 +500,7 @@ if(set.protect!==false){
  }
 })();
 
-/* ---------- Master Legend (founder) nav link, next to Home ---------- */
+/* ---------- VFX Class (founder page) nav link, next to Web Design ---------- */
 (function(){var n=document.querySelector("nav .links");if(!n||document.getElementById("navFounder"))return;
- var a=document.createElement("a");a.id="navFounder";a.href="founder.html";a.textContent="Master Legend";a.style.color="#E8B45A";
- n.insertBefore(a,n.firstElementChild?n.firstElementChild.nextSibling:null)})();
+ var a=document.createElement("a");a.id="navFounder";a.href="founder.html";a.textContent="VFX Class";a.style.color="#E8B45A";
+ n.appendChild(a)})();
