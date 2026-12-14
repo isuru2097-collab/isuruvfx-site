@@ -433,7 +433,10 @@ function founderPanel(P,A){var F=A.founder||{};
   g.appendChild(card("Cover image",val("cover"),"image/*",2000,"founder-cover",function(v){set("cover",v)}));
   g.appendChild(card("Video (MP4)",val("video"),"video/mp4,video/webm",0,"founder-video",function(v){set("video",v)}));
   posters().forEach(function(src,i){var mv=[];if(i>0)mv.push(["←",function(){swap(i,i-1)}]);if(i<3)mv.push(["→",function(){swap(i,i+1)}]);g.appendChild(card("Poster "+(i+1),src,"image/*",1200,"founder-poster",function(v){setPoster(i,v)},mv))});
-  p.appendChild(g);p.appendChild(el("p","hint","Video එක 25MB ට අඩු වෙන්න ඕන. Poster 1,2 වම් පැත්තේ, 3,4 දකුණු පැත්තේ පේනවා."));P.appendChild(p)}
+  p.appendChild(g);
+  function txt(k,label,def){p.appendChild(field(label,F[k]!=null?F[k]:def,function(v){A.founder=F;F[k]=v}))}
+  txt("phones","Phone numbers (logo එක යටින්, comma වලින් වෙන් කරන්න)","+94 77 9888 113, +94 74 0302 202");txt("address","Address","274C, Highlevel Road, Kottawa.");
+  p.appendChild(el("p","hint","Video එක 25MB ට අඩු වෙන්න ඕන. Poster 1,2 වම් පැත්තේ, 3,4 දකුණු පැත්තේ පේනවා."));P.appendChild(p)}
 
 /* ================= AI Studio ================= */
 function claudePrompt(task){return "Mage \"Isuru VFX\" portfolio website eka mage computer eke \"E:\\Claude web\\website\" folder eke thiyenawa (index.html, assets/style.css, assets/site.js, data.js — content okkoma data.js eke). Website eka manage karanna \"E:\\Claude web\\studio\" eke Isuru VFX Studio software eka thiyenawa.\n\nMata karanna one wenasa:\n"+task+"\n\nPrashna thiyenawa nam Sinhala akuren ahanna. Mama Singlish walin uththara dennam.";}
