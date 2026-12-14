@@ -265,3 +265,5 @@ body.founder .fadr{color:inherit;opacity:.8;text-decoration:none;font-size:15px}
 body.founder .phead.fhead,body.founder #thrAbout.tpro{background:none;border:0;box-shadow:none}
 body.founder .phead.fhead::before,body.founder .phead.fhead::after,body.founder #thrAbout.tpro::before,body.founder #thrAbout.tpro::after{display:none}
 body.founder .fslogan{max-width:900px;margin:0 auto;padding:4px 20px 22px;text-align:center;font-family:'Life Sugar','Noto Sans Sinhala',serif;font-weight:400;font-size:clamp(22px,3.2vw,36px);line-height:1.5;color:#F3DDBF;text-wrap:balance}
+body.founder .fcover{position:relative}
+body.founder .fcover img.fmini{position:absolute;left:50%;top:69%;width:13%;min-width:74px;max-width:190px;height:auto;transform:translateX(-50%);-webkit-mask-image:none;mask-image:none}

@@ -29,5 +29,6 @@ String(PH).split(",").map(function(x){return x.trim()}).filter(Boolean).forEach(
 if(AD){var ad=document.createElement("a");ad.className="fadr";ad.href="https://www.google.com/maps/search/?api=1&query="+encodeURIComponent(AD);ad.target="_blank";ad.rel="noopener";ad.textContent="📍 "+AD;C.appendChild(ad)}
 /* big Sinhala line under the cover */
 if(F.slogan!=null){if(F.slogan)$("fSlogan").textContent=F.slogan;else $("fSlogan").style.display="none"}
+if(A.venueLogo!=null){if(A.venueLogo)$("fMini").src=A.venueLogo;else $("fMini").style.display="none"}
 $("yr").textContent=new Date().getFullYear();
 })();
