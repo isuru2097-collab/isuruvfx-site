@@ -6,7 +6,7 @@ import os, struct, sys, zlib
 YEAR = "2026"
 OWNER = "Isuru Sampath"
 RIGHTS = "© %s Isuru Sampath / Isuru VFX. All rights reserved. Do not copy or reuse without permission." % YEAR
-URL = "https://isuru2097-collab.github.io/isuruvfx-site/"
+URL = "https://isuruvfx.com/"
 MARK = OWNER.encode()
 
 def xmp():
