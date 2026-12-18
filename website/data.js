@@ -7,6 +7,10 @@ window.SITE = {
  },
  "covers": [
   {
+   "src": "media/cover-20261219-000304-5dr9.webp",
+   "type": "image"
+  },
+  {
    "src": "media/cover-20261213-174723-yej1.webp",
    "type": "image"
   },
@@ -20,10 +24,6 @@ window.SITE = {
   },
   {
    "src": "media/cover-20261213-174448-tkic.webp",
-   "type": "image"
-  },
-  {
-   "src": "media/cover-20261213-174334-7qj2.webp",
    "type": "image"
   },
   {
@@ -156,6 +156,46 @@ window.SITE = {
   }
  ],
  "projects": [
+  {
+   "id": "p1797618890781",
+   "name": "SUKIA",
+   "date": "2026-12-19",
+   "desc": "🔥 LIQUID FIRE: SAKURA NIGHT 🌸\nA cinematic concept storyboard: one drop, one spark, one night.\n\nFully AI-generated and finished with VFX. Characters, scenes and the brand are all fictional.\n\nCreated by Isuru VFX\n🎬 VFX • 3D • AI Cinematic Visuals\n📩 Have a project in mind? Message me.",
+   "thumb": "media/thumb-20261219-001811-efyk.webp",
+   "items": [
+    {
+     "src": "media/proj-20261219-000749-80fy.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-000749-63m8.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-000750-u9xv.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-000858-v304.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-001244-83aa.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-001526-xyi2.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-010521-zimk.mp4",
+     "kind": "Video"
+    }
+   ],
+   "tools": "",
+   "category": "Commercials",
+   "role": "Ai and VFX"
+  },
   {
    "id": "p1797162471951",
    "name": "Softness Heavy Flow",
@@ -3009,7 +3049,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-18",
+ "updated": "2026-12-19",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
