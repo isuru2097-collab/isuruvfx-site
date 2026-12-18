@@ -51,10 +51,6 @@ window.SITE = {
    "type": "image"
   },
   {
-   "src": "media/cover-20261213-174448-xjjz.webp",
-   "type": "image"
-  },
-  {
    "src": "media/cover-20261213-180124-njnc.webp",
    "type": "image"
   },
@@ -76,6 +72,14 @@ window.SITE = {
   },
   {
    "src": "media/cover-20261213-174923-npcv.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261213-174448-xjjz.webp",
+   "type": "image"
+  },
+  {
+   "src": "media/cover-20261219-010646-z4bz.webp",
    "type": "image"
   },
   {
@@ -1968,7 +1972,7 @@ window.SITE = {
   }
  },
  "settings": {
-  "snow": false,
+  "snow": true,
   "snowUntil": "2027-01-10",
   "watermark": false,
   "protect": true,
