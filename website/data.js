@@ -341,105 +341,6 @@ window.SITE = {
    "tools": "Veo 3"
   },
   {
-   "id": "p1796553044659",
-   "name": "AI-Generated Milk Commercial",
-   "date": "2026-07-20",
-   "desc": "What can we create with AI? This fully AI-generated milk commercial is a creative experiment made with the free version of Google Veo 3, without relying on premium AI platforms.\n\nMy experience: for small creative projects and visual experiments, Veo 3 is a useful tool. For professional commercial work, however, consistency, visual quality and fine control can be challenging, so I wouldn't rely on the free version alone for every professional project.\n\nFor me, AI is not just about generating visuals — it's about combining storytelling, creativity and imagination to bring an idea to life.\n\nStory, Visualisation, VFX & AI: Isuru Sampath\n\nExploring the possibilities of AI in advertising, one experiment at a time.",
-   "thumb": "media/thumb-20261206-160928-1s2l.jpg",
-   "items": [
-    {
-     "src": "media/proj-20261206-160420-js8h.mp4",
-     "kind": "Video"
-    },
-    {
-     "src": "media/proj-20261206-160600-jz9p.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-tpmx.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-272r.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-wxn5.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-7248.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-thm2.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-ofrc.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160601-j24w.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160602-lyzd.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160630-zk7e.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160630-skk0.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-160720-bxc3.webp",
-     "kind": ""
-    }
-   ],
-   "category": "Commercials",
-   "role": "Story, Visualisation, VFX & AI",
-   "tools": "Veo 3"
-  },
-  {
-   "id": "p1796567259524",
-   "name": "Iris Luxury Body Wash — AI Commercial",
-   "date": "2026-07-03",
-   "desc": "Experience the beauty of luxury with Iris Luxury Body Wash.\n\nInspired by the elegance of the iris flower, this cinematic concept brings together silky-smooth skin, a relaxing spa ritual and a long-lasting fragrance in a world of lavender and gold.\n\n• Deep hydration\n• Inspired by iris extract\n• Silky-smooth skin\n• Long-lasting fragrance\n\nA creative AI commercial experiment built with AI-powered visual storytelling, cinematic lighting and premium product-advertising aesthetics.",
-   "thumb": "media/thumb-20261206-195744-ir7g.jpg",
-   "items": [
-    {
-     "src": "media/proj-20261206-195747-l313.mp4",
-     "kind": "Video"
-    },
-    {
-     "src": "media/proj-20261206-195816-1idt.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-195816-jrvz.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-200238-2a8z.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-200238-uxyr.webp",
-     "kind": ""
-    },
-    {
-     "src": "media/proj-20261206-200238-nsio.webp",
-     "kind": ""
-    }
-   ],
-   "category": "Commercials",
-   "role": "AI & VFX Artist"
-  },
-  {
    "id": "p1796554420063",
    "name": "Little Ganesha",
    "date": "2026-09-12",
@@ -663,6 +564,105 @@ window.SITE = {
    "role": "AI Creator & VFX Artist"
   },
   {
+   "id": "p1796553044659",
+   "name": "AI-Generated Milk Commercial",
+   "date": "2026-07-20",
+   "desc": "What can we create with AI? This fully AI-generated milk commercial is a creative experiment made with the free version of Google Veo 3, without relying on premium AI platforms.\n\nMy experience: for small creative projects and visual experiments, Veo 3 is a useful tool. For professional commercial work, however, consistency, visual quality and fine control can be challenging, so I wouldn't rely on the free version alone for every professional project.\n\nFor me, AI is not just about generating visuals — it's about combining storytelling, creativity and imagination to bring an idea to life.\n\nStory, Visualisation, VFX & AI: Isuru Sampath\n\nExploring the possibilities of AI in advertising, one experiment at a time.",
+   "thumb": "media/thumb-20261206-160928-1s2l.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-160420-js8h.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-160600-jz9p.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-tpmx.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-272r.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-wxn5.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-7248.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-thm2.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-ofrc.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160601-j24w.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160602-lyzd.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160630-zk7e.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160630-skk0.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-160720-bxc3.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "role": "Story, Visualisation, VFX & AI",
+   "tools": "Veo 3"
+  },
+  {
+   "id": "p1796567259524",
+   "name": "Iris Luxury Body Wash — AI Commercial",
+   "date": "2026-07-03",
+   "desc": "Experience the beauty of luxury with Iris Luxury Body Wash.\n\nInspired by the elegance of the iris flower, this cinematic concept brings together silky-smooth skin, a relaxing spa ritual and a long-lasting fragrance in a world of lavender and gold.\n\n• Deep hydration\n• Inspired by iris extract\n• Silky-smooth skin\n• Long-lasting fragrance\n\nA creative AI commercial experiment built with AI-powered visual storytelling, cinematic lighting and premium product-advertising aesthetics.",
+   "thumb": "media/thumb-20261206-195744-ir7g.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261206-195747-l313.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261206-195816-1idt.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-195816-jrvz.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-2a8z.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-uxyr.webp",
+     "kind": ""
+    },
+    {
+     "src": "media/proj-20261206-200238-nsio.webp",
+     "kind": ""
+    }
+   ],
+   "category": "Commercials",
+   "role": "AI & VFX Artist"
+  },
+  {
    "id": "p1796568332869",
    "name": "Ramayana — Hanuman and the Sanjeevani Mountain",
    "date": "2026-06-06",
@@ -812,6 +812,19 @@ window.SITE = {
    "role": "AI & VFX Artist"
   },
   {
+   "id": "p1797686830480",
+   "name": "\"Sri Lanka Independence Day 2026\"",
+   "date": "2026-02-04",
+   "desc": "\"Sri Lanka Independence Day 2026\"\n\"Animate faces that never walked\" - Isuru Sampath\naigenerated\nNational Anthem Of Sri Lanka Instrumental Ft. Kasun Ariyawansa(Flutes) - RGKeys",
+   "thumb": "media/thumb-20261219-185909-b45u.png",
+   "items": [
+    {
+     "src": "media/proj-20261219-185715-6l96.mp4",
+     "kind": "Video"
+    }
+   ]
+  },
+  {
    "id": "p1796568577967",
    "name": "Lady Wings — AI Fashion Show",
    "date": "2026-01-07",
@@ -878,6 +891,77 @@ window.SITE = {
    "category": "Beauty & Fashion",
    "role": "VFX & AI Artist",
    "tools": "ChatGPT, Gemini, Higgsfield, Seedance 2.0, Luma, Suno"
+  },
+  {
+   "id": "p1797684612887",
+   "name": "Royster: First Look! 🐓🎬",
+   "date": "2025-11-21",
+   "desc": "Royster: First Look! 🐓🎬\n\nAI credits මදි වුණ නිසා හිතපු තරම්ම output එක ගන්න බැරි වුණා, \nඒ නිසා continuity ගැන හිතන්න එපා. 😅\nඅඩුපාඩු හදාගෙන ඊළඟ පාර මීට වඩා ලස්සන වැඩක් අරන් එන්නම්. \n\nEnjoy the chaos! ✨🔥",
+   "thumb": "media/thumb-20261219-182034-48mf.jpg",
+   "items": [
+    {
+     "src": "media/proj-20261219-182020-taei.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261219-182028-s0ui.jpg",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182247-4t8b.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182247-pyz0.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182247-ld5c.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182248-gzde.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182248-zg1f.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182248-bw4f.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182248-ra20.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182249-2le9.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182249-sqq4.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182249-m7at.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182249-gg5x.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182250-9q0m.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261219-182250-ma9l.webp",
+     "kind": "Image"
+    }
+   ],
+   "category": "Short Films",
+   "tools": "kling"
   }
  ],
  "characters": [
@@ -1977,7 +2061,7 @@ window.SITE = {
   "watermark": false,
   "protect": true,
   "fireworks": true,
-  "projectOrder": "manual"
+  "projectOrder": "date"
  },
  "expSideImage": "media/side-20261206-144011-jjl8-trim.webp",
  "eduSideImage": "media/side-20261206-144728-trkr-trim.webp",
@@ -2374,6 +2458,14 @@ window.SITE = {
   },
   {
    "src": "media/vfx-20261212-105957-zwiw.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261219-182534-riyd.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261219-185529-nrbx.mp4",
    "title": ""
   }
  ],
