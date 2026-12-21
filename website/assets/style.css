@@ -980,3 +980,15 @@ html{overflow-x:clip}
 .vws i{font-style:normal}
 .pvvid{position:relative}
 @media(max-width:620px){.vws{top:7px;left:7px;font-size:11px;padding:3px 7px 3px 6px}.vws svg{width:11px;height:11px}}
+
+/* tablet / small laptop: keep the menu clear of the call and message buttons */
+@media (min-width:621px) and (max-width:1199px){
+  nav{padding-left:24px;padding-right:24px}
+  nav .links a{margin-left:12px;font-size:12.5px}
+}
+@media (min-width:621px) and (max-width:979px){
+  nav:has(.navmsg){flex-wrap:wrap;row-gap:8px}
+  nav:has(.navmsg) .logo{margin-right:auto}
+  nav:has(.navmsg) .links{order:5;flex:0 0 100%;flex-wrap:wrap;justify-content:center;row-gap:6px;margin:0}
+  nav:has(.navmsg) .links a{margin:0 7px}
+}
