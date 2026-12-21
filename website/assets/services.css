@@ -1,0 +1,16 @@
+#services h2::after{margin-bottom:0}
+#services .sub{margin-top:18px!important}
+.sv{position:relative}
+.svi{display:block;width:30px;height:30px;margin-bottom:16px;color:var(--orange,#EB6D0B)}
+.svi svg{width:100%;height:100%}
+.sv::after{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 70%,#EB6D0B 87%,#ffd08a 92%,transparent 98%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .4s;pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+.sv.lit::after{opacity:1;animation:svspin 2.4s linear}
+@keyframes svspin{to{--a:360deg}}
+.st .slot{display:inline-block;height:1.2em;overflow:hidden;vertical-align:top}
+.st .slot>span{display:block}
+.st .slot em{display:block;height:1.2em;line-height:1.2;font-style:normal;text-transform:none;letter-spacing:inherit}
+.st .sfix{display:inline-block;height:1.2em;line-height:1.2;vertical-align:top;margin:0;color:inherit;font-size:inherit;letter-spacing:inherit}
+.st b span{margin-top:0;color:inherit;font-size:inherit;letter-spacing:inherit;text-transform:none}
+.st b .slot>span{display:block}
+@media(max-width:620px){.svi{width:24px;height:24px;margin-bottom:6px}}
