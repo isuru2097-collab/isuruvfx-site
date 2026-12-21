@@ -972,3 +972,11 @@ nav .links a[href="about.html"],nav .links a[href="about.html"]:hover{color:#FF4
 
 /* no sideways scroll from the decorative side images */
 html{overflow-x:clip}
+
+/* ---------- views counter badge (eye + count) ---------- */
+.vws{position:absolute;top:10px;left:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:4px 9px 4px 7px;border-radius:99px;background:rgba(0,0,0,.55);color:#F3E6D6;font:600 12px/1 Inter,system-ui,sans-serif;letter-spacing:.02em;pointer-events:none;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.vws[hidden]{display:none}
+.vws svg{opacity:.85}
+.vws i{font-style:normal}
+.pvvid{position:relative}
+@media(max-width:620px){.vws{top:7px;left:7px;font-size:11px;padding:3px 7px 3px 6px}.vws svg{width:11px;height:11px}}
