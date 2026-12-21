@@ -2276,6 +2276,14 @@ window.SITE = {
    "personRole": "Principal & Instructor",
    "phone": "+94 77 9888 113",
    "photo": "assets/weirdo-principal.jpg"
+  },
+  "founder": {
+   "posters": [
+    "media/founder-poster-20261221-171126-ja2l.webp",
+    "media/founder-poster2.webp",
+    "media/founder-poster3.webp",
+    "media/founder-poster4.webp"
+   ]
   }
  },
  "categories": [
@@ -3184,7 +3192,8 @@ window.SITE = {
   ],
   "skills": {
    "show": true
-  }
+  },
+  "packagesOn": false
  },
  "tharukaMascot": "media/side-20261214-133000-grad.webp",
  "showreel": {},
