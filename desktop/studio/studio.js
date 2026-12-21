@@ -326,6 +326,9 @@ R.tharuka=function(P){D.tharukaInfo=D.tharukaInfo||{};var T=D.tharukaInfo;T.pack
   c.appendChild(field("Website link",T.website===undefined?"https://tharukapremasiri.com":T.website,function(v){T.website=v.trim()},{type:"url",ph:"https://…"}));
   c.appendChild(field("Behance link",T.behance,function(v){T.behance=v.trim()},{type:"url",ph:"https://www.behance.net/…"}));P.appendChild(c);
 
+  var pon=T.packagesOn!==false,pp=el("div","panel acapanel"+(pon?" on":"")),ptx=el("div","acatx2");ptx.appendChild(el("b",null,"🌸 Packages 3ම — "+(pon?"ON (page එකේ පේනවා)":"OFF (හැංගිලා)")));ptx.appendChild(el("span","si","Olu, Manel, Lotus කොටස විතරක් on / off කරන්න. Page එකේ ඉතුරු ටික එහෙමම තියෙනවා. ඊට පස්සේ 🛠 Tools → 🌐 Update website."));pp.appendChild(ptx);
+  var ps=el("button","acasw"+(pon?" on":""));ps.setAttribute("aria-label","Packages on / off");ps.appendChild(el("i"));ps.onclick=function(){T.packagesOn=!pon;changed();render()};pp.appendChild(ps);P.appendChild(pp);
+
   var pk=panel("Packages — Olu · Manel · Lotus","Package 3ka — price eka, short description eka, icon PNG ekak (ewata denna prompt eken generate karala danna).");
   T.packages.forEach(function(x){
    var row=el("div","panel");row.style.cssText="background:var(--p2);margin:0 0 14px";row.appendChild(el("h4",null,"🌸 "+x.name));

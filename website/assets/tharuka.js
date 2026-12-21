@@ -58,6 +58,8 @@ if(gw){
 }
 
 var pw=document.getElementById("thrPk");
+var ps=document.getElementById("thrPackages");
+if(ps&&T.packagesOn===false){ps.style.display="none";pw=null}
 if(pw){(T.packages||[]).forEach(function(x){if(!x||!x.name)return;var c=document.createElement("div");c.className="tpkc";
  if(x.icon){var im=document.createElement("img");im.src=x.icon;im.alt=x.name;c.appendChild(im)}
  var h3=document.createElement("h3");h3.textContent=x.name;c.appendChild(h3);
