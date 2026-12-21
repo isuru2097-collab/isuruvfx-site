@@ -273,8 +273,12 @@ R.vfx=function(P){var p=panel("💥 VFX Work","VFX videos (MP4). Home eke 'VFX W
   p.appendChild(dropZone("VFX videos (MP4)",function(fs){runUploads(fs,async function(f){D.vfx.push({src:await addMedia(f,"vfx",1920),title:""})},"Adding VFX videos")},"video/*"));
   var g=el("div","mg");if(!D.vfx.length)g.appendChild(el("div","empty","VFX videos naha. Uda box ekata drag karanna."));
   D.vfx.forEach(function(x,i){var t=thumbEl(x.src);dragMI(t,x,i,D.vfx);t.appendChild(ctls(D.vfx,i,function(){D.vfx.splice(i,1);changed();render();cleanup(x.src)}));var u=el("div","under"),ti=el("input");ti.placeholder="Title (eg: Fire VFX breakdown)";ti.value=x.title||"";ti.oninput=function(){x.title=ti.value;changed()};u.appendChild(ti);t.appendChild(u);g.appendChild(t)});p.appendChild(g);P.appendChild(p)};
-R.photos=function(P){albumEditor(P,"photos","📷 Photography","Oyage photography. Album hadala shoot eken shoot ekata danna puluwan (eg: Wedding, Portraits, Events).","photo",2400)};
-R.graphics=function(P){albumEditor(P,"graphics","🖌 Graphics","Posters, cut-outs, key visuals. PNG cut-outs transparent widiyatama thiyenawa. Album hadala set eken set ekata danna puluwan.","grx",2400)};
+function lockPanel(P,k,label){var on=!(D.locks&&D.locks[k]===false),ap=el("div","panel acapanel"+(on?" on":"")),tx=el("div","acatx2");
+  tx.appendChild(el("b",null,"🔒 "+label+" Lock — "+(on?"ON (clients ට ඇතුළට යන්න බැහැ)":"OFF (ඇතුළට යන්න පුළුවන්)")));
+  tx.appendChild(el("span","si","Lock එක ON වුණාම Home page එකේ පින්තූර පේනවා, page එක ඇතුළට යන්න බැහැ. වෙනස් කරාට පස්සේ 🛠 Tools → 🌐 Update website."));ap.appendChild(tx);
+  var sw=el("button","acasw"+(on?" on":""));sw.setAttribute("aria-label",label+" lock on / off");sw.appendChild(el("i"));sw.onclick=function(){D.locks=D.locks||{};D.locks[k]=!on;changed();render()};ap.appendChild(sw);P.appendChild(ap)}
+R.photos=function(P){lockPanel(P,"photography","Photography");albumEditor(P,"photos","📷 Photography","Oyage photography. Album hadala shoot eken shoot ekata danna puluwan (eg: Wedding, Portraits, Events).","photo",2400)};
+R.graphics=function(P){lockPanel(P,"graphics","Graphics");albumEditor(P,"graphics","🖌 Graphics","Posters, cut-outs, key visuals. PNG cut-outs transparent widiyatama thiyenawa. Album hadala set eken set ekata danna puluwan.","grx",2400)};
 R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
 R.gallery=function(P){albumEditor(P,"gallery","Work Stills Gallery","Stills, concepts, AI art. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","gal",2000)};
 R.explore=function(P){

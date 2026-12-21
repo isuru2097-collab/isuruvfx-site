@@ -46,7 +46,7 @@ function home(){
  put("Contact","#contact");
  var box=document.createElement("div");box.id="classicHome";
  list.forEach(function(o){
-  var a=document.createElement("a");a.href=o[1];a.innerHTML=svg(IC[o[1]]||'<circle cx="12" cy="12" r="8"/>');
+  var a=document.createElement("a");var k=(/^(graphics|photography)\.html/.exec(o[1])||[])[1];if(k&&!(S.locks&&S.locks[k]===false))a.className="lk";else a.href=o[1];a.innerHTML=svg(IC[o[1]]||'<circle cx="12" cy="12" r="8"/>');
   var t=document.createElement("b");t.textContent=o[0];a.appendChild(t);box.appendChild(a);
  });
  var nav=document.querySelector("nav");nav.parentNode.insertBefore(box,nav.nextSibling);

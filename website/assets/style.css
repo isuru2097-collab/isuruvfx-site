@@ -992,3 +992,5 @@ html{overflow-x:clip}
   nav:has(.navmsg) .links{order:5;flex:0 0 100%;flex-wrap:wrap;justify-content:center;row-gap:6px;margin:0}
   nav:has(.navmsg) .links a{margin:0 7px}
 }
+
+.awm.lk{cursor:default}

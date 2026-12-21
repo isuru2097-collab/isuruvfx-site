@@ -2,6 +2,11 @@
 (function(){
 "use strict";
 var S=window.SITE||{};
+/* Graphics / Photography lock (Studio switch). Locked unless switched off: pictures stay on the Home page, the sub page cannot be opened. */
+function locked(k){return !(S.locks&&S.locks[k]===false)}
+(function(){var pg=document.body.getAttribute("data-page");
+ if((pg==="graphics"||pg==="photography")&&locked(pg)&&!/[?&]preview=1/.test(location.search))location.replace("index.html");
+ document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a[href]"),m=a&&/(^|\/)(graphics|photography)\.html/.exec(a.getAttribute("href"));if(m&&locked(m[2])){e.preventDefault();e.stopPropagation()}},true)})();
 function $(s){return document.querySelector(s)}
 function el(tag,cls,txt){var e=document.createElement(tag);if(cls)e.className=cls;if(txt!=null)e.textContent=txt;return e}
 function isVid(p){return /\.(mp4|webm|mov|m4v)$/i.test(p||"")}
@@ -255,8 +260,8 @@ function drawPV(){var p=cur,c=$("#pvc");c.innerHTML="";
 
 /* ---------- gallery grid ---------- */
 (function(){if(PAGE==="vfx")return;var PH=PAGE==="photography",GR=PAGE==="graphics"||PH,FA=PAGE==="fineart"||GR,phx=(S.photos||[]).filter(function(x){return x&&x.src}),grx=(S.graphics||[]).filter(function(x){return x&&x.src}),fa=(PH?phx:GR?grx:(S.fineart||[])).filter(function(x){return x&&x.src}),gl=FA?fa:(S.gallery||[]).filter(function(x){return x&&x.src}),g=$("#gal");if(!gl.length&&!FA){gl=(S.strip||[]).filter(function(x){return x&&!isVid(x)}).map(function(x){return {src:x,title:""}})}
- if(PAGE==="home"&&phx.length){var px=el("div");px.id="photoBox";px._items=phx.map(function(x){return {img:x.src}});px._opt={kicker:"Photography",title:"Photography",sub:phx.length+" photos  ·  portraits, events & stills",btn:"View photography →",href:"photography.html"};g.parentNode.insertBefore(px,g)}
- if(PAGE==="home"&&grx.length){var gx=el("div");gx.id="grxBox";gx._items=grx.map(function(x){return {img:x.src}});gx._opt={kicker:"Graphic Design",title:"Graphics",sub:grx.length+" designs  ·  posters, cut-outs & key visuals",btn:"View graphics →",href:"graphics.html"};g.parentNode.insertBefore(gx,g)}
+ if(PAGE==="home"&&phx.length){var px=el("div");px.id="photoBox";px._items=phx.map(function(x){return {img:x.src}});px._opt={kicker:"Photography",title:"Photography",sub:phx.length+" photos  ·  portraits, events & stills",btn:"View photography →",href:"photography.html",locked:locked("photography")};g.parentNode.insertBefore(px,g)}
+ if(PAGE==="home"&&grx.length){var gx=el("div");gx.id="grxBox";gx._items=grx.map(function(x){return {img:x.src}});gx._opt={kicker:"Graphic Design",title:"Graphics",sub:grx.length+" designs  ·  posters, cut-outs & key visuals",btn:"View graphics →",href:"graphics.html",locked:locked("graphics")};g.parentNode.insertBefore(gx,g)}
  if(PAGE==="home"&&fa.length){var fb=el("div");fb.id="fineBox";fb._items=fa.map(function(x){return {img:x.src}});fb._opt={kicker:"Fine Art",title:"Fine Art Gallery",sub:fa.length+" artworks  ·  fine art & painterly AI pieces",btn:"View fine art →",href:"fineart.html"};g.parentNode.insertBefore(fb,g)}
  if(PAGE==="home"&&gl.length){var gb=el("div");gb.id="stillsBox";gb._items=gl.map(function(x){return {img:x.src}});gb._opt={kicker:"AI Gallery",title:"Work Stills",sub:gl.length+" stills  ·  key art, concepts & AI imagery",btn:"View all stills →",href:"stills.html"};g.parentNode.insertBefore(gb,g);g.style.display="none";if(window.ivMosaic)window.ivMosaic(gb,gb._items,gb._opt);return}
  if(!gl.length){$("#gallery").style.display="none";var a=document.querySelector('nav a[href="#gallery"]');if(a)a.style.display="none";return}
@@ -377,10 +382,10 @@ if(set.protect!==false){
   items=(items||[]).filter(function(x){return x&&(x.v||x.img)});if(!items.length)return;
   var N=Math.min(4,items.length),pool=items.slice().sort(function(){return Math.random()-.5});
   box.innerHTML="";box.classList.add("awm-wrap");
-  var a=document.createElement("a");a.className="awm";a.href=o.href;a.setAttribute("aria-label",o.btn);
+  var a=document.createElement("a");a.className="awm"+(o.locked?" lk":"");if(!o.locked)a.href=o.href;a.setAttribute("aria-label",o.locked?o.title:o.btn);
   var grid=document.createElement("div");grid.className="awm-grid n"+N;a.appendChild(grid);
   var ov=document.createElement("div");ov.className="awm-ov";
-  ov.innerHTML='<span class="awm-k">'+esc(o.kicker)+'</span><h3 class="awm-t">'+esc(o.title).replace(/^AI /,'<span class="awm-ai">AI</span> ')+'</h3><span class="awm-c">'+esc(o.sub)+'</span><span class="btn awm-b">'+esc(o.btn)+'</span>';
+  ov.innerHTML='<span class="awm-k">'+esc(o.kicker)+'</span><h3 class="awm-t">'+esc(o.title).replace(/^AI /,'<span class="awm-ai">AI</span> ')+'</h3><span class="awm-c">'+esc(o.sub)+'</span>'+(o.locked?"":'<span class="btn awm-b">'+esc(o.btn)+'</span>');
   a.appendChild(ov);box.appendChild(a);
   var tiles=[],shown=[],next=0,vis=false;
   function layer(p){var e;

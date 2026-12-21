@@ -44,3 +44,5 @@ html.classic body[data-page=home] nav{margin-bottom:0!important}
 html.classic .cside{display:none!important}
 html.classic #contact.has-side{min-height:0!important;padding-bottom:60px!important}
 html.classic #contact.has-side>h2,html.classic #contact.has-side>.sub,html.classic #contact.has-side .bigname,html.classic #contact.has-side .clist,html.classic #contact.has-side .msgbox{max-width:600px;margin-left:auto;margin-right:auto}
+#classicHome a.lk{opacity:.4;cursor:default}
+#classicHome a.lk:hover{border-color:#333;background:none}
