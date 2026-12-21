@@ -93,7 +93,7 @@ async function addMedia(file,prefix,max,opt){opt=opt||{};
   var name=prefix+"-"+stamp()+"-"+Math.random().toString(36).slice(2,6)+"."+extOf(out);
   await writeFile("website/media/"+name,out);return "media/"+name}
 function allRefs(){var r={};function a(p){if(p)r[p]=1}
-  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var FD=D.academy.founder;if(FD){a(FD.cover);a(FD.video);a(FD.videoPoster);(FD.posters||[]).forEach(a)}var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});(D.photos||[]).forEach(function(g){a(g.src)});(D.tharuka||[]).forEach(function(g){a(g.src)});a(D.tharukaMascot);if(D.tharukaInfo)(D.tharukaInfo.packages||[]).forEach(function(pk){a(pk.icon)});var PCV=D.pageCovers||{};Object.keys(PCV).forEach(function(k){a(PCV[k])});
+  a(D.brand.logo);a(D.about.photo);a(D.about.sideImage);a(D.expSideImage);a(D.eduSideImage);a(D.contactLeft);a(D.contactRight);if(D.academy){a(D.academy.venueLogo);if(D.academy.school)a(D.academy.school.photo);var FD=D.academy.founder;if(FD){a(FD.cover);a(FD.video);a(FD.videoPoster);(FD.posters||[]).forEach(a)}var TL=D.academy.toolLogos||{};Object.keys(TL).forEach(function(k){a(TL[k])})}D.covers.forEach(function(c){a(c.src)});(D.strip||[]).forEach(a);D.characters.forEach(a);D.gallery.forEach(function(g){a(g.src)});(D.fineart||[]).forEach(function(g){a(g.src)});(D.vfx||[]).forEach(function(g){a(g.src);a(g.poster)});(D.graphics||[]).forEach(function(g){a(g.src)});(D.photos||[]).forEach(function(g){a(g.src)});(D.tharuka||[]).forEach(function(g){a(g.src)});a(D.tharukaMascot);if(D.explore)(D.explore.items||[]).forEach(function(x){a(x.img)});if(D.tharukaInfo)(D.tharukaInfo.packages||[]).forEach(function(pk){a(pk.icon)});var PCV=D.pageCovers||{};Object.keys(PCV).forEach(function(k){a(PCV[k])});
   D.projects.forEach(function(p){a(p.thumb);(p.items||[]).forEach(function(i){a(i.src)})});return r}
 async function cleanup(p){if(!p||!/^media\//.test(p))return;if(allRefs()[p])return;try{if(!ONLINE){var f=await readFile("website/"+p);await writeFile("backups/trash/"+p.slice(6),f)}}catch(e){}await removeFile("website/"+p)}
 function pickFiles(accept,multi){return new Promise(function(res){var f=$("#filePick");f.value="";f.accept=accept;f.multiple=!!multi;f.onchange=function(){res([].slice.call(f.files))};f.click()})}
@@ -114,7 +114,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["founder","⭐","Master Legend"],["peek","👹","එබෙන Characters"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["founder","⭐","Master Legend"],["peek","👹","එබෙන Characters"],["explore","🔘","Icon Buttons"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -277,6 +277,34 @@ R.photos=function(P){albumEditor(P,"photos","📷 Photography","Oyage photograph
 R.graphics=function(P){albumEditor(P,"graphics","🖌 Graphics","Posters, cut-outs, key visuals. PNG cut-outs transparent widiyatama thiyenawa. Album hadala set eken set ekata danna puluwan.","grx",2400)};
 R.fineart=function(P){albumEditor(P,"fineart","Fine Art Gallery","Fine art images. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","fa",2400)};
 R.gallery=function(P){albumEditor(P,"gallery","Work Stills Gallery","Stills, concepts, AI art. Album hadala set eken set ekata danna puluwan. Website eke album cards widiyata penawa.","gal",2000)};
+R.explore=function(P){
+  if(!D.explore)D.explore=JSON.parse(JSON.stringify(window.EXPLORE_DEFAULTS||{on:true,items:[]}));
+  var X=D.explore;X.items=X.items||[];
+  var on=X.on!==false,ap=el("div","panel acapanel"+(on?" on":""));
+  var tx=el("div","acatx2");tx.appendChild(el("b",null,"🔘 Icon Buttons — "+(on?"ON (website එකේ පේනවා)":"OFF (හංගලා)")));
+  tx.appendChild(el("span","si","Home page එකේ Selected Work එකට උඩින් තියෙන icon කොටස. වෙනස් කරාට පස්සේ 🛠 Tools → 🌐 Update website."));ap.appendChild(tx);
+  var sw=el("button","acasw"+(on?" on":""));sw.setAttribute("aria-label","Icon buttons on / off");sw.appendChild(el("i"));sw.onclick=function(){X.on=!on;changed();render()};ap.appendChild(sw);P.appendChild(ap);
+  var LINKS=[["work.html","AI Projects"],["vfx.html","VFX Work"],["stills.html","Stills"],["fineart.html","Fine Art"],["graphics.html","Graphics"],["photography.html","Photography"],["tharuka.html","Web Design (Tharuka)"],["academy.html","Academy"],["about.html","About"],["#characters","Character Sheets"],["#services","Services"],["#contact","Contact"]];
+  X.items.forEach(function(it,i){
+    var shown=it.on!==false,p=panel((i+1)+". "+(it.title||"Icon")+(shown?"":" — OFF"));
+    var top=el("div","row");top.style.cssText="gap:10px;align-items:center;flex-wrap:wrap";
+    if(it.img){var im=el("img");im.src=mediaUrl(it.img);im.style.cssText="width:96px;height:96px;object-fit:contain;"+(shown?"":"opacity:.35");top.appendChild(im)}
+    var tg=el("button","acasw"+(shown?" on":""));tg.setAttribute("aria-label","Icon on / off");tg.appendChild(el("i"));tg.onclick=function(){it.on=!shown;changed();render()};top.appendChild(tg);
+    function btn(label,fn){var b=el("button","b ghost sm",label);b.onclick=fn;top.appendChild(b);return b}
+    btn(it.img?"Icon එක මාරු කරන්න":"Icon එකක් දාන්න",async function(){var f=await pickFiles("image/png,image/webp,image/jpeg");if(!f.length)return;try{var old=it.img;it.img=await addMedia(f[0],"icon",600);changed();render();cleanup(old)}catch(e){toast(e.message)}});
+    if(it.def&&it.img!==it.def)btn("මුල් icon එක",function(){var old=it.img;it.img=it.def;changed();render();cleanup(old)});
+    btn("←",function(){move(X.items,i,-1)});btn("→",function(){move(X.items,i,1)});
+    var del=btn("✕ Delete",function(){confirmBtn(del,function(){var old=it.img;X.items.splice(i,1);changed();render();cleanup(old)})});
+    p.appendChild(top);
+    var c=el("div","cols");
+    c.appendChild(field("නම (Title)",it.title,function(v){it.title=v}));
+    c.appendChild(field("යට වචන (Text)",it.text,function(v){it.text=v}));p.appendChild(c);
+    var l=el("label","f");l.appendChild(el("span",null,"Click කළාම යන පිටුව"));var s=el("select");
+    var opts=LINKS.slice();if(it.link&&!opts.some(function(o){return o[0]===it.link}))opts.push([it.link,it.link]);
+    opts.forEach(function(o){var op=el("option",null,o[1]);op.value=o[0];s.appendChild(op)});s.value=it.link||"#contact";it.link=s.value;
+    s.onchange=function(){it.link=s.value;changed()};l.appendChild(s);p.appendChild(l);
+    P.appendChild(p)});
+  var add=el("button","b","＋ අලුත් icon button එකක්");add.onclick=function(){X.items.push({title:"New",text:"",link:"#contact",img:"",on:true});changed();render()};P.appendChild(add)};
 R.tharuka=function(P){D.tharukaInfo=D.tharukaInfo||{};var T=D.tharukaInfo;T.packages=T.packages&&T.packages.length?T.packages:[{name:"Olu"},{name:"Manel"},{name:"Lotus"}];
   var on=!!T.enabled,ap=el("div","panel acapanel"+(on?" on":""));
   var tx=el("div","acatx2");tx.appendChild(el("b",null,"💻 Tharuka — Web Design — "+(on?"ON (website eke penawa)":"OFF (hide karala)")));
@@ -564,7 +592,7 @@ async function importOld(file){if(!file)return;modal('<h3>Importing old site…<
 
 /* ================= Live preview (right side) ================= */
 var LV={mode:LS.get("lvMode","desk"),hidden:LS.get("lvHidden",false),hash:"",ready:false};
-var PAGE_FILE={founder:"founder.html",photos:"photography.html",graphics:"graphics.html",vfx:"vfx.html",fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
+var PAGE_FILE={founder:"founder.html",photos:"photography.html",graphics:"graphics.html",vfx:"vfx.html",fineart:"fineart.html",academy:"academy.html",reg:"academy.html",about:"about.html",exp:"about.html"};var PAGE_HASH={explore:"explore",reg:"register",services:"services",covers:"hero",strip:"hero",projects:"work",chars:"characters",gallery:"gallery",about:"about",exp:"experience",contact:"contact"};
 function lvFit(){var st=$("#lvStage"),f=$("#lvFrame");if(!st||LV.hidden)return;var W=st.clientWidth,H=st.clientHeight,fw,fh,s;if(!W||!H)return;st.classList.toggle("mob",LV.mode==="mob");
   if(LV.mode==="mob"){fw=390;fh=844;s=Math.min((W-50)/fw,(H-50)/fh,1);f.style.width=fw+"px";f.style.height=fh+"px";f.style.transform="scale("+s+")";f.style.left=Math.round((W-fw*s)/2)+"px";f.style.top=Math.round((H-fh*s)/2)+"px"}
   else{fw=1440;s=W/fw;f.style.width=fw+"px";f.style.height=Math.ceil(H/s)+"px";f.style.transform="scale("+s+")";f.style.left="0";f.style.top="0"}

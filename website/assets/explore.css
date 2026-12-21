@@ -1,0 +1,25 @@
+/* Home page: character icon row above Selected Work. Remove explore.css + explore.js from index.html to undo. */
+#explore{position:relative;display:grid;grid-template-rows:1fr;transition:grid-template-rows .8s cubic-bezier(.4,0,.2,1);overflow-anchor:none}
+#explore.shut{grid-template-rows:0fr}
+#explore>.exin{min-height:0;overflow:hidden}
+#explore.done:not(.shut)>.exin{overflow:visible}
+#explore.done{z-index:25}
+.excards{display:grid;grid-template-columns:repeat(var(--m,3),minmax(0,1fr));gap:52px 8px;max-width:1320px;margin:0 auto;padding:66px 10px 62px}
+@media(min-width:700px){.excards{gap:76px 20px;padding:84px 24px 70px}}
+@media(min-width:1150px){.excards{grid-template-columns:repeat(var(--n,6),minmax(0,1fr));column-gap:16px}}
+.excard{position:relative;display:block;border:1px solid var(--bd,#3b3835);border-radius:14px;padding:70px 6px 12px;text-align:center;color:var(--tx,#F3E6D6);text-decoration:none;opacity:0}
+.excard::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1.5px;background:conic-gradient(from var(--a),transparent 0 72%,#EB6D0B 88%,#ffd08a 92%,transparent 98%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:exspin 3.2s linear infinite;filter:drop-shadow(0 0 5px #EB6D0B);pointer-events:none}
+@property --a{syntax:"<angle>";inherits:false;initial-value:0deg}
+@keyframes exspin{to{--a:360deg}}
+.excard img{position:absolute;left:50%;top:0;width:min(128px,86%);height:auto;aspect-ratio:1;translate:-50% -50%;transition:scale .18s cubic-bezier(.3,1.7,.5,1),filter .18s;filter:drop-shadow(0 8px 12px #000a)}
+.excard:hover,.excard:focus-visible{z-index:2;text-decoration:none}
+.excard:hover img,.excard:focus-visible img,.excard:active img{scale:1.28;filter:drop-shadow(0 0 16px #EB6D0Baa)}
+.excard b{display:block;font:400 17px/1.2 'Life Sugar','Playfair Display',Georgia,serif}
+.excard span{display:block;font-size:12px;line-height:1.45;color:var(--mu,#A89C8E);margin-top:5px}
+@media(max-width:699px){.excard{padding-top:50px}.excard img{width:min(88px,86%)}.excard b{font-size:14px}.excard span{display:none}}
+#explore.open .excard{animation:exin 1.5s var(--d) cubic-bezier(.22,.7,.2,1) both}
+#explore.leaving .excard{animation:exout .9s var(--o) cubic-bezier(.6,0,.8,.35) both}
+#explore.still .excard{opacity:1}
+@keyframes exin{from{opacity:0;transform:translateX(var(--x))}30%{opacity:1}to{opacity:1;transform:none}}
+@keyframes exout{from{opacity:1;transform:none}75%{opacity:1}to{opacity:0;transform:translateX(var(--x))}}
+@media(prefers-reduced-motion:reduce){#explore,#explore *{transition:none!important;animation:none!important}.excard{opacity:1!important}}
