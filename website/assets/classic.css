@@ -41,3 +41,6 @@ html.classic header::before{background-image:none!important;display:none!importa
 html.classic body nav:not(#x) .links a:not(#y){color:#d0d0d0!important}
 html.classic #classicHome{scroll-margin-top:120px}
 html.classic body[data-page=home] nav{margin-bottom:0!important}
+html.classic .cside{display:none!important}
+html.classic #contact.has-side{min-height:0!important;padding-bottom:60px!important}
+html.classic #contact.has-side>h2,html.classic #contact.has-side>.sub,html.classic #contact.has-side .bigname,html.classic #contact.has-side .clist,html.classic #contact.has-side .msgbox{max-width:600px;margin-left:auto;margin-right:auto}
