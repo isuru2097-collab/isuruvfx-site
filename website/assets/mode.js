@@ -34,7 +34,7 @@ function home(){
  function has(k){return !!(S[k]&&S[k].length)}
  function put(title,link){
   if(link==="academy.html"&&!(S.academy&&S.academy.visible))link="#contact";
-  if(link==="tharuka.html"&&!(S.tharukaInfo&&S.tharukaInfo.enabled))link="#contact";
+  if(link==="tharuka.html"&&!(S.tharukaInfo&&S.tharukaInfo.enabled))return;
   if(seen[link]||/^\s*(javascript|data):/i.test(link))return;
   seen[link]=1;list.push([title,link]);
  }

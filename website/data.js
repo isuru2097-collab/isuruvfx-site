@@ -3149,7 +3149,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-19",
+ "updated": "2026-12-21",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },

@@ -4,7 +4,7 @@ var work=document.getElementById("work");
 if(!work||document.body.getAttribute("data-page")!=="home")return;
 var S=window.SITE||{},X=S.explore||window.EXPLORE_DEFAULTS;
 if(!X||X.on===false)return;
-var items=(X.items||[]).filter(function(x){return x.on!==false&&x.img});
+var items=(X.items||[]).filter(function(x){return x.on!==false&&x.img&&!(x.link==="tharuka.html"&&!(S.tharukaInfo&&S.tharukaInfo.enabled))});
 if(!items.length)return;
 function link(x){
  var l=String(x.link||"").trim();

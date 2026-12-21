@@ -2,6 +2,8 @@
 (function(){
 "use strict";
 var S=window.SITE||{},T=S.tharukaInfo||{},B=S.brand||{};
+/* page switched off in the Studio: send visitors to the home page */
+if(!T.enabled&&!/[?&]preview=1/.test(location.search)){location.replace("index.html");return}
 var LOGO=B.logo||"";
 var lg=document.getElementById("logo");
 if(lg){if(LOGO){var li=document.createElement("img");li.src=LOGO;li.alt="Isuru Sampath";lg.appendChild(li)}else{lg.innerHTML="ISURU<b style='color:var(--ac)'>VFX</b>"}}
