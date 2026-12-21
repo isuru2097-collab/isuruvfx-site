@@ -21,8 +21,8 @@ work.parentNode.insertBefore(box,work);
 if(matchMedia("(prefers-reduced-motion:reduce)").matches||/[?&]preview=1/.test(location.search)){box.className="still";if(location.hash==="#explore")setTimeout(function(){box.scrollIntoView({block:"center"})},300);return}
 box.className="shut";
 var cards=[].slice.call(box.querySelectorAll(".excard")),grid=box.querySelector(".excards");
-/* glow ring: every card gets its own speed, start point and direction */
-cards.forEach(function(c){var t=2.2+Math.random()*3.8;c.style.setProperty("--gs",t.toFixed(2)+"s");c.style.setProperty("--gd",(-Math.random()*t).toFixed(2)+"s");c.style.setProperty("--gr",Math.random()<.5?"reverse":"normal")});
+/* glow ring: each card starts one corner further round than the card before it */
+cards.forEach(function(c,i){c.style.setProperty("--gd",(-(i%4)*.8).toFixed(1)+"s")});
 
 /* horizontal motion blur that follows each card's speed */
 var NS="http://www.w3.org/2000/svg",svg=document.createElementNS(NS,"svg");
