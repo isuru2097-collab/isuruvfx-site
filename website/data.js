@@ -169,7 +169,7 @@ window.SITE = {
    "name": "MERYT – Ancient Egyptian Luxury Perfume Film",
    "date": "2026-12-20",
    "desc": "MERYT is a fictional luxury perfume film set in ancient Egypt, following a queen and a king through a sensual, slow-burn ritual of scent. The story ends with the golden Isis bottle transforming into the modern MERYT crystal bottle.\n\nEvery frame was created with AI: images in ChatGPT, video in Higgsfield Seedance 2.0, and sound in ElevenLabs. It was then graded, composited and finished with custom VFX (golden dust, fragrance mist, smoke trails) and a custom colour LUT.\n\nAI-generated concept art. Fictional brand, not a real product.",
-   "thumb": "",
+   "thumb": "media/thumb-20261222-112639-zq90.webp",
    "items": [
     {
      "src": "media/proj-20261222-111915-eq1u.mp4",
