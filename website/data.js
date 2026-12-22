@@ -165,6 +165,70 @@ window.SITE = {
  ],
  "projects": [
   {
+   "id": "p1797918500184",
+   "name": "MERYT – Ancient Egyptian Luxury Perfume Film",
+   "date": "2026-12-20",
+   "desc": "MERYT is a fictional luxury perfume film set in ancient Egypt, following a queen and a king through a sensual, slow-burn ritual of scent. The story ends with the golden Isis bottle transforming into the modern MERYT crystal bottle.\n\nEvery frame was created with AI: images in ChatGPT, video in Higgsfield Seedance 2.0, and sound in ElevenLabs. It was then graded, composited and finished with custom VFX (golden dust, fragrance mist, smoke trails) and a custom colour LUT.\n\nAI-generated concept art. Fictional brand, not a real product.",
+   "thumb": "",
+   "items": [
+    {
+     "src": "media/proj-20261222-111915-eq1u.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261222-112155-g96k.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112155-wsz5.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112155-huer.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112155-0ckz.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112155-8g40.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112156-a7sw.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112156-0zb2.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112156-ubsb.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112156-gpu4.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112156-of8n.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112157-yrms.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261222-112157-3slb.webp",
+     "kind": "Image"
+    }
+   ],
+   "category": "Commercials",
+   "tools": "ChatGPT, Higgsfield Seedance 2.0, ElevenLabs, Suno, After Effects, Premiere Pro, Boris FX BCC",
+   "role": "AI & VFX Artist – Concept, Direction, Compositing & Colour"
+  },
+  {
    "id": "p1797618890781",
    "name": "SUKIA",
    "date": "2026-12-19",
@@ -3157,7 +3221,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-21",
+ "updated": "2026-12-22",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
