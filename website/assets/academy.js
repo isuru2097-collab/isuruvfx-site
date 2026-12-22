@@ -73,9 +73,14 @@ if(courses.length)showPlan(0);showPlan.ready=true;
  if(SC.location){L.appendChild(el("span","slink",  "📍 "+SC.location))}
 })();
 /* teacher */
-var ab=S.about||{};if(ab.photo){var im=el("img");im.src=ab.photo;im.alt="Isuru Sampath";$("#tPhoto").appendChild(im)}else{$("#tPhoto").remove();document.querySelector(".tgrid").style.gridTemplateColumns="1fr"}
-$("#tBio").textContent=(ab.paragraphs||[]).join(" ");
-(ab.aiTools||[]).forEach(function(x){$("#tTools").appendChild(el("span",null,x))});
+if(!(S.academy&&S.academy.teacherPhotoOn)){
+ var tsec=document.getElementById("teacher");if(tsec)tsec.remove();
+ var tnav=document.querySelector('nav a[href="#teacher"]');if(tnav)tnav.remove();
+}else{
+ var ab=S.about||{};if(ab.photo){var im=el("img");im.src=ab.photo;im.alt="Isuru Sampath";$("#tPhoto").appendChild(im)}else{$("#tPhoto").remove();document.querySelector(".tgrid").style.gridTemplateColumns="1fr"}
+ $("#tBio").textContent=(ab.paragraphs||[]).join(" ");
+ (ab.aiTools||[]).forEach(function(x){$("#tTools").appendChild(el("span",null,x))});
+}
 /* register info */
 var r=$("#rInfo"),C=S.contact||{};
 if(A.whatsapp){var a=el("a",null,"WhatsApp: "+A.whatsapp);a.href=waLink("Hi Isuru");a.target="_blank";r.appendChild(a);r.appendChild(el("br"))}

@@ -2170,7 +2170,7 @@ window.SITE = {
  "contactLeft": "media/side-20261206-153510-txd7.webp",
  "contactRight": "media/side-20261206-153628-h8df-trim.webp",
  "academy": {
-  "visible": false,
+  "visible": true,
   "title": "Isuru AI Academy",
   "tagline": "Learn to create worlds that never existed",
   "intro": "Hands-on physical classes in AI filmmaking — AI images, AI video, character design and cinematic storytelling — taught by Isuru Sampath, a VFX, 3D and AI artist with over 12 years in Sri Lankan advertising, television and film.",
@@ -2183,7 +2183,7 @@ window.SITE = {
     "level": "Basic",
     "type": "Physical class",
     "duration": "20 days",
-    "fee": "Rs. 125,000",
+    "fee": "Rs. 000,000",
     "schedule": "Saturday 6.00pm – 8.00pm",
     "desc": "Start from zero. Learn how AI image and video tools work, write strong prompts and finish your first AI short film.",
     "lessons": [
@@ -2225,7 +2225,7 @@ window.SITE = {
     "level": "Advanced",
     "type": "Physical class",
     "duration": "",
-    "fee": "Rs. 230,000",
+    "fee": "Rs. 000,000",
     "schedule": "Sunday 6.00pm – 8.00pm",
     "desc": "For creators who know the basics. Build professional commercials and cinematic films with a full AI + VFX production pipeline.",
     "lessons": [
@@ -2275,9 +2275,9 @@ window.SITE = {
     "level": "Professional course",
     "type": "Physical class",
     "duration": "",
-    "fee": "Rs. 350,000",
+    "fee": "Rs. 000,000",
     "schedule": "",
-    "seats": "Max 10 students",
+    "seats": "Max 20 students",
     "desc": "Create real TV and social media commercials with AI — from the client brief to the final 15s / 30s ad, ready to deliver.",
     "note": "",
     "lessons": [
@@ -2328,7 +2328,15 @@ window.SITE = {
   ],
   "seats": "Small classes: 10–15 students",
   "email": "isuruaivfx1@gmail.com",
-  "toolLogos": {},
+  "toolLogos": {
+   "Claude": "media/tool-20261222-113724-h6i2.webp",
+   "ChatGPT": "media/tool-20261222-113806-ggeb.webp",
+   "Higgsfield": "media/tool-20261222-113913-sbh6.webp",
+   "Veo 3": "media/tool-20261222-113948-7ur7.webp",
+   "Seedance": "media/tool-20261222-114044-ig14.webp",
+   "Kling": "media/tool-20261222-114121-ygzu.webp",
+   "GPT Image 2": "media/tool-20261222-114125-a2sw.webp"
+  },
   "school": {
    "show": true,
    "title": "About Weirdo School",
@@ -2348,7 +2356,8 @@ window.SITE = {
     "media/founder-poster3.webp",
     "media/founder-poster4.webp"
    ]
-  }
+  },
+  "teacherPhotoOn": false
  },
  "categories": [
   "Commercials",
