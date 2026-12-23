@@ -22,13 +22,24 @@
   if("IntersectionObserver" in window){var io=new IntersectionObserver(function(es){if(es[0].isIntersecting){io.disconnect();load()}},{rootMargin:"200px"});io.observe(host)}else load();
   return {hit:function(){if(off()||seen(key))return;mark(key);jget(API+"/hit/"+NS+"/"+key).then(function(d){setCache(key,d.value);show(d.value)}).catch(function(){show(n+1)})}};
  }
+ var byKey={};
+ /* headless counter: records a view (abacus "hit", day-dedup) but shows NO badge on the public site — used for
+    project cards, since those counts are for Isuru's own Studio dashboard only, not for clients to see. */
+ function track(key){
+  if(!key||byKey[key])return;
+  byKey[key]={hit:function(){if(off()||seen(key))return;mark(key);jget(API+"/hit/"+NS+"/"+key).catch(function(){})}};
+ }
  function scan(root){
   var i,L;
   L=(root||document).querySelectorAll(".vcard:not([data-ivv])");
-  for(i=0;i<L.length;i++){(function(c){c.setAttribute("data-ivv","1");var v=c.querySelector("video");var k=keyOf(v&&(v.getAttribute("src")||v.src));var h=badge(c,k);if(h)c.addEventListener("click",h.hit)})(L[i])}
+  for(i=0;i<L.length;i++){(function(c){c.setAttribute("data-ivv","1");var v=c.querySelector("video");var k=keyOf(v&&(v.getAttribute("src")||v.src));var h=badge(c,k);if(h){byKey[k]=h;c.addEventListener("click",h.hit)}})(L[i])}
   L=(root||document).querySelectorAll(".pvvid:not([data-ivv])");
-  for(i=0;i<L.length;i++){(function(w){w.setAttribute("data-ivv","1");var v=w.querySelector("video");if(!v)return;var k=keyOf(v.getAttribute("src")||v.src);var h=badge(w,k);if(h)v.addEventListener("play",h.hit,{once:true})})(L[i])}
+  for(i=0;i<L.length;i++){(function(w){w.setAttribute("data-ivv","1");var v=w.querySelector("video");if(!v)return;var k=keyOf(v.getAttribute("src")||v.src);var h=badge(w,k);if(h){byKey[k]=h;v.addEventListener("play",h.hit,{once:true})}})(L[i])}
+  /* project cards (work.html etc) — counted silently when the project viewer opens (window.ivvHit); no visible badge for clients */
+  L=(root||document).querySelectorAll(".pcard:not([data-ivv])");
+  for(i=0;i<L.length;i++){(function(c){c.setAttribute("data-ivv","1");var k=c.dataset.pid;if(!k)return;track(k)})(L[i])}
  }
+ window.ivvHit=function(key){if(key&&byKey[key])byKey[key].hit()};
  function start(){scan();if("MutationObserver" in window){var t=0;new MutationObserver(function(){clearTimeout(t);t=setTimeout(scan,150)}).observe(document.body,{childList:true,subtree:true})}}
  if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",start);else start();
 })();

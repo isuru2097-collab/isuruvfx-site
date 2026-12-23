@@ -68,6 +68,7 @@ input[type=checkbox]{accent-color:var(--ac);width:18px;height:18px;vertical-alig
 .pc .in{padding:12px 14px}
 .pc .in b{display:block;font-weight:500}
 .pc .in small{color:var(--mu)}
+.pc .in small.pviews{display:block;margin-top:2px;font-size:11px}
 .pc .ctl{display:flex;gap:6px;padding:0 14px 12px}
 .pc.hid{opacity:.5}
 /* dashboard */

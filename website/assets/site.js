@@ -155,7 +155,7 @@ var CATS=(S.categories&&S.categories.length?S.categories:["Commercials","Mytholo
 function pThumb(p){return p.thumb||((p.items||[]).filter(function(x){return x.src&&!isVid(x.src)})[0]||{}).src||((p.items||[]).filter(function(x){return x.embed&&/^https:\/\//.test(x.thumb||"")})[0]||{}).thumb}
 function pVideo(p){return ((p.items||[]).filter(function(x){return x.src&&isVid(x.src)})[0]||{}).src}
 function mDate(d){var m=/^(\d{4})-(\d{2})/.exec(d||"");return m?["Jan","Feb","Mar","Apr","May","Jun","Jul","Aug","Sep","Oct","Nov","Dec"][+m[2]-1]+" "+m[1]:(d||"")}
-function pCard(p,big){var c=el("article","pcard"+(big?" big":""));c.tabIndex=0;var im=el("div","pimg"),th=pThumb(p);
+function pCard(p,big){var c=el("article","pcard"+(big?" big":""));c.tabIndex=0;if(p.id)c.dataset.pid=p.id;var im=el("div","pimg"),th=pThumb(p);
  if(th){var i=el("img");i.src=th;i.alt=p.name||"";i.loading="lazy";i.decoding="async";im.appendChild(i)}else{var fv=pVideo(p);if(fv){var v=el("video");v.src=fv;v.muted=true;v.preload="metadata";im.appendChild(v)}}
  im.appendChild(wm());if(pVideo(p)||(p.items||[]).some(function(x){return x.embed}))im.appendChild(el("span","pplay","▶"));im.appendChild(el("span","pview","View project →"));c.appendChild(im);
  var m=el("div","pmeta");if(p.category)m.appendChild(el("span","pcat",p.category));m.appendChild(el("h3",null,p.name||""));var sub=[mDate(p.date)];if(p.role)sub.push(p.role);m.appendChild(el("span","pdate",sub.filter(Boolean).join(" · ")));c.appendChild(m);
@@ -224,7 +224,7 @@ function pCard(p,big){var c=el("article","pcard"+(big?" big":""));c.tabIndex=0;v
  if(ph){var n=String(ph).replace(/[^\d]/g,"");if(n.indexOf("0")===0)n="94"+n.slice(1);var b=el("a","btn ghost","WhatsApp");b.href="https://wa.me/"+n;b.target="_blank";b.rel="noopener";hb.appendChild(b)}
  var c2=el("a","btn ghost","Contact details");c2.href="#contact";hb.appendChild(c2)})();
 var cur=null;
-function openPV(p){cur=p;$("#pv").classList.add("on");document.body.style.overflow="hidden";drawPV();$("#pv").scrollTop=0}
+function openPV(p){cur=p;if(p.id&&window.ivvHit)window.ivvHit(p.id);$("#pv").classList.add("on");document.body.style.overflow="hidden";drawPV();$("#pv").scrollTop=0}
 function closePV(){cur=null;$("#pv").classList.remove("on");document.body.style.overflow="";$("#pvc").innerHTML=""}
 $("#pvx").onclick=closePV;
 var SECTIONS=[["Character Sheet","Character Sheets"],["Frame","Frames"],["Storyboard","Storyboards"],["Image","Images"]];
