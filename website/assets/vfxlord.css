@@ -1,0 +1,91 @@
+/* VFX Lord — standalone team page. Its own theme (cream-gold / mauve / purple), not shared with the main Isuru VFX site. */
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body.vl{background:#241e30;color:#f5e2ab;font-family:Manrope,system-ui,sans-serif;min-height:100vh}
+.vl-wrap{max-width:1100px;margin:0 auto;padding:0 20px}
+.vl-back{display:inline-block;font-size:.78rem;color:#8a7a9c;text-decoration:none}
+.vl-back:hover{color:#aa87af}
+.vl-brand,.vl-topbrand{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.09em;text-transform:uppercase}
+.vl-brand i,.vl-topbrand i{color:#f5e2ab;font-style:normal}
+.vl-tag{text-align:center;color:#aa87af;font-size:.95rem;margin:0 0 40px;letter-spacing:.02em}
+
+/* top bar */
+.vl-topbar{display:flex;align-items:center;justify-content:space-between;gap:16px;max-width:1100px;margin:0 auto;padding:26px 20px}
+.vl-topbrand{font-size:1.05rem;color:#f5e2ab}
+.vl-cta-sm{font-family:Manrope,sans-serif;font-size:.78rem;font-weight:700;color:#241e30;background:#f5e2ab;text-decoration:none;padding:9px 18px;border-radius:99px;white-space:nowrap}
+.vl-cta-sm:hover{background:#e9d08f}
+
+/* hero */
+.vl-hero{padding:30px 0 70px}
+.vl-hero-inner{display:grid;grid-template-columns:1.1fr 1fr;gap:50px;align-items:center;padding-top:0;padding-bottom:0}
+.vl-h1{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.02em;font-size:clamp(2.1rem,4.4vw,3.4rem);line-height:1.12;margin:0 0 22px;color:#f5e2ab}
+.vl-herop{font-size:1rem;line-height:1.7;color:#cdbfe0;max-width:480px;margin:0 0 30px}
+.vl-cta{display:inline-block;font-family:Manrope,sans-serif;font-weight:700;font-size:.88rem;color:#241e30;background:#f5e2ab;text-decoration:none;padding:15px 30px;border-radius:99px}
+.vl-cta:hover{background:#e9d08f}
+.vl-hero-flower{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;width:min(100%,420px);margin:0 auto}
+.vl-hero-flower .vl-flobe{width:100%;aspect-ratio:1/1;object-fit:cover;background:linear-gradient(145deg,#4a3d66,#2d253d);border-radius:16px;box-shadow:inset 0 0 0 1px rgba(245,226,171,.25)}
+@media (max-width:860px){.vl-hero-inner{grid-template-columns:1fr}.vl-hero-text{text-align:center;margin:0 auto}.vl-herop{margin-left:auto;margin-right:auto}.vl-hero-flower{order:-1}}
+
+/* meet band */
+.vl-meetband{background:#2d2640;border-top:1px solid #4a3d66;border-bottom:1px solid #4a3d66;padding:60px 0}
+.vl-h2{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.05em;text-transform:uppercase;font-size:clamp(1.3rem,2.6vw,1.8rem);text-align:center;color:#f5e2ab;margin:0 0 16px}
+.vl-meetp{text-align:center;max-width:620px;margin:0 auto;color:#cdbfe0;font-size:.98rem;line-height:1.7}
+
+/* team section */
+.vl-team{padding:70px 0 90px}
+.vl-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:26px}
+@media (max-width:860px){.vl-grid{grid-template-columns:repeat(2,1fr)}}
+@media (max-width:560px){.vl-grid{grid-template-columns:1fr}}
+.vl-card{background:#3a3050;border:1px solid #66547c;border-radius:16px;padding:28px 20px 22px;text-align:center;position:relative}
+.vl-card::before{content:"";position:absolute;inset:-20px;border-radius:30px;background:radial-gradient(circle at 50% 25%,rgba(245,226,171,.28),rgba(170,135,175,.18) 55%,transparent 76%);filter:blur(9px);z-index:-1;pointer-events:none}
+.vl-card.open{opacity:.72}
+.vl-card.open::before{background:radial-gradient(circle at 50% 25%,rgba(102,84,124,.16),transparent 70%)}
+.vl-ava{width:96px;height:96px;margin:0 auto 18px;background:linear-gradient(145deg,#4a3d66,#2d253d);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-size:2rem;color:#f5e2ab;border-radius:18px;position:relative}
+.vl-ava::after{content:"";position:absolute;inset:0;border-radius:18px;box-shadow:inset 0 0 0 2px rgba(245,226,171,.35);pointer-events:none}
+.vl-ava img{width:100%;height:100%;object-fit:cover;display:block;border-radius:18px}
+.vl-name{font-family:Manrope,sans-serif;font-weight:700;font-size:1.08rem;color:#f5e2ab;margin:0 0 4px}
+.vl-name.vl-vacant{color:#8a7a9c;font-weight:500;font-style:italic}
+.vl-role{font-size:.8rem;color:#aa87af;margin:0 0 14px;letter-spacing:.01em}
+.vl-id{display:inline-block;font-size:.68rem;letter-spacing:.1em;color:#f5e2ab;border:1px solid #66547c;border-radius:6px;padding:3px 11px;background:rgba(245,226,171,.08)}
+.vl-card.open .vl-id{color:#8a7a9c;border-color:#4a3d66;background:transparent}
+
+/* coming-soon gate (shown while the page is hidden and there's no ?preview=1) */
+#vlSoon{position:fixed;inset:0;background:#241e30;color:#f5e2ab;display:none;align-items:center;justify-content:center;text-align:center;font-family:Manrope,sans-serif;z-index:50}
+#vlSoon.on{display:flex}
+#vlSoon h1{font-family:Orbitron,sans-serif;font-weight:800;letter-spacing:.08em;text-transform:uppercase;font-size:1.6rem;margin:0 0 8px}
+#vlSoon p{color:#8a7a9c;margin:0 0 20px;font-size:.9rem}
+#vlSoon a{color:#f5e2ab;text-decoration:none;font-size:.85rem;border:1px solid #66547c;border-radius:99px;padding:8px 18px}
+.vl-previewbar{position:fixed;top:0;left:0;right:0;z-index:60;background:#f5e2ab;color:#241e30;text-align:center;font:600 12px/1 Manrope,sans-serif;padding:7px 10px;letter-spacing:.03em}
+
+.vl-card.clickable{cursor:pointer;transition:transform .15s ease}
+.vl-card.clickable:hover{transform:translateY(-3px)}
+
+/* click-through detail modal */
+.vl-modal{position:fixed;inset:0;background:rgba(15,11,22,.72);display:none;align-items:flex-start;justify-content:center;padding:56px 18px;overflow:auto;z-index:70}
+.vl-modal.on{display:flex}
+.vl-mcard{position:relative;background:#2d2640;border:1px solid #66547c;border-radius:18px;padding:34px 30px;max-width:560px;width:100%;box-shadow:0 20px 60px rgba(0,0,0,.45)}
+.vl-mclose{position:absolute;top:14px;right:14px;background:transparent;border:1px solid #66547c;color:#aa87af;border-radius:50%;width:30px;height:30px;cursor:pointer;font-size:.85rem;line-height:1}
+.vl-mclose:hover{color:#f5e2ab;border-color:#f5e2ab}
+.vl-mhead{display:flex;gap:18px;align-items:flex-start;margin-bottom:22px}
+.vl-mava{width:92px;height:92px;flex:0 0 auto;background:linear-gradient(145deg,#4a3d66,#2d253d);display:flex;align-items:center;justify-content:center;font-family:Orbitron,sans-serif;font-size:1.9rem;color:#f5e2ab;border-radius:16px;position:relative}
+.vl-mava img{width:100%;height:100%;object-fit:cover;display:block;border-radius:16px}
+.vl-mname{font-family:Manrope,sans-serif;font-weight:700;font-size:1.3rem;margin:2px 0 4px;color:#f5e2ab}
+.vl-mtag{font-size:.82rem;color:#aa87af;margin:0 0 6px;line-height:1.4}
+.vl-mloc{font-size:.78rem;color:#8a7a9c;margin:0 0 10px}
+.vl-msec{margin-top:18px}
+.vl-msec h3{font-family:Orbitron,sans-serif;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:#f5e2ab;margin:0 0 10px}
+.vl-msec p{font-size:.9rem;line-height:1.6;color:#e8d9c6;margin:0}
+.vl-explist{display:flex;flex-direction:column;gap:12px}
+.vl-exrow{display:flex;justify-content:space-between;align-items:flex-start;gap:14px;border-bottom:1px solid #4a3d66;padding-bottom:10px}
+.vl-exrow:last-child{border-bottom:none;padding-bottom:0}
+.vl-exrow b{display:block;font-size:.88rem;color:#f5e2ab}
+.vl-excompany{display:block;font-size:.78rem;color:#aa87af;margin-top:2px}
+.vl-experiod{font-size:.72rem;color:#8a7a9c;white-space:nowrap;flex:0 0 auto}
+.vl-soonmsg{color:#8a7a9c;font-style:italic}
+@media (max-width:480px){.vl-mhead{flex-direction:column;align-items:center;text-align:center}.vl-mloc,.vl-mtag{text-align:center}}
+
+.vl-footer{text-align:center;padding:40px 20px 60px;border-top:1px solid #352b47}
+
+.vl-meetcard{background:#f7f2e6;border-radius:20px;padding:44px 36px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.vl-h2-dark{color:#463a5d}
+.vl-meetp-dark{color:#5a4d70}

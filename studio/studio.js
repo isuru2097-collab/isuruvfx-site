@@ -64,7 +64,7 @@ else $("#gateBtn").onclick=async function(){
 
 /* ================= data ================= */
 async function loadData(){var t=await readText("website/data.js");var j=t.replace(/^[\s\S]*?window\.SITE\s*=\s*/,"").replace(/;\s*$/,"");D=JSON.parse(j);UNDO.stack=[];UNDO.redo=[];UNDO.cur=null;setTimeout(undoBase,0);
-  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.vfx=D.vfx||[];D.graphics=D.graphics||[];D.photos=D.photos||[];D.tharuka=D.tharuka||[];D.tharukaInfo=D.tharukaInfo||{enabled:false,name:"Tharuka Premasiri",title:"Web & UI/UX Designer",bio:"",gmail:"",contact:"",behance:"",packages:[{name:"Olu",price:"",desc:"",icon:""},{name:"Manel",price:"",desc:"",icon:""},{name:"Lotus",price:"",desc:"",icon:""}]};D.tharukaMascot=D.tharukaMascot||"";D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
+  D.brand=D.brand||{};D.covers=D.covers||[];D.projects=D.projects||[];D.characters=D.characters||[];D.strip=D.strip||[];if(!D.academy&&window.ACADEMY_DEFAULTS)D.academy=JSON.parse(JSON.stringify(window.ACADEMY_DEFAULTS));if(!D.vfxlord&&window.VFXLORD_DEFAULTS)D.vfxlord=JSON.parse(JSON.stringify(window.VFXLORD_DEFAULTS));D.gallery=D.gallery||[];D.fineart=D.fineart||[];D.vfx=D.vfx||[];D.graphics=D.graphics||[];D.photos=D.photos||[];D.tharuka=D.tharuka||[];D.tharukaInfo=D.tharukaInfo||{enabled:false,name:"Tharuka Premasiri",title:"Web & UI/UX Designer",bio:"",gmail:"",contact:"",behance:"",packages:[{name:"Olu",price:"",desc:"",icon:""},{name:"Manel",price:"",desc:"",icon:""},{name:"Lotus",price:"",desc:"",icon:""}]};D.tharukaMascot=D.tharukaMascot||"";D.about=D.about||{};D.experience=D.experience||[];D.education=D.education||[];D.contact=D.contact||{};D.contact.socials=D.contact.socials||{};D.settings=D.settings||{};
   setState("ok","Saved")}
 function setState(c,t){var s=$("#saveState");s.className="pill "+c;s.textContent=t}
 function changed(){dirty=true;setState("busy","Saving…");clearTimeout(saveT);saveT=setTimeout(save,700)}
@@ -117,7 +117,7 @@ document.addEventListener("dragleave",function(e){if(!e.relatedTarget){var z=$("
 document.addEventListener("drop",function(e){if(!dropTarget)return;e.preventDefault();var z=$(".drop");if(z)z.classList.remove("hot");var fs=[].slice.call(e.dataTransfer.files||[]);if(fs.length)dropTarget(fs)});
 
 /* ================= navigation ================= */
-var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["founder","⭐","Master Legend"],["peek","👹","එබෙන Characters"],["explore","🔘","Icon Buttons"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
+var PAGES=[["dash","🏠","Dashboard"],["covers","🎞","Cover Slideshow"],["strip","🔲","Hero Image Row"],["projects","📁","Projects"],["chars","🎭","Character Sheets"],["gallery","🖼","Gallery"],["fineart","🎨","Fine Art Gallery"],["vfx","💥","VFX Work"],["graphics","🖌","Graphics"],["photos","📷","Photography"],["tharuka","💻","Tharuka — Web Design"],["founder","⭐","Master Legend"],["peek","👹","එබෙන Characters"],["explore","🔘","Icon Buttons"],["services","🎬","Services & Showreel"],["about","👤","About & Hero"],["exp","💼","Experience"],["contact","✉","Contact"],["academy","🎓","Academy"],["vfxlord","🧩","VFX Lord"],["master","🔐","Master lessons"],["layout","🎯","Position & Scale"],["reg","🧾","Registrations"],["inbox","💬","Inbox"],["homework","📚","Homework"],["ai","✨","AI Studio"],["publish","🚀","Publish"],["host","🌐","Domain & Backup"],["tools","🛠","Tools"],["settings","⚙","Settings"]];
 (function(){var m=$("#menu");(ONLINE?PAGES.filter(function(p){return ["publish","host","reg","tools"].indexOf(p[0])<0}):PAGES).forEach(function(p){var b=el("button");b.dataset.p=p[0];b.innerHTML='<span class="ic">'+p[1]+'</span><span class="tx">'+p[2]+'</span>';b.onclick=function(){go(p[0])};m.appendChild(b)})})();
 var editProj=null;
 function go(p){page=p;document.body.setAttribute("data-pg",p);if(p!=="projects")editProj=null;document.querySelectorAll("#menu button").forEach(function(b){b.classList.toggle("on",b.dataset.p===p)});render();$("#pageWrap").scrollTop=0;lvGo(p)}
@@ -506,6 +506,57 @@ function founderPanel(P,A){var F=A.founder||{};
   txt("slogan","Cover එකට යටින් පේන සිංහල වැකිය (හිස් කළොත් පේන්නේ නෑ)","VFX ලොව හඬකාරයෙක් නොව වැඩකාරයෙක් වෙන්න, ඔබත් අදම Weirdo Academy එකට එන්න");
   txt("phones","Phone numbers (logo එක යටින්, comma වලින් වෙන් කරන්න)","+94 77 9888 113, +94 74 0302 202");txt("address","Address","274C, Highlevel Road, Kottawa.");
   p.appendChild(el("p","hint","Video එක 25MB ට අඩු වෙන්න ඕන. Poster 1,2 වම් පැත්තේ, 3,4 දකුණු පැත්තේ පේනවා."));P.appendChild(p)}
+
+/* ================= VFX Lord (team page) ================= */
+R.vfxlord=function(P){D.vfxlord=D.vfxlord||(window.VFXLORD_DEFAULTS?JSON.parse(JSON.stringify(window.VFXLORD_DEFAULTS)):{visible:false,members:[]});var V=D.vfxlord,on=!!V.visible;
+  var tp=el("div","panel acapanel"+(on?" on":""));var tx=el("div","acatx2");
+  tx.appendChild(el("b",null,"🧩 VFX Lord team page — "+(on?"ON (website eke penawa)":"OFF (hide karala)")));
+  tx.appendChild(el("span","si",on?"Off kalama me page eka kawrutath penne naha (URL eka type karath coming-soon pennanawa).":"On kalama VFX Lord page eka link ekak dunnoth kawrutath balanna puluwan. Site eke main menu ekakata danne naha."));
+  tp.appendChild(tx);
+  var tb=el("button","acasw"+(on?" on":""));tb.setAttribute("aria-label","VFX Lord");tb.appendChild(el("i"));
+  tb.onclick=function(){V.visible=!on;changed();render()};tp.appendChild(tb);P.appendChild(tp);
+
+  var pv=el("div","row");pv.style.margin="2px 0 18px";var pvb=el("a","b ghost sm","\ud83d\udc41 Preview page");pvb.href=window.SITE_REL+"vfxlord.html?preview=1";pvb.target="_blank";pv.appendChild(pvb);P.appendChild(pv);
+
+  var mp=panel("Team members (6)","Photo nathnam placeholder ekak penawa. Name eka his thibboth 'Position open' kiyala page eke penawa. Card eka click kalama penena 'profile' eka — tagline, location, about, experience — methanin edit karanna.");
+  (V.members||[]).forEach(function(m){
+    m.tagline=m.tagline||"";m.location=m.location||"";m.about=m.about||"";m.experience=m.experience||[];
+    var b=el("div","le");
+    var hd=el("div","lh");hd.appendChild(el("span",null,"#"+m.id+" \u2014 "+m.role));b.appendChild(hd);
+    var row=el("div","cols");row.appendChild(field("Name (his thibboth 'Position open' penawa)",m.name,function(v){m.name=v}));b.appendChild(row);
+    var pr=el("div","row");pr.style.cssText="margin-top:8px;align-items:center;gap:10px";
+    if(m.photo){var im=el("img");im.src=mediaUrl(m.photo);im.style.cssText="width:56px;height:56px;object-fit:cover;border-radius:50%"}else{var im=el("div");im.style.cssText="width:56px;height:56px;border-radius:50%;background:#1d2733;display:flex;align-items:center;justify-content:center;color:#35e6c9;font-weight:700";im.textContent=(m.name||"?").charAt(0).toUpperCase()}
+    pr.appendChild(im);
+    var pb=el("button","b ghost sm",m.photo?"Change photo":"Add photo");
+    pb.onclick=async function(){var f=await pickFiles("image/*");if(!f.length)return;try{var old=m.photo;m.photo=await addMedia(f[0],"vfxlord",800);changed();render();cleanup(old)}catch(e){toast(e.message)}};
+    pr.appendChild(pb);
+    if(m.photo){var pd=el("button","b ghost sm","Remove");pd.onclick=function(){var o=m.photo;m.photo="";changed();render();cleanup(o)};pr.appendChild(pd)}
+    b.appendChild(pr);
+    if(m.name){
+      var pf=el("div","cols");pf.style.marginTop="10px";
+      pf.appendChild(field("Tagline / job titles (ex: Cinematographer | Filmmaker)",m.tagline,function(v){m.tagline=v}));
+      pf.appendChild(field("Location",m.location,function(v){m.location=v}));
+      b.appendChild(pf);
+      b.appendChild(field("About (short bio)",m.about,function(v){m.about=v},{area:true,rows:2}));
+      var exh=el("div","lh");exh.style.marginTop="12px";exh.appendChild(el("span",null,"Experience"));b.appendChild(exh);
+      m.experience.forEach(function(x,xi){
+        var xb=el("div","le");xb.style.cssText="background:rgba(255,255,255,.03);margin-top:6px";
+        var xhd=el("div","lh");var xc=el("div","row");
+        [["↑",function(){move(m.experience,xi,-1)}],["↓",function(){move(m.experience,xi,1)}],["✕",null]].forEach(function(o){var bt=el("button","ib",o[0]);bt.onclick=function(){if(o[1])return o[1]();confirmBtn(bt,function(){m.experience.splice(xi,1);changed();render()})};xc.appendChild(bt)});
+        xhd.appendChild(el("span",null,"#"+(xi+1)));xhd.appendChild(xc);xb.appendChild(xhd);
+        var xcols=el("div","cols");
+        xcols.appendChild(field("Role",x.role,function(v){x.role=v}));
+        xcols.appendChild(field("Company",x.company,function(v){x.company=v}));
+        xcols.appendChild(field("Period (ex: 2023 \u2013 Present)",x.period,function(v){x.period=v}));
+        xb.appendChild(xcols);b.appendChild(xb)
+      });
+      var xad=el("button","b ghost sm","\uff0b Add experience");xad.style.marginTop="8px";
+      xad.onclick=function(){m.experience.unshift({role:"",company:"",period:""});changed();render()};
+      b.appendChild(xad);
+    }
+    mp.appendChild(b)
+  });
+  P.appendChild(mp)};
 
 /* ================= AI Studio ================= */
 function claudePrompt(task){return "Mage \"Isuru VFX\" portfolio website eka mage computer eke \"E:\\Claude web\\website\" folder eke thiyenawa (index.html, assets/style.css, assets/site.js, data.js — content okkoma data.js eke). Website eka manage karanna \"E:\\Claude web\\studio\" eke Isuru VFX Studio software eka thiyenawa.\n\nMata karanna one wenasa:\n"+task+"\n\nPrashna thiyenawa nam Sinhala akuren ahanna. Mama Singlish walin uththara dennam.";}
