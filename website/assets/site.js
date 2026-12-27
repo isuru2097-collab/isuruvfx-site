@@ -492,6 +492,10 @@ if(set.protect!==false){
 /* ---------- Tharuka (Web & UI/UX) nav link + home services card ---------- */
 (function(){var S=window.SITE||{},T=S.tharukaInfo||{};if(!T.enabled)return;
  var n=document.querySelector("nav .links");if(n&&!document.getElementById("navTharuka")){var a=document.createElement("a");a.id="navTharuka";a.href="tharuka.html";a.textContent="Web Design";a.style.color="#4FA8FF";n.appendChild(a)}
+ var cta=document.querySelector(".hero-cta");
+ if(cta&&(document.body.getAttribute("data-page")||"home")==="home"&&!document.getElementById("heroWeb")){
+  var w=document.createElement("a");w.id="heroWeb";w.className="heroweb";w.href="tharuka.html";w.innerHTML='<b aria-hidden="true">🌐</b><span>Get your website<small>Web &amp; UI/UX Design · Packages</small></span><i aria-hidden="true">→</i>';
+  cta.insertBefore(w,cta.firstChild)}
  if((document.body.getAttribute("data-page")||"home")==="home"){
   var svc=document.getElementById("svc");
   if(svc&&!document.getElementById("thrSvc")){
