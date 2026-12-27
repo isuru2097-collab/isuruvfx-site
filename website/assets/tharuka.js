@@ -65,8 +65,8 @@ function neon(c){var NS="http://www.w3.org/2000/svg",sv=document.createElementNS
  var ps=[];function path(par,cls){var p=document.createElementNS(NS,"path");p.setAttribute("class",cls);p.setAttribute("pathLength","1000");par.appendChild(p);ps.push(p);return p}
  path(sv,"base");
  /* comet: stacked dashes sharing one head, so it goes from a hair-thin tail to a bright thick front */
- var g=document.createElementNS(NS,"g"),N=18,T=5;g.setAttribute("class","run");sv.appendChild(g);
- function seg(L,w,o,col){var p=path(g,"tail");p.style.strokeDasharray=L+" "+(1000-L);p.style.strokeWidth=w;p.style.strokeOpacity=o;p.style.animationDuration=T+"s";p.style.animationDelay=((L/1000-1)*T)+"s";if(col)p.style.stroke=col}
+ var g=document.createElementNS(NS,"g"),N=18,T=3.8+Math.random()*3.4,O=Math.random()*T;g.setAttribute("class","run");sv.appendChild(g);
+ function seg(L,w,o,col){var p=path(g,"tail");p.style.strokeDasharray=L+" "+(1000-L);p.style.strokeWidth=w;p.style.strokeOpacity=o;p.style.animationDuration=T+"s";p.style.animationDelay=((L/1000-1)*T-O)+"s";if(col)p.style.stroke=col}
  for(var i=0;i<N;i++){var k=i/(N-1);seg(Math.round(290-278*k),(0.5+3.3*k*k).toFixed(2),(0.16+0.2*k).toFixed(2))}
  seg(5,5.5,1,"#fff");
  c.appendChild(sv);
