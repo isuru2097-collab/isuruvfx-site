@@ -60,6 +60,16 @@ if(gw){
 var pw=document.getElementById("thrPk");
 var ps=document.getElementById("thrPackages");
 if(ps&&T.packagesOn===false){ps.style.display="none";pw=null}
+/* neon line that runs round the whole card shape (badge circle + header bar + body) */
+function neon(c){var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("class","tpk-neon");sv.setAttribute("aria-hidden","true");
+ var ps=["base","run"].map(function(k){var p=document.createElementNS(NS,"path");p.setAttribute("class",k);p.setAttribute("pathLength","1000");sv.appendChild(p);return p});c.appendChild(sv);
+ function draw(){var ic=c.querySelector(".tpk-ic"),bar=c.querySelector(".tpk-bar"),body=c.querySelector(".tpk-body");if(!c.offsetWidth)return;
+  var W=c.offsetWidth,H=c.offsetHeight,y=bar.offsetTop,B=body.offsetTop,r=18,d;
+  if(ic){var R=ic.offsetWidth/2,x1=R+Math.sqrt(R*R-(y-R)*(y-R)),x0=R-Math.sqrt(R*R-(B-R)*(B-R));
+   d="M"+x1+" "+y+"H"+(W-r)+"A"+r+" "+r+" 0 0 1 "+W+" "+(y+r)+"V"+(H-r)+"A"+r+" "+r+" 0 0 1 "+(W-r)+" "+H+"H"+r+"A"+r+" "+r+" 0 0 1 0 "+(H-r)+"V"+B+"H"+x0+"A"+R+" "+R+" 0 1 1 "+x1+" "+y+"Z"}
+  else{var L=bar.offsetLeft;d="M"+(L+r)+" "+y+"H"+(W-r)+"A"+r+" "+r+" 0 0 1 "+W+" "+(y+r)+"V"+(H-r)+"A"+r+" "+r+" 0 0 1 "+(W-r)+" "+H+"H"+r+"A"+r+" "+r+" 0 0 1 0 "+(H-r)+"V"+B+"H"+L+"V"+(y+r)+"A"+r+" "+r+" 0 0 1 "+(L+r)+" "+y+"Z"}
+  ps.forEach(function(p){p.setAttribute("d",d)})}
+ if(window.ResizeObserver)new ResizeObserver(draw).observe(c);else{setTimeout(draw,300);window.addEventListener("resize",draw)}}
 if(pw){var sub=ps.querySelector(".sub");if(sub&&T.packagesNote)sub.textContent=T.packagesNote;
  function mk(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e}
  (T.packages||[]).filter(function(x){return x&&x.name}).forEach(function(x,i){
@@ -72,7 +82,7 @@ if(pw){var sub=ps.querySelector(".sub");if(sub&&T.packagesNote)sub.textContent=T
  if(x.note)mk(body,"div","tpk-note",x.note);
  if(x.inherits)mk(body,"div","tpk-inh","Everything in "+x.inherits+", plus:");
  if(x.desc&&!x.features)mk(body,"p","",x.desc);
- var ul=mk(body,"ul");String(x.features||"").split("\n").forEach(function(l){if(l.trim())mk(ul,"li","",l.trim())})})}
+ var ul=mk(body,"ul");String(x.features||"").split("\n").forEach(function(l){if(l.trim())mk(ul,"li","",l.trim())});neon(c)})}
 
 var hb=document.getElementById("thrHireBtns");
 if(hb){
