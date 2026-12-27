@@ -3246,7 +3246,7 @@ window.SITE = {
   "packages": [
    {
     "name": "Website Only",
-    "price": "LKR 40.000",
+    "price": "LKR 40,000",
     "note": "One-time payment",
     "icon": "media/pkg-web-only.webp",
     "inherits": "",
