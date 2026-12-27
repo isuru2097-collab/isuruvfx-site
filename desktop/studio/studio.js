@@ -340,6 +340,7 @@ R.tharuka=function(P){D.tharukaInfo=D.tharukaInfo||{};var T=D.tharukaInfo;T.pack
 
   var pk=panel("Packages — නම, ගණන, විස්තර","හැම package එකකටම වෙනම boxes. වෙනස් කරලා 🛠 Tools → 🌐 Update website.");
   pk.appendChild(field("Packages heading එක යට පේළිය",T.packagesNote,function(v){T.packagesNote=v}));
+  pk.appendChild(field("Packages යට රතු පේළිය (හිස් කළොත් පේන්නේ නෑ)",T.packagesFoot===undefined?"Prices may vary with the amount of work, so they are negotiable. Talk to us and agree on a price.":T.packagesFoot,function(v){T.packagesFoot=v},{area:true,rows:2}));
   T.packages.forEach(function(x,i){
    var row=el("div","panel");row.style.cssText="background:var(--p2);margin:0 0 14px";row.appendChild(el("h4",null,"🌸 Package "+(i+1)+" — "+(x.name||"")));
    var r1=el("div","cols");r1.appendChild(field("නම",x.name,function(v){x.name=v},{ph:"Website Only"}));r1.appendChild(field("ගණන (price)",x.price,function(v){x.price=v},{ph:"LKR 20,000"}));row.appendChild(r1);

@@ -77,7 +77,9 @@ function neon(c){var NS="http://www.w3.org/2000/svg",sv=document.createElementNS
   else{var L=bar.offsetLeft;d="M"+(L+r)+" "+y+"H"+(W-r)+"A"+r+" "+r+" 0 0 1 "+W+" "+(y+r)+"V"+(H-r)+"A"+r+" "+r+" 0 0 1 "+(W-r)+" "+H+"H"+r+"A"+r+" "+r+" 0 0 1 0 "+(H-r)+"V"+B+"H"+L+"V"+(y+r)+"A"+r+" "+r+" 0 0 1 "+(L+r)+" "+y+"Z"}
   ps.forEach(function(p){p.setAttribute("d",d)})}
  if(window.ResizeObserver)new ResizeObserver(draw).observe(c);else{setTimeout(draw,300);window.addEventListener("resize",draw)}}
-if(pw){var sub=ps.querySelector(".sub");if(sub&&T.packagesNote)sub.textContent=T.packagesNote;
+if(pw){var foot=T.packagesFoot===undefined?"Prices may vary with the amount of work, so they are negotiable. Talk to us and agree on a price.":T.packagesFoot;
+ if(foot){var fp=document.createElement("p");fp.className="tpk-foot";fp.textContent=foot;pw.parentNode.appendChild(fp)}
+ var sub=ps.querySelector(".sub");if(sub&&T.packagesNote)sub.textContent=T.packagesNote;
  function mk(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e}
  (T.packages||[]).filter(function(x){return x&&x.name}).forEach(function(x,i){
  var c=mk(pw,"article","tpkc"+(x.recommended?" rec":""));
