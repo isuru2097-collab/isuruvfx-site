@@ -62,4 +62,4 @@
 .thr-circuit .c-run path{stroke-width:2;stroke-dasharray:9 91;animation:thrSignal linear infinite}
 @keyframes thrSignal{from{stroke-dashoffset:100}to{stroke-dashoffset:0}}
 @media(prefers-reduced-motion:reduce){.thr-circuit .c-run{display:none}}
-#thrPackages .tpk-foot{max-width:1040px;margin:30px auto 0;text-align:center;color:#ff6b6b;font-size:14px;line-height:1.6}
+#thrPackages .tpk-foot{max-width:1040px;margin:30px auto 0;text-align:center;color:#ff6b6b;font-size:clamp(16px,2.2vw,19px);font-weight:600;line-height:1.6}
