@@ -62,7 +62,14 @@ var ps=document.getElementById("thrPackages");
 if(ps&&T.packagesOn===false){ps.style.display="none";pw=null}
 /* neon line that runs round the whole card shape (badge circle + header bar + body) */
 function neon(c){var NS="http://www.w3.org/2000/svg",sv=document.createElementNS(NS,"svg");sv.setAttribute("class","tpk-neon");sv.setAttribute("aria-hidden","true");
- var ps=["base","run"].map(function(k){var p=document.createElementNS(NS,"path");p.setAttribute("class",k);p.setAttribute("pathLength","1000");sv.appendChild(p);return p});c.appendChild(sv);
+ var ps=[];function path(par,cls){var p=document.createElementNS(NS,"path");p.setAttribute("class",cls);p.setAttribute("pathLength","1000");par.appendChild(p);ps.push(p);return p}
+ path(sv,"base");
+ /* comet: stacked dashes sharing one head, so it goes from a hair-thin tail to a bright thick front */
+ var g=document.createElementNS(NS,"g"),N=18,T=5;g.setAttribute("class","run");sv.appendChild(g);
+ function seg(L,w,o,col){var p=path(g,"tail");p.style.strokeDasharray=L+" "+(1000-L);p.style.strokeWidth=w;p.style.strokeOpacity=o;p.style.animationDuration=T+"s";p.style.animationDelay=((L/1000-1)*T)+"s";if(col)p.style.stroke=col}
+ for(var i=0;i<N;i++){var k=i/(N-1);seg(Math.round(290-278*k),(0.5+3.3*k*k).toFixed(2),(0.16+0.2*k).toFixed(2))}
+ seg(5,5.5,1,"#fff");
+ c.appendChild(sv);
  function draw(){var ic=c.querySelector(".tpk-ic"),bar=c.querySelector(".tpk-bar"),body=c.querySelector(".tpk-body");if(!c.offsetWidth)return;
   var W=c.offsetWidth,H=c.offsetHeight,y=bar.offsetTop,B=body.offsetTop,r=18,d;
   if(ic){var R=ic.offsetWidth/2,x1=R+Math.sqrt(R*R-(y-R)*(y-R)),x0=R-Math.sqrt(R*R-(B-R)*(B-R));
