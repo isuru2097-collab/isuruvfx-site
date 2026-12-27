@@ -3245,28 +3245,44 @@ window.SITE = {
   "behance": "",
   "packages": [
    {
-    "name": "Olu",
-    "price": "",
-    "desc": "A simple, mobile-friendly website to get your business online: your story, services and contact details in one clean design.",
-    "icon": "media/pkg-20261212-204257-9cyl.webp"
+    "name": "Website Only",
+    "price": "LKR 40.000",
+    "note": "One-time payment",
+    "icon": "media/pkg-web-only.webp",
+    "inherits": "",
+    "features": "Website design in your brand colours\nWebsite development, up to 5 pages\nWorks on phones, tablets and computers\nContact form and WhatsApp button\nGoogle Map and social media links\nBasic search engine (SEO) setup\n2 rounds of design changes\n14 days of free error fixing"
    },
    {
-    "name": "Manel",
-    "price": "",
-    "desc": "A multi-page business website with enquiry or booking forms, built on WordPress so your content is easy to update.",
-    "icon": "media/pkg-20261212-204301-kpdd.webp"
+    "name": "Website Online",
+    "price": "LKR 60,000",
+    "note": "First year, then LKR 14,000 a year",
+    "icon": "media/pkg-web-online.webp",
+    "inherits": "Website Only",
+    "features": "Domain name for 1 year\nWebsite hosting for 1 year\nDomain setup and website launch\nSSL security certificate\nUp to 3 business email addresses"
    },
    {
-    "name": "Lotus",
-    "price": "",
-    "desc": "An online store or booking system with secure card payments (Stripe or PayHere) and an admin dashboard.",
-    "icon": "media/pkg-20261212-204305-cwit.webp"
+    "name": "Website Care",
+    "price": "LKR 85,000",
+    "note": "First year, then LKR 24,000 a year",
+    "icon": "media/pkg-web-care.webp",
+    "inherits": "Website Online",
+    "recommended": true,
+    "features": "Website maintenance for 1 year\nText and image changes every month\nMonthly backup and security updates\nPhone, WhatsApp and email support"
+   },
+   {
+    "name": "Website Plus AI",
+    "price": "LKR 100,000",
+    "note": "First year, then LKR 24,000 a year",
+    "icon": "media/pkg-web-ai.webp",
+    "inherits": "Website Care",
+    "features": "Up to 30 AI-generated images\nUp to 2 AI videos, 30 seconds each\n1 round of changes for each"
    }
   ],
   "skills": {
    "show": true
   },
-  "packagesOn": false
+  "packagesOn": true,
+  "packagesNote": "Prices include everything listed in the card for the first year."
  },
  "tharukaMascot": "media/side-20261214-133000-grad.webp",
  "showreel": {},

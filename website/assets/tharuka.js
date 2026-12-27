@@ -60,12 +60,19 @@ if(gw){
 var pw=document.getElementById("thrPk");
 var ps=document.getElementById("thrPackages");
 if(ps&&T.packagesOn===false){ps.style.display="none";pw=null}
-if(pw){(T.packages||[]).forEach(function(x){if(!x||!x.name)return;var c=document.createElement("div");c.className="tpkc";
- if(x.icon){var im=document.createElement("img");im.src=x.icon;im.alt=x.name;c.appendChild(im)}
- var h3=document.createElement("h3");h3.textContent=x.name;c.appendChild(h3);
- if(x.price){var pr=document.createElement("div");pr.className="price";pr.textContent=x.price;c.appendChild(pr)}
- if(x.desc){var ds=document.createElement("p");ds.textContent=x.desc;c.appendChild(ds)}
- pw.appendChild(c)})}
+if(pw){var sub=ps.querySelector(".sub");if(sub&&T.packagesNote)sub.textContent=T.packagesNote;
+ function mk(p,t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;p.appendChild(e);return e}
+ (T.packages||[]).filter(function(x){return x&&x.name}).forEach(function(x,i){
+ var c=mk(pw,"article","tpkc"+(x.recommended?" rec":""));
+ var head=mk(c,"div","tpk-head");
+ if(x.icon){var im=mk(head,"img","tpk-ic");im.src=x.icon;im.alt="";im.loading="lazy"}
+ var bar=mk(head,"div","tpk-bar");mk(bar,"h3","",x.name);if(x.price)mk(bar,"div","price",x.price);
+ var body=mk(c,"div","tpk-body");
+ if(x.recommended)mk(body,"span","tpk-tag","Recommended");
+ if(x.note)mk(body,"div","tpk-note",x.note);
+ if(x.inherits)mk(body,"div","tpk-inh","Everything in "+x.inherits+", plus:");
+ if(x.desc&&!x.features)mk(body,"p","",x.desc);
+ var ul=mk(body,"ul");String(x.features||"").split("\n").forEach(function(l){if(l.trim())mk(ul,"li","",l.trim())})})}
 
 var hb=document.getElementById("thrHireBtns");
 if(hb){

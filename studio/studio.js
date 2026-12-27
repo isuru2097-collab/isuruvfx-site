@@ -335,20 +335,21 @@ R.tharuka=function(P){D.tharukaInfo=D.tharukaInfo||{};var T=D.tharukaInfo;T.pack
   c.appendChild(field("Website link",T.website===undefined?"https://tharukapremasiri.com":T.website,function(v){T.website=v.trim()},{type:"url",ph:"https://…"}));
   c.appendChild(field("Behance link",T.behance,function(v){T.behance=v.trim()},{type:"url",ph:"https://www.behance.net/…"}));P.appendChild(c);
 
-  var pon=T.packagesOn!==false,pp=el("div","panel acapanel"+(pon?" on":"")),ptx=el("div","acatx2");ptx.appendChild(el("b",null,"🌸 Packages 3ම — "+(pon?"ON (page එකේ පේනවා)":"OFF (හැංගිලා)")));ptx.appendChild(el("span","si","Olu, Manel, Lotus කොටස විතරක් on / off කරන්න. Page එකේ ඉතුරු ටික එහෙමම තියෙනවා. ඊට පස්සේ 🛠 Tools → 🌐 Update website."));pp.appendChild(ptx);
+  var pon=T.packagesOn!==false,pp=el("div","panel acapanel"+(pon?" on":"")),ptx=el("div","acatx2");ptx.appendChild(el("b",null,"🌸 Packages — "+(pon?"ON (page එකේ පේනවා)":"OFF (හැංගිලා)")));ptx.appendChild(el("span","si","Packages කොටස විතරක් on / off කරන්න. ඊට පස්සේ 🛠 Tools → 🌐 Update website."));pp.appendChild(ptx);
   var ps=el("button","acasw"+(pon?" on":""));ps.setAttribute("aria-label","Packages on / off");ps.appendChild(el("i"));ps.onclick=function(){T.packagesOn=!pon;changed();render()};pp.appendChild(ps);P.appendChild(pp);
 
-  var pk=panel("Packages — Olu · Manel · Lotus","Package 3ka — price eka, short description eka, icon PNG ekak (ewata denna prompt eken generate karala danna).");
-  T.packages.forEach(function(x){
-   var row=el("div","panel");row.style.cssText="background:var(--p2);margin:0 0 14px";row.appendChild(el("h4",null,"🌸 "+x.name));
-   var r2=el("div","row");
-   if(x.icon){var im=el("img");im.src=mediaUrl(x.icon);im.style.cssText="height:64px;width:64px;object-fit:contain;background:repeating-conic-gradient(#3a3c55 0 25%,#2a2c40 0 50%) 0 0/14px 14px;border-radius:8px;padding:4px";r2.appendChild(im)}
-   var ib=el("button","b ghost sm",x.icon?"Change icon PNG":"Add icon PNG");ib.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=x.icon;x.icon=await addMedia(f[0],"pkg",800);changed();render();if(old)cleanup(old)}catch(e){toast(e.message)}};r2.appendChild(ib);
-   if(x.icon){var rb=el("button","b ghost sm","Remove icon");rb.onclick=function(){var o=x.icon;x.icon="";changed();render();cleanup(o)};r2.appendChild(rb)}
-   row.appendChild(r2);
-   var r3=el("div","cols");r3.appendChild(field("Price",x.price,function(v){x.price=v},{ph:"Rs. 25,000"}));row.appendChild(r3);
-   row.appendChild(field("Description",x.desc,function(v){x.desc=v},{area:true,rows:3,ph:"What's included in this package…"}));
-   pk.appendChild(row)});
+  var pk=panel("Packages — නම, ගණන, විස්තර","හැම package එකකටම වෙනම boxes. වෙනස් කරලා 🛠 Tools → 🌐 Update website.");
+  pk.appendChild(field("Packages heading එක යට පේළිය",T.packagesNote,function(v){T.packagesNote=v}));
+  T.packages.forEach(function(x,i){
+   var row=el("div","panel");row.style.cssText="background:var(--p2);margin:0 0 14px";row.appendChild(el("h4",null,"🌸 Package "+(i+1)+" — "+(x.name||"")));
+   var r1=el("div","cols");r1.appendChild(field("නම",x.name,function(v){x.name=v},{ph:"Website Only"}));r1.appendChild(field("ගණන (price)",x.price,function(v){x.price=v},{ph:"LKR 20,000"}));row.appendChild(r1);
+   var r2=el("div","cols");r2.appendChild(field("Price එක යට පේළිය",x.note,function(v){x.note=v},{ph:"One-time payment"}));r2.appendChild(field("Everything in … , plus (හිස්ව තියන්නත් පුළුවන්)",x.inherits,function(v){x.inherits=v},{ph:"Website Only"}));row.appendChild(r2);
+   row.appendChild(field("විස්තර — පේළියකට එක ✓ point එකක්",x.features,function(v){x.features=v},{area:true,rows:8}));
+   var r3=el("div","row");
+   var rc=el("button","b ghost sm",x.recommended?"⭐ Recommended — ON":"☆ Recommended — OFF");rc.onclick=function(){x.recommended=!x.recommended;changed();render()};r3.appendChild(rc);
+   if(x.icon){var im=el("img");im.src=mediaUrl(x.icon);im.style.cssText="height:64px;width:64px;object-fit:cover;border-radius:50%";r3.appendChild(im)}
+   var ib=el("button","b ghost sm",x.icon?"Picture එක මාරු කරන්න":"Picture එකක් දාන්න");ib.onclick=async function(){var f=await pickFiles("image/png,image/webp");if(!f.length)return;try{var old=x.icon;x.icon=await addMedia(f[0],"pkg",800);changed();render();if(old)cleanup(old)}catch(e){toast(e.message)}};r3.appendChild(ib);
+   row.appendChild(r3);pk.appendChild(row)});
   P.appendChild(pk);
 
   var SD=window.THARUKA_SKILLS||{},sk=panel("🧠 What I do — cards සහ ඉලක්කම්","Tharuka page එකේ cards 2 සහ ඉලක්කම් 4. List එකේ line එකකට එක point එකක් (නම — විස්තරය). ඉලක්කම්: line එකකට 'ගණන | විස්තරය'.");
