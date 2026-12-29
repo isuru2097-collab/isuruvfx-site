@@ -2428,6 +2428,56 @@ window.SITE = {
    "src": "media/fa-20261212-000846-03fq.webp",
    "title": "",
    "album": "Kindara"
+  },
+  {
+   "src": "media/fa-20261230-000125-widy.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000126-61qz.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000126-7agk.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000126-hn5t.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000126-s7qi.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000127-i4k7.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000127-ran2.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000127-sebu.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000128-2va9.webp",
+   "title": "",
+   "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261230-000128-ofr4.webp",
+   "title": "",
+   "album": "Graly"
   }
  ],
  "albums": {
@@ -2447,7 +2497,8 @@ window.SITE = {
    "Navy"
   ],
   "fineart": [
-   "Kindara"
+   "Kindara",
+   "Graly"
   ],
   "graphics": [],
   "photos": [
@@ -3225,7 +3276,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-29",
+ "updated": "2026-12-30",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
