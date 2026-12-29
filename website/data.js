@@ -1051,9 +1051,6 @@ window.SITE = {
   "media/char-5d5d44baa0.webp",
   "media/char-d3863434e3.webp",
   "media/char-db8ae79159.webp",
-  "media/char-eaa0e6914c.webp",
-  "media/char-fb2202c4ef.webp",
-  "media/char-6e8349911d.webp",
   "media/char-30822ff326.webp",
   "media/char-47b778ca26.webp",
   "media/char-aa7793ebb8.webp",
@@ -1066,10 +1063,8 @@ window.SITE = {
   "media/char-7ec313a54e.webp",
   "media/char-a89f9e4690.webp",
   "media/char-44d0796291.webp",
-  "media/char-34318dd919.webp",
   "media/char-635d285b3a.webp",
   "media/char-d4f66c0e38.webp",
-  "media/char-aca3c44df4.webp",
   "media/char-120fba2ddc.webp",
   "media/char-f7710fa937.webp",
   "media/char-fcb839ee6f.webp",
@@ -3230,7 +3225,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-27",
+ "updated": "2026-12-29",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
