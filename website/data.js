@@ -2507,6 +2507,136 @@ window.SITE = {
    "src": "media/fa-20261230-000128-ofr4.webp",
    "title": "",
    "album": "Graly"
+  },
+  {
+   "src": "media/fa-20261231-000700-g0ji.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000701-jirb.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000701-9ak8.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000701-3ad0.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000702-c8i3.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000702-x03m.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000702-y6c1.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000703-kmaz.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000703-j037.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000703-g98v.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000703-653i.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000704-qone.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000704-s0zq.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000704-3fjg.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000705-mqpv.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000705-a1zn.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000705-yd20.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000706-9vj5.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000706-suqn.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000706-5xml.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000706-ny7w.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000707-9dmj.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000707-ag9c.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000707-17g6.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000708-hnef.webp",
+   "title": "",
+   "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20261231-000708-335c.webp",
+   "title": "",
+   "album": "Tha Man"
   }
  ],
  "albums": {
@@ -2527,7 +2657,8 @@ window.SITE = {
   ],
   "fineart": [
    "Kindara",
-   "Graly"
+   "Graly",
+   "Tha Man"
   ],
   "graphics": [],
   "photos": [
@@ -2626,6 +2757,10 @@ window.SITE = {
   },
   {
    "src": "media/vfx-20261219-185529-nrbx.mp4",
+   "title": ""
+  },
+  {
+   "src": "media/vfx-20261230-224338-htu9.mp4",
    "title": ""
   }
  ],
@@ -3305,7 +3440,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-30",
+ "updated": "2026-12-31",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
