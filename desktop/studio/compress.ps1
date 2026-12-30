@@ -51,10 +51,14 @@ Write-Host "  Quality eka thoranna:" -ForegroundColor Cyan
 Write-Host "   1) Website HQ     - 1080p, hondama quality   (recommended)"
 Write-Host "   2) Website Small  - 1080p, podi size"
 Write-Host "   3) Mobile / Fast  - 720p, godak podi"
+Write-Host "   4) Wide 2560      - 21:9 videos walata (2560 x 1080)"
+Write-Host "   5) Original size  - resolution eka wenas wenne ne (21:9, 4K okkoma)"
 $ch = Read-Host "  Number eka type karala Enter karanna (Enter witharak = 1)"
 switch ($ch) {
   '2' { $crf = 26; $W = 1920; $ab = '128k'; $name = 'Website Small' }
   '3' { $crf = 27; $W = 1280; $ab = '112k'; $name = 'Mobile' }
+  '4' { $crf = 22; $W = 2560; $ab = '160k'; $name = 'Wide 2560' }
+  '5' { $crf = 22; $W = 100000; $ab = '192k'; $name = 'Original size' }
   default { $crf = 22; $W = 1920; $ab = '160k'; $name = 'Website HQ' }
 }
 
@@ -70,7 +74,7 @@ foreach ($f in $files) {
   $inMB = [math]::Round((Get-Item -LiteralPath $in).Length / 1MB, 1)
   Write-Host ""
   Write-Host "  >> $base  ($inMB MB)  ->  $name" -ForegroundColor Yellow
-  & $ff -hide_banner -loglevel error -stats -i $in -map '0:v:0' -map '0:a:0?' -c:v libx264 -preset slow -crf $crf -vf "scale='min($W,iw)':-2:flags=lanczos,format=yuv420p" -c:a aac -b:a $ab -movflags +faststart -y $out
+  & $ff -hide_banner -loglevel error -stats -i $in -map '0:v:0' -map '0:a:0?' -c:v libx264 -preset slow -crf $crf -vf "scale='trunc(min($W,iw)/2)*2':-2:flags=lanczos,format=yuv420p" -c:a aac -b:a $ab -movflags +faststart -y $out
   if ($LASTEXITCODE -ne 0 -or -not (Test-Path -LiteralPath $out)) { Write-Host "     Compress karanna bari una: $base" -ForegroundColor Red; continue }
   $outMB = [math]::Round((Get-Item -LiteralPath $out).Length / 1MB, 1)
   $pct = if ($inMB -gt 0) { [math]::Round(100 - ($outMB / $inMB * 100)) } else { 0 }

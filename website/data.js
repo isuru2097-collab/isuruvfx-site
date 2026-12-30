@@ -165,6 +165,34 @@ window.SITE = {
  ],
  "projects": [
   {
+   "id": "p1798649035824",
+   "name": "The Getaway – AI Car Chase Short",
+   "date": "2026-12-30",
+   "desc": "A 20-second cinematic car chase set in a neon-lit city. Akari escapes a police pursuit in her purple ASTER GT-R. The chase was first animated as a 3D previs in Blender, then turned into realistic shots with AI, and finished with a 4K 60fps edit and sound design.",
+   "thumb": "media/thumb-20261230-222016-sjfq.webp",
+   "items": [
+    {
+     "src": "media/proj-20261230-221450-tfbp.mp4",
+     "kind": "Video"
+    },
+    {
+     "src": "media/proj-20261230-222026-upby.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261230-222027-gkpw.webp",
+     "kind": "Image"
+    },
+    {
+     "src": "media/proj-20261230-222322-ignt.mp4",
+     "kind": "Video"
+    }
+   ],
+   "role": "Director, AI & VFX Artist",
+   "tools": "Blender, Higgsfield, GPT Image, Topaz Video, Premiere Pro, Claude AI",
+   "category": "Animation"
+  },
+  {
    "id": "p1797918500184",
    "name": "MERYT – Ancient Egyptian Luxury Perfume Film",
    "date": "2026-12-20",
@@ -2358,7 +2386,8 @@ window.SITE = {
   "Commercials",
   "Mythology & Devotional",
   "Beauty & Fashion",
-  "Short Films"
+  "Short Films",
+  "Animation"
  ],
  "years": "12+",
  "master": {

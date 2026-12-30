@@ -695,7 +695,7 @@ function visSignal(){var v=VIS.data;if(!v||v.error)return;var last=LS.get("visLa
   var b=document.querySelector('#menu button[data-p="dash"] .tx');if(b){var badge=document.getElementById("visBadge");if(!badge){badge=el("span","visbadge");badge.id="visBadge";b.appendChild(badge)}badge.textContent=nw>0?"+"+nw:"";badge.style.display=nw>0?"":"none"}
   return nw}
 async function visOnOpen(){var d=await loadVisitors(true);if(!d)return;var nw=visSignal();if(nw>0)toast("🔔 "+nw+" new visitor"+(nw>1?"s":"")+" since last time!",6000);if(page==="dash")render()}
-function visPanel(P){var p=panel("👀 Website visitors","ඔයාගේ online site එක (isuruvfx.netlify.app) බලපු අය. මේකට ඔයාගේ නම, phone එක වගේ කිසිම personal දෙයක් save වෙන්නේ නෑ, ගණන විතරයි.");P.appendChild(p);
+function visPanel(P){var p=panel("👀 Website visitors","ඔයාගේ online site එක (isuruvfx.com) බලපු අය. මේකට ඔයාගේ නම, phone එක වගේ කිසිම personal දෙයක් save වෙන්නේ නෑ, ගණන විතරයි.");P.appendChild(p);
   var v=VIS.data;if(!v){p.appendChild(el("p","hint","Loading…"));if(!VIS.loading)loadVisitors().then(function(d){if(!d)return;visSignal();if(page==="dash")render()});return}
   if(v.error){p.appendChild(el("p","hint","Visitor counts load karanna bari una. Internet connection eka check karanna."));}
   else{var last=LS.get("visLastTotal",null),nw=last===null?0:Math.max(0,v.total-last);
@@ -705,7 +705,7 @@ function visPanel(P){var p=panel("👀 Website visitors","ඔයාගේ online
     v.days.forEach(function(x,i){var col=el("div","vc"),bar=el("i");bar.style.height=Math.max(3,Math.round(x.v/mx*100))+"%";bar.title=x.v+" visitors";var lab=new Date(x.d.slice(0,4)+"-"+x.d.slice(4,6)+"-"+x.d.slice(6)+"T12:00:00").toLocaleDateString("en-GB",{weekday:"short"});col.appendChild(el("span","vn",String(x.v)));col.appendChild(bar);col.appendChild(el("span","vl",i===6?"Today":lab));ch.appendChild(col)});p.appendChild(ch)}
   var r=el("div","row");r.style.marginTop="14px";var rb=el("button","b ghost sm","⟳ Refresh");rb.onclick=async function(){rb.disabled=true;await loadVisitors(true);visSignal();render()};r.appendChild(rb);
   if(v&&!v.error){var mk=el("button","b ghost sm","✓ Mark as seen");mk.onclick=function(){LS.set("visLastTotal",v.total);visSignal();render()};r.appendChild(mk)}p.appendChild(r);
-  p.appendChild(h('<p class="hint" style="margin-top:12px">💡 Oyage visits count wenna epa nam: oyage phone eken saha computer eken ekaparak <code>https://isuruvfx.netlify.app/?me=1</code> open karanna. Ethakota e device eke visits count wenne naha.</p>'))}
+  p.appendChild(h('<p class="hint" style="margin-top:12px">💡 Oyage visits count wenna epa nam: oyage phone eken saha computer eken ekaparak <code>https://isuruvfx.com/?me=1</code> open karanna. Ethakota e device eke visits count wenne naha.</p>'))}
 
 /* ================= Academy registrations (Netlify Forms -> sync-registrations.ps1 -> registrations/) ================= */
 var REG={list:[],st:{},sync:null,mt:0,tab:"all",filt:"all",q:"",loaded:false,urls:{}};
