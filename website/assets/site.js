@@ -80,6 +80,8 @@ $("#heroSoc").replaceWith(socials());
 
 /* cover slideshow (images + short videos) */
 (function(){var cv=(S.covers||[]).filter(function(c){return c&&c.src}),sw=$("#slides");if(!cv.length||(document.body.getAttribute("data-page")||"home")!=="home")return;$("#shade").style.display="block";
+ /* new random order on every visit */
+ for(var i=cv.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=cv[i];cv[i]=cv[j];cv[j]=t}
  var slides=cv.map(function(c,n){var d=el("div","sl"+(n===0?" on":""));d._c=c;sw.appendChild(d);return d});
  /* per-image alignment chosen in Studio -> Cover Slideshow -> Align (S.coverPos) */
  var phone=matchMedia("(max-width:820px)");
