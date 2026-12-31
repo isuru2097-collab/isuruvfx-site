@@ -125,6 +125,10 @@ window.SITE = {
   {
    "src": "media/cover-20261231-230006-h8w3.webp",
    "type": "image"
+  },
+  {
+   "src": "media/cover-20261231-232556-dh37.webp",
+   "type": "image"
   }
  ],
  "projects": [
