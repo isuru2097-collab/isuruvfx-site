@@ -2605,6 +2605,66 @@ window.SITE = {
    "src": "media/fa-20261231-000708-335c.webp",
    "title": "",
    "album": "Tha Man"
+  },
+  {
+   "src": "media/fa-20270101-012120-7sb4.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012120-2uiw.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012120-1af9.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012121-3x8o.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012121-jo45.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012121-ebh4.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012122-uauu.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012122-qdot.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012122-7xv1.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012123-kwci.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012123-d2w9.webp",
+   "title": "",
+   "album": "Glimmer"
+  },
+  {
+   "src": "media/fa-20270101-012123-ri9z.webp",
+   "title": "",
+   "album": "Glimmer"
   }
  ],
  "albums": {
@@ -2626,7 +2686,8 @@ window.SITE = {
   "fineart": [
    "Kindara",
    "Graly",
-   "Tha Man"
+   "Tha Man",
+   "Glimmer"
   ],
   "graphics": [],
   "photos": [
@@ -3408,7 +3469,7 @@ window.SITE = {
   "photos": "media/cover-photography.webp",
   "tharuka": "media/cover-20261212-210708-jb8w.webp"
  },
- "updated": "2026-12-31",
+ "updated": "2027-01-01",
  "pageNotes": {
   "photos": "\"I no longer work as a photographer — these photos are from 2015 to 2020, taken as a hobby alongside my VFX work.\""
  },
